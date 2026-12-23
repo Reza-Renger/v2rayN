@@ -1,0 +1,185 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.HomeView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:v2rayN.Desktop.Controls"
+    xmlns:dto="clr-namespace:ServiceLib.Models.Dto;assembly=ServiceLib"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:HomeViewModel">
+    <ScrollViewer>
+        <Grid
+            MaxWidth="1100"
+            Margin="24,8,24,24"
+            ColumnDefinitions="320,*"
+            RowDefinitions="Auto,Auto">
+            <Border
+                Grid.Row="0"
+                Grid.Column="0"
+                Margin="0,0,16,16"
+                Classes="card">
+                <StackPanel HorizontalAlignment="Center" Spacing="10">
+                    <Panel
+                        Width="190"
+                        Height="190"
+                        Margin="0,8">
+                        <Ellipse x:Name="ring" Classes="ring" />
+                        <Button
+                            x:Name="btnConnect"
+                            Width="150"
+                            Height="150"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding ActionText}"
+                            Classes="connect"
+                            ToolTip.Tip="{Binding ActionText}">
+                            <Path
+                                Width="54"
+                                Height="54"
+                                Data="M12,2 L12,12 M6.3,6.3 A8,8 0 1 0 17.7,6.3"
+                                Stretch="Uniform"
+                                Stroke="White"
+                                StrokeLineCap="Round"
+                                StrokeThickness="5" />
+                        </Button>
+                    </Panel>
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="22"
+                        FontWeight="SemiBold"
+                        Text="{Binding StateText}" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="18"
+                        Text="{Binding DurationText}" />
+                    <TextBlock
+                        MaxWidth="260"
+                        HorizontalAlignment="Center"
+                        Classes="muted"
+                        Text="{Binding ModeText}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border
+                Grid.Row="0"
+                Grid.Column="1"
+                Margin="0,0,0,16"
+                Classes="card">
+                <DockPanel>
+                    <TextBlock
+                        Classes="cardTitle"
+                        DockPanel.Dock="Top"
+                        Text="{x:Static resx:ResUI.GbTraffic}" />
+                    <Grid
+                        Margin="0,0,0,12"
+                        ColumnDefinitions="*,*"
+                        DockPanel.Dock="Top">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Foreground="{DynamicResource GorbeAccentBrush}" Text="{x:Static resx:ResUI.GbDownload}" />
+                            <TextBlock
+                                FontSize="22"
+                                FontWeight="SemiBold"
+                                Text="{Binding DownSpeedText}" />
+                            <TextBlock Classes="muted" Text="{Binding DownTotalText}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock Foreground="{DynamicResource GorbeUploadBrush}" Text="{x:Static resx:ResUI.GbUpload}" />
+                            <TextBlock
+                                FontSize="22"
+                                FontWeight="SemiBold"
+                                Text="{Binding UpSpeedText}" />
+                            <TextBlock Classes="muted" Text="{Binding UpTotalText}" />
+                        </StackPanel>
+                    </Grid>
+                    <controls:TrafficGraph
+                        x:Name="graph"
+                        MinHeight="150"
+                        DownBrush="{DynamicResource GorbeAccentBrush}"
+                        FlowDirection="LeftToRight"
+                        GridBrush="{DynamicResource GorbeBorderBrush}"
+                        UpBrush="{DynamicResource GorbeUploadBrush}" />
+                </DockPanel>
+            </Border>
+
+            <Border
+                Grid.Row="1"
+                Grid.Column="0"
+                Margin="0,0,16,0"
+                VerticalAlignment="Top"
+                Classes="card">
+                <StackPanel Spacing="6">
+                    <TextBlock Classes="cardTitle" Text="{x:Static resx:ResUI.GbActiveServer}" />
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Text="{Binding StatusBar.RunningServerDisplay}"
+                        TextWrapping="Wrap" />
+                    <Grid
+                        Margin="0,8,0,0"
+                        ColumnDefinitions="*,Auto"
+                        RowDefinitions="Auto,8,Auto">
+                        <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbDelay}" />
+                        <TextBlock Grid.Column="1" Text="{Binding DelayText}" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Classes="muted"
+                            Text="{x:Static resx:ResUI.GbExitIp}" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Text="{Binding ExitIpText}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border
+                Grid.Row="1"
+                Grid.Column="1"
+                Classes="card">
+                <StackPanel>
+                    <TextBlock Classes="cardTitle" Text="{x:Static resx:ResUI.GbQuickSwitch}" />
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Classes="muted"
+                        Text="{x:Static resx:ResUI.GbQuickSwitchHint}" />
+                    <ListBox
+                        x:Name="lstQuick"
+                        Height="250"
+                        Background="Transparent"
+                        ItemsSource="{Binding Profiles.ProfileItems}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="dto:ProfileItemModel">
+                                <Grid ColumnDefinitions="14,*,Auto,90">
+                                    <Ellipse
+                                        Width="7"
+                                        Height="7"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        Fill="{DynamicResource GorbeConnectedBrush}"
+                                        IsVisible="{Binding IsActive}" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Remarks}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <TextBlock
+                                        Grid.Column="2"
+                                        Margin="8,0"
+                                        VerticalAlignment="Center"
+                                        Classes="muted"
+                                        Text="{Binding ConfigType}" />
+                                    <TextBlock
+                                        Grid.Column="3"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding DelayVal}"
+                                        TextAlignment="Right" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

@@ -721,7 +721,7 @@
     <value>تفعيل Mux للتعدد</value>
   </data>
   <data name="TbSettingsN" xml:space="preserve">
-    <value>إعدادات v2rayN</value>
+    <value>إعدادات gorbeNG</value>
   </data>
   <data name="TbSettingsPass" xml:space="preserve">
     <value>كلمة مرور المصادقة</value>
@@ -1846,7 +1846,7 @@
     <value>مزوّد الشهادات الجذرية</value>
   </data>
   <data name="TbRootCertificateProviderTip" xml:space="preserve">
-    <value>ينطبق فقط على عمليات التنزيل وطلبات الشبكة لواجهة v2rayN الرسومية. لا يؤثر على التحقق من شهادات النواة.</value>
+    <value>ينطبق فقط على عمليات التنزيل وطلبات الشبكة لواجهة gorbeNG الرسومية. لا يؤثر على التحقق من شهادات النواة.</value>
   </data>
   <data name="TbProxyDialResolveStrategy" xml:space="preserve">
     <value>استراتيجية تحليل عنوان IP للوكيل عند الاتصال به</value>

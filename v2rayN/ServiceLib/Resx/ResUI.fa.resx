@@ -721,7 +721,7 @@
     <value>فعال کردن Mux Multiplexing</value>
   </data>
   <data name="TbSettingsN" xml:space="preserve">
-    <value>تنظیمات v2rayN</value>
+    <value>تنظیمات gorbeNG</value>
   </data>
   <data name="TbSettingsPass" xml:space="preserve">
     <value>مجوز احراز هویت</value>
@@ -1846,7 +1846,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>ارائه‌دهنده‌ی گواهی ریشه</value>
   </data>
   <data name="TbRootCertificateProviderTip" xml:space="preserve">
-    <value>فقط روی دانلودها و درخواست‌های شبکه‌ی رابط کاربری v2rayN اعمال می‌شود و بر اعتبارسنجی گواهی توسط هسته تأثیری ندارد.</value>
+    <value>فقط روی دانلودها و درخواست‌های شبکه‌ی رابط کاربری gorbeNG اعمال می‌شود و بر اعتبارسنجی گواهی توسط هسته تأثیری ندارد.</value>
   </data>
   <data name="TbProxyDialResolveStrategy" xml:space="preserve">
     <value>استراتژی resolve در اتصال پروکسی</value>
@@ -2072,5 +2072,158 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="TbRuleFieldOutboundTag" xml:space="preserve">
     <value>تگ خروجی</value>
+  </data>
+  <data name="GbNavHome" xml:space="preserve">
+    <value>خانه</value>
+  </data>
+  <data name="GbNavServers" xml:space="preserve">
+    <value>سرورها</value>
+  </data>
+  <data name="GbNavTools" xml:space="preserve">
+    <value>ابزارها</value>
+  </data>
+  <data name="GbNavLogs" xml:space="preserve">
+    <value>گزارش‌ها</value>
+  </data>
+  <data name="GbConnect" xml:space="preserve">
+    <value>اتصال</value>
+  </data>
+  <data name="GbDisconnect" xml:space="preserve">
+    <value>قطع اتصال</value>
+  </data>
+  <data name="GbConnected" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="GbConnecting" xml:space="preserve">
+    <value>در حال اتصال…</value>
+  </data>
+  <data name="GbDisconnected" xml:space="preserve">
+    <value>قطع</value>
+  </data>
+  <data name="GbFailed" xml:space="preserve">
+    <value>اتصال ناموفق</value>
+  </data>
+  <data name="GbNoResponse" xml:space="preserve">
+    <value>بدون پاسخ</value>
+  </data>
+  <data name="GbModeTun" xml:space="preserve">
+    <value>TUN: همه برنامه‌ها</value>
+  </data>
+  <data name="GbModeSystemProxy" xml:space="preserve">
+    <value>پروکسی سیستم</value>
+  </data>
+  <data name="GbModeLocalOnly" xml:space="preserve">
+    <value>فقط پروکسی محلی: برنامه‌ها هدایت نمی‌شوند</value>
+  </data>
+  <data name="GbActiveServer" xml:space="preserve">
+    <value>سرور فعال</value>
+  </data>
+  <data name="GbQuickSwitch" xml:space="preserve">
+    <value>تعویض سریع</value>
+  </data>
+  <data name="GbQuickSwitchHint" xml:space="preserve">
+    <value>برای تعویض، روی سرور دابل‌کلیک کنید</value>
+  </data>
+  <data name="GbTraffic" xml:space="preserve">
+    <value>ترافیک زنده</value>
+  </data>
+  <data name="GbDownload" xml:space="preserve">
+    <value>دانلود</value>
+  </data>
+  <data name="GbUpload" xml:space="preserve">
+    <value>آپلود</value>
+  </data>
+  <data name="GbDelay" xml:space="preserve">
+    <value>تأخیر</value>
+  </data>
+  <data name="GbExitIp" xml:space="preserve">
+    <value>آی‌پی خروجی</value>
+  </data>
+  <data name="GbScanTitle" xml:space="preserve">
+    <value>اسکنر آی‌پی تمیز / CDN</value>
+  </data>
+  <data name="GbScanDesc" xml:space="preserve">
+    <value>آدرس‌های کلودفلر را که از شبکه شما پاسخ می‌دهند پیدا می‌کند. اول TUN را خاموش کنید.</value>
+  </data>
+  <data name="GbScanRanges" xml:space="preserve">
+    <value>محدوده‌های آی‌پی (IPv4، CIDR)</value>
+  </data>
+  <data name="GbScanHost" xml:space="preserve">
+    <value>دامنه تست</value>
+  </data>
+  <data name="GbScanCount" xml:space="preserve">
+    <value>تعداد آدرس</value>
+  </data>
+  <data name="GbScanConcurrency" xml:space="preserve">
+    <value>تست هم‌زمان</value>
+  </data>
+  <data name="GbScanStart" xml:space="preserve">
+    <value>شروع / توقف اسکن</value>
+  </data>
+  <data name="GbScanCopy" xml:space="preserve">
+    <value>کپی آی‌پی</value>
+  </data>
+  <data name="GbScanApply" xml:space="preserve">
+    <value>ساخت کپی سرور با این آی‌پی</value>
+  </data>
+  <data name="GbScanProgress" xml:space="preserve">
+    <value>{0} از {1} تست شد</value>
+  </data>
+  <data name="GbScanInvalidHost" xml:space="preserve">
+    <value>یک دامنه معتبر وارد کنید.</value>
+  </data>
+  <data name="GbScanTunOn" xml:space="preserve">
+    <value>TUN روشن است و نتیجه درست نخواهد بود. خاموشش کنید و دوباره اسکن کنید.</value>
+  </data>
+  <data name="GbScanApplied" xml:space="preserve">
+    <value>یک کپی از سرور با آی‌پی جدید اضافه شد.</value>
+  </data>
+  <data name="GbScanApplyUnsupported" xml:space="preserve">
+    <value>فقط برای سرور TLS پشت CDN (وب‌سوکت، gRPC، XHTTP یا HTTPUpgrade) کار می‌کند.</value>
+  </data>
+  <data name="GbFailoverTitle" xml:space="preserve">
+    <value>تعویض خودکار سرور</value>
+  </data>
+  <data name="GbFailoverDesc" xml:space="preserve">
+    <value>اگر اتصال پاسخ ندهد، به سریع‌ترین سرور سالم گروه فعلی می‌رود.</value>
+  </data>
+  <data name="GbFailoverInterval" xml:space="preserve">
+    <value>بررسی هر (ثانیه)</value>
+  </data>
+  <data name="GbFailoverThreshold" xml:space="preserve">
+    <value>تعداد خطا قبل از تعویض</value>
+  </data>
+  <data name="GbFailoverSave" xml:space="preserve">
+    <value>ذخیره</value>
+  </data>
+  <data name="GbFailoverSearching" xml:space="preserve">
+    <value>اتصال قطع شد. در حال یافتن سرور سالم…</value>
+  </data>
+  <data name="GbFailoverNone" xml:space="preserve">
+    <value>سرور سالمی پیدا نشد.</value>
+  </data>
+  <data name="GbFailoverSwitched" xml:space="preserve">
+    <value>به یک سرور سالم منتقل شدید.</value>
+  </data>
+  <data name="GbSpeedTitle" xml:space="preserve">
+    <value>تست سرعت</value>
+  </data>
+  <data name="GbSpeedDesc" xml:space="preserve">
+    <value>تست اتصال فعال حدود ۱۵ مگابایت مصرف دارد. تست همه سرورها برای هر سرور ۱۰ مگابایت یا بیشتر دانلود می‌کند.</value>
+  </data>
+  <data name="GbSpeedActive" xml:space="preserve">
+    <value>تست اتصال فعال</value>
+  </data>
+  <data name="GbSpeedAllDelay" xml:space="preserve">
+    <value>تأخیر همه سرورها</value>
+  </data>
+  <data name="GbSpeedAll" xml:space="preserve">
+    <value>سرعت همه سرورها</value>
+  </data>
+  <data name="GbSpeedStop" xml:space="preserve">
+    <value>توقف</value>
+  </data>
+  <data name="GbAccent" xml:space="preserve">
+    <value>رنگ اصلی</value>
   </data>
 </root>

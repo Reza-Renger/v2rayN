@@ -1,3 +1,12 @@
+# gorbeNG for Windows
+
+gorbeNG is a modified version of [v2rayN](https://github.com/2dust/v2rayN) by 2dust and contributors, distributed under the same GPL-3.0 license.
+It adds a new interface, a CDN IP scanner and automatic failover. It contains no servers: you bring your own configs.
+
+Builds come from `.github/workflows/gorbeng-windows.yml`. The original README follows.
+
+---
+
 # v2rayN
 
 ### A GUI client for Windows, Linux and macOS. Support [Xray](https://github.com/XTLS/Xray-core) and [sing-box](https://github.com/SagerNet/sing-box) and [others](https://github.com/2dust/v2rayN/wiki/List-of-supported-cores)

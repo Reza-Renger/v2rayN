@@ -76,8 +76,8 @@ public sealed class CoreInfoManager
     {
         return type switch
         {
-            ECoreType.v2rayN => !Utils.IsPackagedInstall()
-                && (!Utils.IsLinux() || !string.IsNullOrEmpty(GetCoreInfo(type)?.GetLinuxDownloadUrl(RuntimeInformation.ProcessArchitecture))),
+            // The upstream release would replace gorbeNG with v2rayN; only the cores update themselves.
+            ECoreType.v2rayN => false,
             ECoreType.Xray => true,
             ECoreType.mihomo => true,
             ECoreType.sing_box => true,

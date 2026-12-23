@@ -110,7 +110,7 @@ public static class ConfigTextHandler
             IcmpRouting = Global.TunIcmpRoutingPolicies.First(),
             EnableLegacyProtect = true,
         };
-        config.GuiItem ??= new();
+        config.GuiItem ??= new() { DisplayRealTimeSpeed = true };
         if (!Global.RootCertProviders.Contains(config.GuiItem.RootCertProvider))
         {
             config.GuiItem.RootCertProvider = Global.RootCertProviders.First();
@@ -119,6 +119,8 @@ public static class ConfigTextHandler
         config.SubscriptionWorkflowItem ??= new();
 
         config.UiItem ??= new();
+        config.UiItem.CurrentTheme ??= nameof(ETheme.Dark);
+        config.FailoverItem ??= new();
         config.UiItem.MainColumnItem ??= [];
         config.UiItem.WindowSizeItem ??= [];
         if (config.UiItem.FrozenColumnCount == null)

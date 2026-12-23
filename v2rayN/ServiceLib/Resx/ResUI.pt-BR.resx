@@ -721,7 +721,7 @@
     <value>Ativar multiplexação Mux</value>
   </data>
   <data name="TbSettingsN" xml:space="preserve">
-    <value>Configurações do v2rayN</value>
+    <value>Configurações do gorbeNG</value>
   </data>
   <data name="TbSettingsPass" xml:space="preserve">
     <value>Senha de autenticação</value>
@@ -1846,7 +1846,7 @@ A ação "Obter certificado" pode falhar se for usado um certificado autoassinad
     <value>Provedor de certificados raiz</value>
   </data>
   <data name="TbRootCertificateProviderTip" xml:space="preserve">
-    <value>Vale só para os downloads e requisições de rede da interface do v2rayN. Não afeta a validação de certificados do núcleo.</value>
+    <value>Vale só para os downloads e requisições de rede da interface do gorbeNG. Não afeta a validação de certificados do núcleo.</value>
   </data>
   <data name="TbProxyDialResolveStrategy" xml:space="preserve">
     <value>Estratégia de resolução na discagem do proxy</value>

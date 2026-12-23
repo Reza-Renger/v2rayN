@@ -22,6 +22,7 @@ public class SimpleViewLocator : IDataTemplate
         RegisterViewFactory<DNSSettingViewModel, DNSSettingWindow>();
         RegisterViewFactory<FullConfigTemplateViewModel, FullConfigTemplateWindow>();
         RegisterViewFactory<GlobalHotkeySettingViewModel, GlobalHotkeySettingWindow>();
+        RegisterViewFactory<HomeViewModel, HomeView>();
         RegisterViewFactory<MainWindowViewModel, MainWindow>();
         RegisterViewFactory<MsgViewModel, MsgView>();
         RegisterViewFactory<OptionSettingViewModel, OptionSettingWindow>();
@@ -34,6 +35,7 @@ public class SimpleViewLocator : IDataTemplate
         RegisterViewFactory<SubEditViewModel, SubEditWindow>();
         RegisterViewFactory<SubSettingViewModel, SubSettingWindow>();
         RegisterViewFactory<ThemeSettingViewModel, ThemeSettingView>();
+        RegisterViewFactory<ToolsViewModel, ToolsView>();
     }
 
     public static SimpleViewLocator Instance => _instance.Value;

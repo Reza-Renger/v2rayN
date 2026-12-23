@@ -8,10 +8,11 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
-    Title="v2rayN"
+    Title="gorbeNG"
     Width="1200"
     Height="800"
-    MinWidth="600"
+    MinWidth="860"
+    MinHeight="560"
     x:DataType="vms:MainWindowViewModel"
     Design.DataContext="{x:Static dd:DesignData.MainWindow}"
     Icon="/Assets/NotifyIcon1.ico"
@@ -20,6 +21,73 @@
     mc:Ignorable="d">
     <dialogHost:DialogHost CloseOnClickAway="True" DisableOpeningAnimation="True">
         <DockPanel>
+            <Border
+                x:Name="sidebar"
+                Width="190"
+                Padding="8"
+                Background="{DynamicResource GorbeSidebarBrush}"
+                BorderBrush="{DynamicResource GorbeBorderBrush}"
+                BorderThickness="0,0,1,0"
+                DockPanel.Dock="Left">
+                <DockPanel>
+                    <Button
+                        x:Name="btnSidebar"
+                        Margin="4,4,4,12"
+                        HorizontalAlignment="Left"
+                        Classes="IconButton"
+                        DockPanel.Dock="Top">
+                        <Path
+                            Width="16"
+                            Height="16"
+                            Data="M3,6 L21,6 M3,12 L21,12 M3,18 L21,18"
+                            Stretch="Uniform"
+                            Stroke="{DynamicResource GorbeMutedBrush}"
+                            StrokeThickness="2" />
+                    </Button>
+                    <ListBox
+                        x:Name="navList"
+                        Classes="nav"
+                        SelectedIndex="0">
+                        <ListBoxItem x:Name="navHome">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Path Data="M3,11 L12,3 L21,11 M5,9 L5,21 L19,21 L19,9" />
+                                <TextBlock Text="{x:Static resx:ResUI.GbNavHome}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem x:Name="navServers">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Path Data="M3,4 L21,4 L21,10 L3,10 Z M3,14 L21,14 L21,20 L3,20 Z M7,7 L8,7 M7,17 L8,17" />
+                                <TextBlock Text="{x:Static resx:ResUI.GbNavServers}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem x:Name="navTools">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Path Data="M4,6 L20,6 M4,12 L20,12 M4,18 L20,18 M8,4 L8,8 M16,10 L16,14 M10,16 L10,20" />
+                                <TextBlock Text="{x:Static resx:ResUI.GbNavTools}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem x:Name="navLogs">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Path Data="M5,3 L19,3 L19,21 L5,21 Z M8,8 L16,8 M8,12 L16,12 M8,16 L13,16" />
+                                <TextBlock Text="{x:Static resx:ResUI.GbNavLogs}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem x:Name="navProxies" IsVisible="False">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Path Data="M12,3 L21,12 L12,21 L3,12 Z" />
+                                <TextBlock Text="{x:Static resx:ResUI.TbProxies}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem x:Name="navConnections" IsVisible="False">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Path Data="M4,8 L20,8 M16,4 L20,8 L16,12 M20,16 L4,16 M8,12 L4,16 L8,20" />
+                                <TextBlock Text="{x:Static resx:ResUI.TbConnections}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
             <DockPanel Margin="{StaticResource Margin8}" DockPanel.Dock="Top">
                 <ContentControl x:Name="conTheme" DockPanel.Dock="Right" />
                 <Menu Margin="{StaticResource Margin4}">
@@ -101,8 +169,6 @@
 
                     <MenuItem x:Name="menuReload" Header="{x:Static resx:ResUI.menuReload}" />
 
-                    <MenuItem x:Name="menuPromotion" Header="{x:Static resx:ResUI.menuPromotion}" />
-
                     <MenuItem x:Name="menuClose" Header="{x:Static resx:ResUI.menuExit}" />
                 </Menu>
 
@@ -116,40 +182,7 @@
 
             <ContentControl x:Name="contentStatusBarView" DockPanel.Dock="Bottom" />
 
-            <Grid
-                x:Name="gridMain"
-                ColumnDefinitions="1*,10,1*"
-                IsVisible="False">
-                <ContentControl x:Name="tabProfiles" Grid.Column="0" />
-                <GridSplitter
-                    x:Name="gridSplitter"
-                    Grid.Column="1"
-                    HorizontalAlignment="Stretch" />
-                <DockPanel x:Name="tabDockPanel" Grid.Column="2">
-                    <TabStrip
-                        x:Name="tabStripH"
-                        Margin="{StaticResource MarginLr8}"
-                        DockPanel.Dock="Top">
-                        <TabStrip.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel Orientation="Horizontal" />
-                            </ItemsPanelTemplate>
-                        </TabStrip.ItemsPanel>
-                    </TabStrip>
-                    <TabStrip
-                        x:Name="tabStripV"
-                        Margin="{StaticResource MarginLr8}"
-                        DockPanel.Dock="Left"
-                        IsVisible="False">
-                        <TabStrip.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel Orientation="Vertical" />
-                            </ItemsPanelTemplate>
-                        </TabStrip.ItemsPanel>
-                    </TabStrip>
-                    <ContentControl x:Name="tabContent" />
-                </DockPanel>
-            </Grid>
+            <ContentControl x:Name="pageContent" />
         </DockPanel>
     </dialogHost:DialogHost>
 </Window>

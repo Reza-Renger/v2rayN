@@ -721,7 +721,7 @@
     <value>Turn on Mux Multiplexing</value>
   </data>
   <data name="TbSettingsN" xml:space="preserve">
-    <value>v2rayN settings</value>
+    <value>gorbeNG settings</value>
   </data>
   <data name="TbSettingsPass" xml:space="preserve">
     <value>Auth pass</value>
@@ -1852,7 +1852,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>Root Certificate Provider</value>
   </data>
   <data name="TbRootCertificateProviderTip" xml:space="preserve">
-    <value>Only applies to the v2rayN GUI's downloads and network requests. Does not affect the core's certificate validation.</value>
+    <value>Only applies to the gorbeNG GUI's downloads and network requests. Does not affect the core's certificate validation.</value>
   </data>
   <data name="TbProxyDialResolveStrategy" xml:space="preserve">
     <value>Proxy Dial Resolution Strategy</value>
@@ -2111,5 +2111,158 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="MsgMuxMinStreamsIgnored" xml:space="preserve">
     <value>MUX uses max_streams mode, min_streams ({0}) will be ignored</value>
+  </data>
+  <data name="GbNavHome" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="GbNavServers" xml:space="preserve">
+    <value>Servers</value>
+  </data>
+  <data name="GbNavTools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="GbNavLogs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="GbConnect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="GbDisconnect" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="GbConnected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="GbConnecting" xml:space="preserve">
+    <value>Connecting…</value>
+  </data>
+  <data name="GbDisconnected" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="GbFailed" xml:space="preserve">
+    <value>Connection failed</value>
+  </data>
+  <data name="GbNoResponse" xml:space="preserve">
+    <value>No response</value>
+  </data>
+  <data name="GbModeTun" xml:space="preserve">
+    <value>TUN: all apps</value>
+  </data>
+  <data name="GbModeSystemProxy" xml:space="preserve">
+    <value>System proxy</value>
+  </data>
+  <data name="GbModeLocalOnly" xml:space="preserve">
+    <value>Local proxy only: apps are not routed</value>
+  </data>
+  <data name="GbActiveServer" xml:space="preserve">
+    <value>Active server</value>
+  </data>
+  <data name="GbQuickSwitch" xml:space="preserve">
+    <value>Quick switch</value>
+  </data>
+  <data name="GbQuickSwitchHint" xml:space="preserve">
+    <value>Double-click a server to switch</value>
+  </data>
+  <data name="GbTraffic" xml:space="preserve">
+    <value>Live traffic</value>
+  </data>
+  <data name="GbDownload" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="GbUpload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="GbDelay" xml:space="preserve">
+    <value>Latency</value>
+  </data>
+  <data name="GbExitIp" xml:space="preserve">
+    <value>Exit IP</value>
+  </data>
+  <data name="GbScanTitle" xml:space="preserve">
+    <value>Clean IP / CDN scanner</value>
+  </data>
+  <data name="GbScanDesc" xml:space="preserve">
+    <value>Finds Cloudflare addresses that answer from your network. Turn TUN off first.</value>
+  </data>
+  <data name="GbScanRanges" xml:space="preserve">
+    <value>IP ranges (IPv4, CIDR)</value>
+  </data>
+  <data name="GbScanHost" xml:space="preserve">
+    <value>Test domain</value>
+  </data>
+  <data name="GbScanCount" xml:space="preserve">
+    <value>Addresses to test</value>
+  </data>
+  <data name="GbScanConcurrency" xml:space="preserve">
+    <value>Parallel tests</value>
+  </data>
+  <data name="GbScanStart" xml:space="preserve">
+    <value>Start / stop scan</value>
+  </data>
+  <data name="GbScanCopy" xml:space="preserve">
+    <value>Copy IP</value>
+  </data>
+  <data name="GbScanApply" xml:space="preserve">
+    <value>Add to active server copy</value>
+  </data>
+  <data name="GbScanProgress" xml:space="preserve">
+    <value>{0} of {1} tested</value>
+  </data>
+  <data name="GbScanInvalidHost" xml:space="preserve">
+    <value>Enter a valid domain name.</value>
+  </data>
+  <data name="GbScanTunOn" xml:space="preserve">
+    <value>TUN is on, so results would be wrong. Turn it off and scan again.</value>
+  </data>
+  <data name="GbScanApplied" xml:space="preserve">
+    <value>A copy of the server with the new IP was added.</value>
+  </data>
+  <data name="GbScanApplyUnsupported" xml:space="preserve">
+    <value>This works only for a TLS server behind a CDN (WebSocket, gRPC, XHTTP or HTTPUpgrade).</value>
+  </data>
+  <data name="GbFailoverTitle" xml:space="preserve">
+    <value>Smart failover</value>
+  </data>
+  <data name="GbFailoverDesc" xml:space="preserve">
+    <value>When the connection stops responding, switches to the fastest working server of the current group.</value>
+  </data>
+  <data name="GbFailoverInterval" xml:space="preserve">
+    <value>Check every (seconds)</value>
+  </data>
+  <data name="GbFailoverThreshold" xml:space="preserve">
+    <value>Failures before switching</value>
+  </data>
+  <data name="GbFailoverSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="GbFailoverSearching" xml:space="preserve">
+    <value>Connection lost. Looking for a working server…</value>
+  </data>
+  <data name="GbFailoverNone" xml:space="preserve">
+    <value>No working server was found.</value>
+  </data>
+  <data name="GbFailoverSwitched" xml:space="preserve">
+    <value>Switched to a working server.</value>
+  </data>
+  <data name="GbSpeedTitle" xml:space="preserve">
+    <value>Speed test</value>
+  </data>
+  <data name="GbSpeedDesc" xml:space="preserve">
+    <value>The active test uses about 15 MB. Testing every server downloads up to 10 MB or more per server.</value>
+  </data>
+  <data name="GbSpeedActive" xml:space="preserve">
+    <value>Test active connection</value>
+  </data>
+  <data name="GbSpeedAllDelay" xml:space="preserve">
+    <value>Latency of all servers</value>
+  </data>
+  <data name="GbSpeedAll" xml:space="preserve">
+    <value>Speed of all servers</value>
+  </data>
+  <data name="GbSpeedStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="GbAccent" xml:space="preserve">
+    <value>Accent color</value>
   </data>
 </root>

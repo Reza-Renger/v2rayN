@@ -257,7 +257,7 @@ public class SubscriptionHandler
                 throw new FormatException(ResUI.SubRequestHeadersInvalid);
             }
 
-            var userAgent = _item.UserAgent.IsNullOrEmpty() ? Utils.GetVersion(false) : _item.UserAgent;
+            var userAgent = _item.UserAgent.IsNullOrEmpty() ? $"{Global.SubscriptionUserAgentName}/{Utils.GetVersionInfo()}" : _item.UserAgent;
             //var proxyDownloadService = new DownloadService
             //{
             //    GetHandlerFunc = () =>

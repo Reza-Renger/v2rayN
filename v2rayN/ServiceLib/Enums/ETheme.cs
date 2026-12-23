@@ -4,6 +4,7 @@ public enum ETheme
 {
     FollowSystem,
     Dark,
+    Amoled,
     Light,
     Aquatic,
     Desert,

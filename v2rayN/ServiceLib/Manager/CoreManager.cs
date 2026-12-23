@@ -18,6 +18,27 @@ public class CoreManager
     private Func<bool, string, Task>? _updateFunc;
     private const string _tag = "CoreHandler";
 
+    public bool IsRunning
+    {
+        get
+        {
+            try
+            {
+                return _processService is { HasExited: false };
+            }
+            catch
+            {
+                // The process object can be disposed while the core is being replaced
+                return false;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Set while the user keeps the connection off, so that background work does not bring it back.
+    /// </summary>
+    public bool UserStopped { get; set; }
+
     public async Task Init(Config config, Func<bool, string, Task> updateFunc)
     {
         _config = config;

@@ -17,6 +17,8 @@ public partial class MainWindowViewModel : MyReactiveObject
     public BackupAndRestoreViewModel BackupAndRestoreViewModel { get; } = new();
     public SubscriptionWorkflowViewModel SubscriptionWorkflowViewModel { get; }
     public StatusBarViewModel StatusBarViewModel { get; } = StatusBarViewModel.Instance;
+    public HomeViewModel HomeViewModel { get; }
+    public ToolsViewModel ToolsViewModel { get; }
 
     #region Menu
 
@@ -95,6 +97,8 @@ public partial class MainWindowViewModel : MyReactiveObject
         BlIsWindows = Utils.IsWindows();
         MainGirdOrientation = _config.UiItem.MainGirdOrientation;
         SubscriptionWorkflowViewModel = new SubscriptionWorkflowViewModel(ProfilesViewModel);
+        HomeViewModel = new HomeViewModel(this);
+        ToolsViewModel = new ToolsViewModel(this);
 
         #region WhenAnyValue && ReactiveCommand
 
@@ -239,7 +243,7 @@ public partial class MainWindowViewModel : MyReactiveObject
 
         ReloadCmd = ReactiveCommand.CreateFromTask(async () =>
         {
-            await Reload();
+            await ConnectAsync();
         });
 
         RegionalPresetDefaultCmd = ReactiveCommand.CreateFromTask(async () =>
@@ -341,6 +345,9 @@ public partial class MainWindowViewModel : MyReactiveObject
         }
         await RefreshServersDispatcherAsync();
 
+        var failover = new FailoverService(_config, IsConnectionActive, SwitchServerAsync);
+        _ = Task.Run(() => failover.RunAsync());
+
         await Reload();
     }
 
@@ -379,6 +386,7 @@ public partial class MainWindowViewModel : MyReactiveObject
 
     private async Task UpdateStatisticsHandler(ServerSpeedItem update)
     {
+        HomeViewModel.AddTraffic(update.ProxyUp, update.ProxyDown);
         if (!AppManager.Instance.ShowInTaskbar)
         {
             return;
@@ -656,8 +664,62 @@ public partial class MainWindowViewModel : MyReactiveObject
     private bool _hasNextReloadJob = false;
     private readonly SemaphoreSlim _reloadSemaphore = new(1, 1);
 
+    private bool IsConnectionActive()
+    {
+        return !CoreManager.Instance.UserStopped
+            && HomeViewModel.State is EConnectionState.Connected or EConnectionState.Failed;
+    }
+
+    public async Task ConnectAsync()
+    {
+        CoreManager.Instance.UserStopped = false;
+        await Reload();
+
+        // Without TUN or a system proxy nothing would use the connection.
+        if (CoreManager.Instance.IsRunning
+            && !_config.TunModeItem.EnableTun
+            && _config.SystemProxyItem.SysProxyType == ESysProxyType.ForcedClear)
+        {
+            AppEvents.SysProxyChangeRequested.Publish(ESysProxyType.ForcedChange);
+        }
+    }
+
+    public async Task DisconnectAsync()
+    {
+        CoreManager.Instance.UserStopped = true;
+        await _reloadSemaphore.WaitAsync();
+        try
+        {
+            await Task.Run(async () =>
+            {
+                await SysProxyHandler.UpdateSysProxy(_config, true);
+                await CoreManager.Instance.CoreStop();
+            });
+            HomeViewModel.SetState(EConnectionState.Disconnected);
+        }
+        finally
+        {
+            _reloadSemaphore.Release();
+        }
+    }
+
+    public async Task SwitchServerAsync(string indexId)
+    {
+        if (await ConfigTextHandler.SetDefaultServerIndex(indexId) != 0)
+        {
+            return;
+        }
+        await RefreshServersDispatcherAsync();
+        await Reload();
+    }
+
     public async Task Reload()
     {
+        if (CoreManager.Instance.UserStopped)
+        {
+            return;
+        }
+
         //If there are unfinished reload job, marked with next job.
         if (!await _reloadSemaphore.WaitAsync(0))
         {
@@ -688,9 +750,11 @@ public partial class MainWindowViewModel : MyReactiveObject
                 NoticeManager.Instance.Enqueue(ResUI.CheckServerSettings);
                 return;
             }
+            HomeViewModel.SetState(EConnectionState.Connecting);
             var allResult = await CoreConfigContextBuilder.BuildAll(_config, profileItem);
             if (NoticeManager.Instance.NotifyValidatorResult(allResult.CombinedValidatorResult) && !allResult.Success)
             {
+                SyncConnectionState();
                 return;
             }
 
@@ -700,9 +764,11 @@ public partial class MainWindowViewModel : MyReactiveObject
                 await SysProxyHandler.UpdateSysProxy(_config, false);
                 await Task.Delay(1000);
             });
+            SyncConnectionState();
             RxSchedulers.MainThreadScheduler.Schedule(async () =>
             {
                 var result = await StatusBarViewModel.TestServerAvailability();
+                HomeViewModel.SetAvailability(result);
                 if (result == null || profileItem.IndexId.IsNullOrEmpty())
                 {
                     return;
@@ -744,6 +810,11 @@ public partial class MainWindowViewModel : MyReactiveObject
                 await Reload();
             }
         }
+    }
+
+    private void SyncConnectionState()
+    {
+        HomeViewModel.SetState(CoreManager.Instance.IsRunning ? EConnectionState.Connected : EConnectionState.Failed);
     }
 
     private void ReloadResult(bool showClashUI)

@@ -1,4 +1,5 @@
 using Semi.Avalonia;
+using v2rayN.Desktop.Common;
 
 namespace v2rayN.Desktop.ViewModels;
 
@@ -7,6 +8,8 @@ public partial class ThemeSettingViewModel : MyReactiveObject
     private const double DefaultFontSize = 14.0;
 
     [Reactive] public partial string CurrentTheme { get; set; }
+
+    [Reactive] public partial string CurrentAccent { get; set; }
 
     [Reactive] public partial int CurrentFontSize { get; set; }
 
@@ -23,6 +26,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
     private void RestoreUI()
     {
         ModifyTheme();
+        AppThemes.ApplyAccent(CurrentAccent);
         ModifyFontFamily();
         ModifyFontSize();
     }
@@ -30,6 +34,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
     private void BindingUI()
     {
         CurrentTheme = _config.UiItem.CurrentTheme;
+        CurrentAccent = _config.UiItem.AccentColor ?? AppThemes.DefaultAccent;
         CurrentFontSize = _config.UiItem.CurrentFontSize;
         CurrentLanguage = _config.UiItem.CurrentLanguage;
 
@@ -44,6 +49,18 @@ public partial class ThemeSettingViewModel : MyReactiveObject
                 {
                     _config.UiItem.CurrentTheme = CurrentTheme;
                     ModifyTheme();
+                    await ConfigTextHandler.SaveConfig();
+                }
+            });
+
+        this.WhenAnyValue(x => x.CurrentAccent)
+            .Where(y => y.IsNotEmpty())
+            .SubscribeAsync(async _ =>
+            {
+                if (_config.UiItem.AccentColor != CurrentAccent)
+                {
+                    _config.UiItem.AccentColor = CurrentAccent;
+                    AppThemes.ApplyAccent(CurrentAccent);
                     await ConfigTextHandler.SaveConfig();
                 }
             });
@@ -84,6 +101,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
         app.RequestedThemeVariant = CurrentTheme switch
         {
             nameof(ETheme.Dark) => ThemeVariant.Dark,
+            nameof(ETheme.Amoled) => AppThemes.Amoled,
             nameof(ETheme.Light) => ThemeVariant.Light,
             nameof(ETheme.Aquatic) => SemiTheme.Aquatic,
             nameof(ETheme.Desert) => SemiTheme.Desert,

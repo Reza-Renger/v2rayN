@@ -684,9 +684,11 @@
                             Grid.Column="0"
                             Margin="{StaticResource Margin4}"
                             VerticalAlignment="Center"
+                            IsVisible="False"
                             Text="{x:Static resx:ResUI.TbSettingsMainGirdOrientation}" />
                         <ComboBox
                             x:Name="cmbMainGirdOrientation"
+                            IsVisible="False"
                             Grid.Row="13"
                             Grid.Column="1"
                             Width="200"

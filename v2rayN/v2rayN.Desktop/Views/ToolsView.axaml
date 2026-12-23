@@ -1,0 +1,164 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.ToolsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dto="clr-namespace:ServiceLib.Models.Dto;assembly=ServiceLib"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:ToolsViewModel">
+    <ScrollViewer>
+        <StackPanel
+            MaxWidth="1100"
+            Margin="24,8,24,24"
+            Spacing="16">
+            <Border Classes="card">
+                <StackPanel Spacing="10">
+                    <TextBlock Classes="cardTitle" Text="{x:Static resx:ResUI.GbSpeedTitle}" />
+                    <TextBlock
+                        Classes="muted"
+                        Text="{x:Static resx:ResUI.GbSpeedDesc}"
+                        TextWrapping="Wrap" />
+                    <WrapPanel>
+                        <Button
+                            x:Name="btnSpeedActive"
+                            Margin="0,0,8,8"
+                            Content="{x:Static resx:ResUI.GbSpeedActive}" />
+                        <Button
+                            x:Name="btnAllDelay"
+                            Margin="0,0,8,8"
+                            Content="{x:Static resx:ResUI.GbSpeedAllDelay}" />
+                        <Button
+                            x:Name="btnAllSpeed"
+                            Margin="0,0,8,8"
+                            Content="{x:Static resx:ResUI.GbSpeedAll}" />
+                        <Button
+                            x:Name="btnStopTests"
+                            Margin="0,0,8,8"
+                            Content="{x:Static resx:ResUI.GbSpeedStop}" />
+                    </WrapPanel>
+                    <TextBlock
+                        FontSize="18"
+                        FontWeight="SemiBold"
+                        Text="{Binding SpeedStatus}" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+                <StackPanel Spacing="10">
+                    <DockPanel>
+                        <ToggleSwitch
+                            DockPanel.Dock="Right"
+                            IsChecked="{Binding FailoverEnabled}"
+                            Theme="{DynamicResource SimpleToggleSwitch}" />
+                        <TextBlock Classes="cardTitle" Text="{x:Static resx:ResUI.GbFailoverTitle}" />
+                    </DockPanel>
+                    <TextBlock
+                        Classes="muted"
+                        Text="{x:Static resx:ResUI.GbFailoverDesc}"
+                        TextWrapping="Wrap" />
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,16,8" Spacing="4">
+                            <TextBlock Text="{x:Static resx:ResUI.GbFailoverInterval}" />
+                            <NumericUpDown
+                                Width="160"
+                                FormatString="0"
+                                Increment="5"
+                                Maximum="600"
+                                Minimum="10"
+                                Value="{Binding FailoverInterval}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8" Spacing="4">
+                            <TextBlock Text="{x:Static resx:ResUI.GbFailoverThreshold}" />
+                            <NumericUpDown
+                                Width="160"
+                                FormatString="0"
+                                Maximum="10"
+                                Minimum="1"
+                                Value="{Binding FailoverThreshold}" />
+                        </StackPanel>
+                        <Button
+                            x:Name="btnSaveFailover"
+                            Margin="0,0,0,8"
+                            VerticalAlignment="Bottom"
+                            Content="{x:Static resx:ResUI.GbFailoverSave}" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+                <StackPanel Spacing="10">
+                    <TextBlock Classes="cardTitle" Text="{x:Static resx:ResUI.GbScanTitle}" />
+                    <TextBlock
+                        Classes="muted"
+                        Text="{x:Static resx:ResUI.GbScanDesc}"
+                        TextWrapping="Wrap" />
+                    <Grid ColumnDefinitions="*,16,220">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="{x:Static resx:ResUI.GbScanRanges}" />
+                            <TextBox
+                                Height="190"
+                                AcceptsReturn="True"
+                                Text="{Binding ScanRanges}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="{x:Static resx:ResUI.GbScanHost}" />
+                            <TextBox Text="{Binding ScanHost}" />
+                            <TextBlock Text="{x:Static resx:ResUI.GbScanCount}" />
+                            <NumericUpDown
+                                FormatString="0"
+                                Increment="50"
+                                Maximum="2000"
+                                Minimum="10"
+                                Value="{Binding ScanCount}" />
+                            <TextBlock Text="{x:Static resx:ResUI.GbScanConcurrency}" />
+                            <NumericUpDown
+                                FormatString="0"
+                                Increment="8"
+                                Maximum="64"
+                                Minimum="1"
+                                Value="{Binding ScanConcurrency}" />
+                        </StackPanel>
+                    </Grid>
+                    <WrapPanel>
+                        <Button
+                            x:Name="btnScan"
+                            Margin="0,0,8,8"
+                            Content="{x:Static resx:ResUI.GbScanStart}" />
+                        <Button
+                            x:Name="btnCopyIp"
+                            Margin="0,0,8,8"
+                            Content="{x:Static resx:ResUI.GbScanCopy}" />
+                        <Button
+                            x:Name="btnApplyIp"
+                            Margin="0,0,8,8"
+                            Content="{x:Static resx:ResUI.GbScanApply}" />
+                    </WrapPanel>
+                    <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsScanning}" />
+                    <TextBlock Text="{Binding ScanStatus}" TextWrapping="Wrap" />
+                    <ListBox
+                        Height="260"
+                        Background="Transparent"
+                        ItemsSource="{Binding ScanResults}"
+                        SelectedItem="{Binding SelectedResult}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="dto:CdnScanResult">
+                                <Grid ColumnDefinitions="*,80,110,110">
+                                    <TextBlock Text="{Binding Ip}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Colo}" />
+                                    <TextBlock
+                                        Grid.Column="2"
+                                        Classes="muted"
+                                        Text="{Binding TcpText}" />
+                                    <TextBlock
+                                        Grid.Column="3"
+                                        FontWeight="SemiBold"
+                                        Text="{Binding TotalText}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

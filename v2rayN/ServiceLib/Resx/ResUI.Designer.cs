@@ -6038,5 +6038,464 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("XdriveService", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Home
+        /// </summary>
+        public static string GbNavHome {
+            get {
+                return ResourceManager.GetString("GbNavHome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Servers
+        /// </summary>
+        public static string GbNavServers {
+            get {
+                return ResourceManager.GetString("GbNavServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Tools
+        /// </summary>
+        public static string GbNavTools {
+            get {
+                return ResourceManager.GetString("GbNavTools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Logs
+        /// </summary>
+        public static string GbNavLogs {
+            get {
+                return ResourceManager.GetString("GbNavLogs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Connect
+        /// </summary>
+        public static string GbConnect {
+            get {
+                return ResourceManager.GetString("GbConnect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Disconnect
+        /// </summary>
+        public static string GbDisconnect {
+            get {
+                return ResourceManager.GetString("GbDisconnect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Connected
+        /// </summary>
+        public static string GbConnected {
+            get {
+                return ResourceManager.GetString("GbConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Connecting…
+        /// </summary>
+        public static string GbConnecting {
+            get {
+                return ResourceManager.GetString("GbConnecting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Disconnected
+        /// </summary>
+        public static string GbDisconnected {
+            get {
+                return ResourceManager.GetString("GbDisconnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Connection failed
+        /// </summary>
+        public static string GbFailed {
+            get {
+                return ResourceManager.GetString("GbFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   No response
+        /// </summary>
+        public static string GbNoResponse {
+            get {
+                return ResourceManager.GetString("GbNoResponse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   TUN: all apps
+        /// </summary>
+        public static string GbModeTun {
+            get {
+                return ResourceManager.GetString("GbModeTun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   System proxy
+        /// </summary>
+        public static string GbModeSystemProxy {
+            get {
+                return ResourceManager.GetString("GbModeSystemProxy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Local proxy only: apps are not routed
+        /// </summary>
+        public static string GbModeLocalOnly {
+            get {
+                return ResourceManager.GetString("GbModeLocalOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Active server
+        /// </summary>
+        public static string GbActiveServer {
+            get {
+                return ResourceManager.GetString("GbActiveServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Quick switch
+        /// </summary>
+        public static string GbQuickSwitch {
+            get {
+                return ResourceManager.GetString("GbQuickSwitch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Double-click a server to switch
+        /// </summary>
+        public static string GbQuickSwitchHint {
+            get {
+                return ResourceManager.GetString("GbQuickSwitchHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Live traffic
+        /// </summary>
+        public static string GbTraffic {
+            get {
+                return ResourceManager.GetString("GbTraffic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Download
+        /// </summary>
+        public static string GbDownload {
+            get {
+                return ResourceManager.GetString("GbDownload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Upload
+        /// </summary>
+        public static string GbUpload {
+            get {
+                return ResourceManager.GetString("GbUpload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Latency
+        /// </summary>
+        public static string GbDelay {
+            get {
+                return ResourceManager.GetString("GbDelay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Exit IP
+        /// </summary>
+        public static string GbExitIp {
+            get {
+                return ResourceManager.GetString("GbExitIp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Clean IP / CDN scanner
+        /// </summary>
+        public static string GbScanTitle {
+            get {
+                return ResourceManager.GetString("GbScanTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Finds Cloudflare addresses that answer from your network. Turn TUN off first.
+        /// </summary>
+        public static string GbScanDesc {
+            get {
+                return ResourceManager.GetString("GbScanDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   IP ranges (IPv4, CIDR)
+        /// </summary>
+        public static string GbScanRanges {
+            get {
+                return ResourceManager.GetString("GbScanRanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Test domain
+        /// </summary>
+        public static string GbScanHost {
+            get {
+                return ResourceManager.GetString("GbScanHost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Addresses to test
+        /// </summary>
+        public static string GbScanCount {
+            get {
+                return ResourceManager.GetString("GbScanCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Parallel tests
+        /// </summary>
+        public static string GbScanConcurrency {
+            get {
+                return ResourceManager.GetString("GbScanConcurrency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Start / stop scan
+        /// </summary>
+        public static string GbScanStart {
+            get {
+                return ResourceManager.GetString("GbScanStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Copy IP
+        /// </summary>
+        public static string GbScanCopy {
+            get {
+                return ResourceManager.GetString("GbScanCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Add to active server copy
+        /// </summary>
+        public static string GbScanApply {
+            get {
+                return ResourceManager.GetString("GbScanApply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   {0} of {1} tested
+        /// </summary>
+        public static string GbScanProgress {
+            get {
+                return ResourceManager.GetString("GbScanProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Enter a valid domain name.
+        /// </summary>
+        public static string GbScanInvalidHost {
+            get {
+                return ResourceManager.GetString("GbScanInvalidHost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   TUN is on, so results would be wrong. Turn it off and scan again.
+        /// </summary>
+        public static string GbScanTunOn {
+            get {
+                return ResourceManager.GetString("GbScanTunOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   A copy of the server with the new IP was added.
+        /// </summary>
+        public static string GbScanApplied {
+            get {
+                return ResourceManager.GetString("GbScanApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   This works only for a TLS server behind a CDN (WebSocket, gRPC, XHTTP or HTTPUpgrade).
+        /// </summary>
+        public static string GbScanApplyUnsupported {
+            get {
+                return ResourceManager.GetString("GbScanApplyUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Smart failover
+        /// </summary>
+        public static string GbFailoverTitle {
+            get {
+                return ResourceManager.GetString("GbFailoverTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   When the connection stops responding, switches to the fastest working server of the current group.
+        /// </summary>
+        public static string GbFailoverDesc {
+            get {
+                return ResourceManager.GetString("GbFailoverDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Check every (seconds)
+        /// </summary>
+        public static string GbFailoverInterval {
+            get {
+                return ResourceManager.GetString("GbFailoverInterval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Failures before switching
+        /// </summary>
+        public static string GbFailoverThreshold {
+            get {
+                return ResourceManager.GetString("GbFailoverThreshold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Save
+        /// </summary>
+        public static string GbFailoverSave {
+            get {
+                return ResourceManager.GetString("GbFailoverSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Connection lost. Looking for a working server…
+        /// </summary>
+        public static string GbFailoverSearching {
+            get {
+                return ResourceManager.GetString("GbFailoverSearching", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   No working server was found.
+        /// </summary>
+        public static string GbFailoverNone {
+            get {
+                return ResourceManager.GetString("GbFailoverNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Switched to a working server.
+        /// </summary>
+        public static string GbFailoverSwitched {
+            get {
+                return ResourceManager.GetString("GbFailoverSwitched", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Speed test
+        /// </summary>
+        public static string GbSpeedTitle {
+            get {
+                return ResourceManager.GetString("GbSpeedTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   The active test uses about 15 MB. Testing every server downloads up to 10 MB or more per server.
+        /// </summary>
+        public static string GbSpeedDesc {
+            get {
+                return ResourceManager.GetString("GbSpeedDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Test active connection
+        /// </summary>
+        public static string GbSpeedActive {
+            get {
+                return ResourceManager.GetString("GbSpeedActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Latency of all servers
+        /// </summary>
+        public static string GbSpeedAllDelay {
+            get {
+                return ResourceManager.GetString("GbSpeedAllDelay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Speed of all servers
+        /// </summary>
+        public static string GbSpeedAll {
+            get {
+                return ResourceManager.GetString("GbSpeedAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Stop
+        /// </summary>
+        public static string GbSpeedStop {
+            get {
+                return ResourceManager.GetString("GbSpeedStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Accent color
+        /// </summary>
+        public static string GbAccent {
+            get {
+                return ResourceManager.GetString("GbAccent", resourceCulture);
+            }
+        }
     }
 }

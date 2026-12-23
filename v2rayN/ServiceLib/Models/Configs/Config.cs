@@ -16,6 +16,7 @@ public class Config
     public ClashUIItem ClashUIItem { get; set; }
     public ConstItem ConstItem { get; set; }
     public CoreBasicItem CoreBasicItem { get; set; }
+    public FailoverItem? FailoverItem { get; set; }
     public Fragment4RayItem? Fragment4RayItem { get; set; }
     public GrpcItem GrpcItem { get; set; }
     public GUIItem GuiItem { get; set; }

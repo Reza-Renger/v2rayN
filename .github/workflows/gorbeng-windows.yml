@@ -1,0 +1,109 @@
+name: gorbeNG Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - gorbeng
+    paths-ignore:
+      - '**.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gorbeng-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run tests
+        run: dotnet test --project ./v2rayN/ServiceLib.Tests -c Release
+
+  build:
+    name: Build win-x64
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build upgrade helper
+        working-directory: v2rayN
+        run: dotnet publish ./AmazTool/AmazTool.csproj -c Release -r win-x64 -p:SelfContained=true -p:PublishTrimmed=true -p:IsAot=false -o ../out/gorbeNG
+
+      - name: Build gorbeNG
+        working-directory: v2rayN
+        run: dotnet publish ./v2rayN.Desktop/v2rayN.Desktop.csproj -c Release -r win-x64 -p:SelfContained=true -p:IsAot=false -o ../out/gorbeNG
+
+      - name: Check output
+        run: |
+          Get-ChildItem out/gorbeNG -Recurse -Filter *.pdb | Remove-Item
+          if (-not (Test-Path out/gorbeNG/gorbeNG.exe)) { throw 'gorbeNG.exe was not produced' }
+          Copy-Item LICENSE out/gorbeNG/LICENSE.txt
+
+      - name: Start the app and take a screenshot
+        run: |
+          Copy-Item out/gorbeNG smoke -Recurse
+          $app = Start-Process smoke/gorbeNG.exe -WorkingDirectory smoke -PassThru
+          Start-Sleep -Seconds 25
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          try {
+            $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $image = [System.Drawing.Bitmap]::new($area.Width, $area.Height)
+            [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
+            $image.Save("$PWD/smoke/screenshot.png")
+          } catch {
+            Write-Host "::warning::No screenshot: $_"
+          }
+          if ($app.HasExited) {
+            Get-ChildItem smoke/guiLogs -File -ErrorAction SilentlyContinue | Get-Content
+            throw "gorbeNG exited during startup with code $($app.ExitCode)"
+          }
+          Stop-Process -Id $app.Id -Force
+
+      - name: Upload screenshot and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gorbeNG-startup-check
+          path: |
+            smoke/screenshot.png
+            smoke/guiLogs
+          if-no-files-found: warn
+
+      - name: Add Xray and sing-box
+        run: |
+          Invoke-WebRequest 'https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-windows-64.zip' -OutFile cores.zip
+          Expand-Archive cores.zip cores
+          if (-not (Test-Path cores/v2rayN-windows-64/bin)) { throw 'Unexpected layout of the core package' }
+          Copy-Item cores/v2rayN-windows-64/bin out/gorbeNG -Recurse -Force
+
+      - name: Upload gorbeNG
+        uses: actions/upload-artifact@v7
+        with:
+          name: gorbeNG-windows-x64
+          path: out
+          if-no-files-found: error

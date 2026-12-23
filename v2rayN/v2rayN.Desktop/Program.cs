@@ -58,7 +58,7 @@ internal class Program
         {
             // Keep the named mutex alive for the process lifetime. Discarding the handle lets
             // the runtime finalize it, so the next launch sees no running instance.
-            _instanceMutex = new Mutex(true, "v2rayN", out var bOnlyOneInstance);
+            _instanceMutex = new Mutex(true, Global.AppName, out var bOnlyOneInstance);
             if (!bOnlyOneInstance)
             {
                 return false;

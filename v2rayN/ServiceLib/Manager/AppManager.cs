@@ -94,7 +94,7 @@ public sealed class AppManager
 
     public bool InitComponents()
     {
-        Logging.SaveLog($"v2rayN start up | {Utils.GetRuntimeInfo()}");
+        Logging.SaveLog($"{Global.AppName} start up | {Utils.GetRuntimeInfo()}");
         Logging.LoggingEnabled(CurrentConfig.GuiItem.EnableLog);
 
         //First determine the port value

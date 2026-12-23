@@ -6,7 +6,7 @@
     <File Path="../.github/workflows/build-osx.yml" />
     <File Path="../.github/workflows/build-windows-desktop.yml" />
     <File Path="../.github/workflows/build-windows.yml" />
-    <File Path="../.github/workflows/winget-publish.yml" />
+    <File Path="../.github/workflows/gorbeng-windows.yml" />
     <File Path="../scripts/package-debian.sh" />
     <File Path="../scripts/package-osx.sh" />
     <File Path="../package-release-zip.sh" />
