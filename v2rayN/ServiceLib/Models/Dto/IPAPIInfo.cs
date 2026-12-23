@@ -6,6 +6,7 @@ internal class IPAPIInfo
     public string? clientIp { get; set; }
     public string? ip_addr { get; set; }
     public string? query { get; set; }
+    public string? city { get; set; }
     public string? country { get; set; }
     public string? country_name { get; set; }
     public string? country_code { get; set; }
@@ -15,12 +16,20 @@ internal class IPAPIInfo
 
 public class LocationInfo
 {
+    public string? city { get; set; }
     public string? country_code { get; set; }
     public string? country { get; set; }
 }
 
 public readonly record struct IpInfoResult(string Country, string? Ip)
 {
+    public string? City { get; init; }
+
+    public string ToDisplay()
+    {
+        return City.IsNullOrEmpty() ? $"{Ip} ({Country})" : $"{Ip} ({City}, {Country})";
+    }
+
     public override string ToString()
     {
         var emoji = Utils.IsWindows() ? null : Country.CountryToEmoji();

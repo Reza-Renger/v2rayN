@@ -23,164 +23,185 @@
         <DockPanel>
             <Border
                 x:Name="sidebar"
-                Width="190"
-                Padding="8"
+                Width="184"
+                Padding="10,18,10,12"
                 Background="{DynamicResource GorbeSidebarBrush}"
                 BorderBrush="{DynamicResource GorbeBorderBrush}"
                 BorderThickness="0,0,1,0"
                 DockPanel.Dock="Left">
                 <DockPanel>
-                    <Button
-                        x:Name="btnSidebar"
-                        Margin="4,4,4,12"
-                        HorizontalAlignment="Left"
-                        Classes="IconButton"
-                        DockPanel.Dock="Top">
+                    <StackPanel
+                        Margin="12,0,0,22"
+                        DockPanel.Dock="Top"
+                        Orientation="Horizontal"
+                        Spacing="10">
                         <Path
-                            Width="16"
-                            Height="16"
-                            Data="M3,6 L21,6 M3,12 L21,12 M3,18 L21,18"
+                            Width="20"
+                            Height="20"
+                            Data="M4,11 L4,3.5 L9,7 L15,7 L20,3.5 L20,11 L20,14 L15.5,20 L8.5,20 L4,14 Z M9,12.5 L9,13.5 M15,12.5 L15,13.5 M11,16.5 L12,17.3 L13,16.5"
                             Stretch="Uniform"
-                            Stroke="{DynamicResource GorbeMutedBrush}"
-                            StrokeThickness="2" />
-                    </Button>
+                            Stroke="{DynamicResource GorbeTextBrush}"
+                            StrokeJoin="Round"
+                            StrokeLineCap="Round"
+                            StrokeThickness="1.4" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            FontWeight="Medium"
+                            Text="gorbeNG" />
+                    </StackPanel>
+                    <Border
+                        Margin="12,8,0,0"
+                        Padding="7,2"
+                        HorizontalAlignment="Left"
+                        BorderBrush="{DynamicResource GorbeBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        DockPanel.Dock="Bottom"
+                        IsVisible="{Binding HomeViewModel.CoreText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                        <TextBlock
+                            Classes="muted"
+                            FontSize="11"
+                            Text="{Binding HomeViewModel.CoreText}" />
+                    </Border>
+                    <ListBox
+                        x:Name="navBottom"
+                        Classes="nav"
+                        DockPanel.Dock="Bottom">
+                        <ListBoxItem x:Name="navSettings">
+                            <DockPanel>
+                                <Path Data="M4,7 L13,7 M19,7 L20,7 M16,4 A3,3 0 1 0 16,10 A3,3 0 1 0 16,4 M4,17 L5,17 M11,17 L20,17 M8,14 A3,3 0 1 0 8,20 A3,3 0 1 0 8,14" DockPanel.Dock="Left" />
+                                <Ellipse Classes="dot on" DockPanel.Dock="Right" />
+                                <TextBlock Text="{x:Static resx:ResUI.GbNavSettings}" />
+                            </DockPanel>
+                        </ListBoxItem>
+                    </ListBox>
                     <ListBox
                         x:Name="navList"
                         Classes="nav"
                         SelectedIndex="0">
                         <ListBoxItem x:Name="navHome">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <Path Data="M3,11 L12,3 L21,11 M5,9 L5,21 L19,21 L19,9" />
+                            <DockPanel>
+                                <Path Data="M3,11 L12,3 L21,11 M5,9 L5,21 L19,21 L19,9" DockPanel.Dock="Left" />
+                                <Ellipse Classes="dot on" DockPanel.Dock="Right" />
                                 <TextBlock Text="{x:Static resx:ResUI.GbNavHome}" />
-                            </StackPanel>
+                            </DockPanel>
                         </ListBoxItem>
                         <ListBoxItem x:Name="navServers">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <Path Data="M3,4 L21,4 L21,10 L3,10 Z M3,14 L21,14 L21,20 L3,20 Z M7,7 L8,7 M7,17 L8,17" />
+                            <DockPanel>
+                                <Path Data="M3,4 L21,4 L21,10 L3,10 Z M3,14 L21,14 L21,20 L3,20 Z M7,7 L8,7 M7,17 L8,17" DockPanel.Dock="Left" />
+                                <Ellipse Classes="dot on" DockPanel.Dock="Right" />
                                 <TextBlock Text="{x:Static resx:ResUI.GbNavServers}" />
-                            </StackPanel>
+                            </DockPanel>
                         </ListBoxItem>
-                        <ListBoxItem x:Name="navTools">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <Path Data="M4,6 L20,6 M4,12 L20,12 M4,18 L20,18 M8,4 L8,8 M16,10 L16,14 M10,16 L10,20" />
-                                <TextBlock Text="{x:Static resx:ResUI.GbNavTools}" />
-                            </StackPanel>
+                        <ListBoxItem x:Name="navSubscriptions">
+                            <DockPanel>
+                                <Path Data="M4,12 A8,8 0 0 1 18,6.5 M18,3 L18,7 L14,7 M20,12 A8,8 0 0 1 6,17.5 M6,21 L6,17 L10,17" DockPanel.Dock="Left" />
+                                <Ellipse Classes="dot on" DockPanel.Dock="Right" />
+                                <TextBlock Text="{x:Static resx:ResUI.GbNavSubscriptions}" />
+                            </DockPanel>
+                        </ListBoxItem>
+                        <ListBoxItem x:Name="navRules">
+                            <DockPanel>
+                                <Path Data="M5,3 L5,21 M5,8 L14,8 A5,5 0 0 1 19,13 L19,21 M16,18 L19,21 L22,18" DockPanel.Dock="Left" />
+                                <Ellipse Classes="dot on" DockPanel.Dock="Right" />
+                                <TextBlock Text="{x:Static resx:ResUI.GbNavRules}" />
+                            </DockPanel>
                         </ListBoxItem>
                         <ListBoxItem x:Name="navLogs">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <Path Data="M5,3 L19,3 L19,21 L5,21 Z M8,8 L16,8 M8,12 L16,12 M8,16 L13,16" />
+                            <DockPanel>
+                                <Path Data="M4,6 L20,6 M4,12 L20,12 M4,18 L13,18" DockPanel.Dock="Left" />
+                                <Ellipse Classes="dot on" DockPanel.Dock="Right" />
                                 <TextBlock Text="{x:Static resx:ResUI.GbNavLogs}" />
-                            </StackPanel>
-                        </ListBoxItem>
-                        <ListBoxItem x:Name="navProxies" IsVisible="False">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <Path Data="M12,3 L21,12 L12,21 L3,12 Z" />
-                                <TextBlock Text="{x:Static resx:ResUI.TbProxies}" />
-                            </StackPanel>
-                        </ListBoxItem>
-                        <ListBoxItem x:Name="navConnections" IsVisible="False">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <Path Data="M4,8 L20,8 M16,4 L20,8 L16,12 M20,16 L4,16 M8,12 L4,16 L8,20" />
-                                <TextBlock Text="{x:Static resx:ResUI.TbConnections}" />
-                            </StackPanel>
+                            </DockPanel>
                         </ListBoxItem>
                     </ListBox>
                 </DockPanel>
             </Border>
 
-            <DockPanel Margin="{StaticResource Margin8}" DockPanel.Dock="Top">
-                <ContentControl x:Name="conTheme" DockPanel.Dock="Right" />
-                <Menu Margin="{StaticResource Margin4}">
-                    <MenuItem Header="{x:Static resx:ResUI.menuServers}">
-                        <MenuItem
-                            x:Name="menuAddServerViaClipboard"
-                            Header="{x:Static resx:ResUI.menuAddServerViaClipboard}"
-                            InputGesture="Ctrl+V" />
-                        <MenuItem
-                            x:Name="menuAddServerViaScan"
-                            Header="{x:Static resx:ResUI.menuAddServerViaScan}"
-                            InputGesture="Ctrl+S" />
-                        <MenuItem x:Name="menuAddServerViaImage" Header="{x:Static resx:ResUI.menuAddServerViaImage}" />
-                        <Separator />
-                        <MenuItem x:Name="menuAddCustomServer" Header="{x:Static resx:ResUI.menuAddCustomServer}" />
-                        <MenuItem x:Name="menuAddPolicyGroupServer" Header="{x:Static resx:ResUI.menuAddPolicyGroupServer}" />
-                        <MenuItem x:Name="menuAddProxyChainServer" Header="{x:Static resx:ResUI.menuAddProxyChainServer}" />
-                        <MenuItem x:Name="menuAddCustomOutboundServer" Header="{x:Static resx:ResUI.menuAddCustomOutboundServer}" />
-                        <Separator />
-                        <MenuItem x:Name="menuAddVmessServer" Header="{x:Static resx:ResUI.menuAddVmessServer}" />
-                        <MenuItem x:Name="menuAddVlessServer" Header="{x:Static resx:ResUI.menuAddVlessServer}" />
-                        <MenuItem x:Name="menuAddShadowsocksServer" Header="{x:Static resx:ResUI.menuAddShadowsocksServer}" />
-                        <MenuItem x:Name="menuAddTrojanServer" Header="{x:Static resx:ResUI.menuAddTrojanServer}" />
-                        <MenuItem x:Name="menuAddHysteria2Server" Header="{x:Static resx:ResUI.menuAddHysteria2Server}" />
-                        <MenuItem x:Name="menuAddWireguardServer" Header="{x:Static resx:ResUI.menuAddWireguardServer}" />
-                        <MenuItem x:Name="menuAddMasqueServer" Header="{x:Static resx:ResUI.menuAddMasqueServer}" />
-                        <MenuItem x:Name="menuAddSocksServer" Header="{x:Static resx:ResUI.menuAddSocksServer}" />
-                        <MenuItem x:Name="menuAddHttpServer" Header="{x:Static resx:ResUI.menuAddHttpServer}" />
-                        <Separator />
-                        <MenuItem x:Name="menuAddTuicServer" Header="{x:Static resx:ResUI.menuAddTuicServer}" />
-                        <MenuItem x:Name="menuAddAnytlsServer" Header="{x:Static resx:ResUI.menuAddAnytlsServer}" />
-                        <MenuItem x:Name="menuAddNaiveServer" Header="{x:Static resx:ResUI.menuAddNaiveServer}" />
-                    </MenuItem>
+            <Border
+                Padding="28,14,16,14"
+                BorderBrush="{DynamicResource GorbeBorderBrush}"
+                BorderThickness="0,0,0,1"
+                DockPanel.Dock="Top">
+                <Grid MinHeight="40" ColumnDefinitions="*,Auto">
+                    <StackPanel VerticalAlignment="Center" Spacing="3">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Ellipse
+                                VerticalAlignment="Center"
+                                Classes="dot"
+                                Classes.on="{Binding HomeViewModel.IsConnected}" />
+                            <TextBlock FontWeight="Medium" Text="{Binding HomeViewModel.StatusLine}" />
+                        </StackPanel>
+                        <TextBlock
+                            Classes="muted"
+                            IsVisible="{Binding HomeViewModel.IsConnected}"
+                            Text="{Binding HomeViewModel.DetailLine}"
+                            TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <Button Classes="flat" Content="{x:Static resx:ResUI.GbAddConfig}">
+                            <Button.Flyout>
+                                <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                <MenuItem
+                                    x:Name="menuAddServerViaClipboard"
+                                    Header="{x:Static resx:ResUI.menuAddServerViaClipboard}"
+                                    InputGesture="Ctrl+V" />
+                                <MenuItem
+                                    x:Name="menuAddServerViaScan"
+                                    Header="{x:Static resx:ResUI.menuAddServerViaScan}"
+                                    InputGesture="Ctrl+S" />
+                                <MenuItem x:Name="menuAddServerViaImage" Header="{x:Static resx:ResUI.menuAddServerViaImage}" />
+                                    <Separator />
+                                    <MenuItem Header="{x:Static resx:ResUI.GbManual}">
+                                        <MenuItem x:Name="menuAddCustomServer" Header="{x:Static resx:ResUI.menuAddCustomServer}" />
+                                        <MenuItem x:Name="menuAddPolicyGroupServer" Header="{x:Static resx:ResUI.menuAddPolicyGroupServer}" />
+                                        <MenuItem x:Name="menuAddProxyChainServer" Header="{x:Static resx:ResUI.menuAddProxyChainServer}" />
+                                        <MenuItem x:Name="menuAddCustomOutboundServer" Header="{x:Static resx:ResUI.menuAddCustomOutboundServer}" />
+                                        <Separator />
+                                        <MenuItem x:Name="menuAddVmessServer" Header="{x:Static resx:ResUI.menuAddVmessServer}" />
+                                        <MenuItem x:Name="menuAddVlessServer" Header="{x:Static resx:ResUI.menuAddVlessServer}" />
+                                        <MenuItem x:Name="menuAddShadowsocksServer" Header="{x:Static resx:ResUI.menuAddShadowsocksServer}" />
+                                        <MenuItem x:Name="menuAddTrojanServer" Header="{x:Static resx:ResUI.menuAddTrojanServer}" />
+                                        <MenuItem x:Name="menuAddHysteria2Server" Header="{x:Static resx:ResUI.menuAddHysteria2Server}" />
+                                        <MenuItem x:Name="menuAddWireguardServer" Header="{x:Static resx:ResUI.menuAddWireguardServer}" />
+                                        <MenuItem x:Name="menuAddMasqueServer" Header="{x:Static resx:ResUI.menuAddMasqueServer}" />
+                                        <MenuItem x:Name="menuAddSocksServer" Header="{x:Static resx:ResUI.menuAddSocksServer}" />
+                                        <MenuItem x:Name="menuAddHttpServer" Header="{x:Static resx:ResUI.menuAddHttpServer}" />
+                                        <Separator />
+                                        <MenuItem x:Name="menuAddTuicServer" Header="{x:Static resx:ResUI.menuAddTuicServer}" />
+                                        <MenuItem x:Name="menuAddAnytlsServer" Header="{x:Static resx:ResUI.menuAddAnytlsServer}" />
+                                        <MenuItem x:Name="menuAddNaiveServer" Header="{x:Static resx:ResUI.menuAddNaiveServer}" />
+                                    </MenuItem>
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                        <Button
+                            x:Name="btnUpdate"
+                            Classes="flat"
+                            Content="{x:Static resx:ResUI.GbUpdate}"
+                            ToolTip.Tip="{x:Static resx:ResUI.GbUpdateTip}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
 
-                    <MenuItem Header="{x:Static resx:ResUI.menuSubscription}">
-                        <MenuItem x:Name="menuSubSetting" Header="{x:Static resx:ResUI.menuSubSetting}" />
-                        <Separator />
-                        <MenuItem x:Name="menuSubUpdate" Header="{x:Static resx:ResUI.menuSubUpdate}" />
-                        <MenuItem x:Name="menuSubUpdateViaProxy" Header="{x:Static resx:ResUI.menuSubUpdateViaProxy}" />
-                        <MenuItem x:Name="menuSubGroupUpdate" Header="{x:Static resx:ResUI.menuSubGroupUpdate}" />
-                        <MenuItem x:Name="menuSubGroupUpdateViaProxy" Header="{x:Static resx:ResUI.menuSubGroupUpdateViaProxy}" />
-                        <Separator />
-                        <MenuItem x:Name="menuSubscriptionWorkflow" Header="{x:Static resx:ResUI.LvSubscriptionWorkflow}" />
-                    </MenuItem>
-
-                    <MenuItem Header="{x:Static resx:ResUI.menuSetting}">
-                        <MenuItem x:Name="menuOptionSetting" Header="{x:Static resx:ResUI.menuOptionSetting}" />
-                        <MenuItem x:Name="menuRoutingSetting" Header="{x:Static resx:ResUI.menuRoutingSetting}" />
-                        <MenuItem x:Name="menuDNSSetting" Header="{x:Static resx:ResUI.menuDNSSetting}" />
-                        <MenuItem x:Name="menuFullConfigTemplate" Header="{x:Static resx:ResUI.menuFullConfigTemplate}" />
-                        <MenuItem
-                            x:Name="menuGlobalHotkeySetting"
-                            Header="{x:Static resx:ResUI.menuGlobalHotkeySetting}"
-                            IsVisible="{Binding BlIsWindows}" />
-                        <Separator />
-                        <MenuItem
-                            x:Name="menuRebootAsAdmin"
-                            Header="{x:Static resx:ResUI.menuRebootAsAdmin}"
-                            IsVisible="{Binding BlIsWindows}" />
-                        <MenuItem
-                            x:Name="menuSettingsSetUWP"
-                            Header="{x:Static resx:ResUI.TbSettingsSetUWP}"
-                            IsVisible="{Binding BlIsWindows}" />
-                        <MenuItem x:Name="menuClearServerStatistics" Header="{x:Static resx:ResUI.menuClearServerStatistics}" />
-                        <Separator />
-                        <MenuItem Header="{x:Static resx:ResUI.menuRegionalPresets}">
-                            <MenuItem x:Name="menuRegionalPresetsDefault" Header="{x:Static resx:ResUI.menuRegionalPresetsDefault}" />
-                            <MenuItem x:Name="menuRegionalPresetsRussia" Header="{x:Static resx:ResUI.menuRegionalPresetsRussia}" />
-                            <MenuItem x:Name="menuRegionalPresetsIran" Header="{x:Static resx:ResUI.menuRegionalPresetsIran}" />
-                        </MenuItem>
-                        <MenuItem x:Name="menuBackupAndRestore" Header="{x:Static resx:ResUI.menuBackupAndRestore}" />
-                        <MenuItem x:Name="menuOpenTheFileLocation" Header="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
-                    </MenuItem>
-
-                    <MenuItem x:Name="menuHelp" Header="{x:Static resx:ResUI.menuHelp}">
-                        <MenuItem x:Name="menuCheckUpdate" Header="{x:Static resx:ResUI.menuCheckUpdate}" />
-                        <Separator />
-                    </MenuItem>
-
-                    <MenuItem x:Name="menuReload" Header="{x:Static resx:ResUI.menuReload}" />
-
-                    <MenuItem x:Name="menuClose" Header="{x:Static resx:ResUI.menuExit}" />
-                </Menu>
-
+            <Border
+                BorderBrush="{DynamicResource GorbeBorderBrush}"
+                BorderThickness="0,1,0,0"
+                DockPanel.Dock="Bottom">
                 <Button
-                    x:Name="btnNewUpdate"
-                    Margin="{StaticResource MarginLr8}"
+                    x:Name="btnFooter"
+                    MinHeight="0"
+                    Margin="16,3"
+                    Padding="12,3"
                     HorizontalAlignment="Left"
-                    Content="{x:Static resx:ResUI.menuNewUpdate}"
-                    IsVisible="False" />
-            </DockPanel>
-
-            <ContentControl x:Name="contentStatusBarView" DockPanel.Dock="Bottom" />
+                    Classes="flat"
+                    Content="{Binding HomeViewModel.FooterLine}"
+                    FontSize="11" />
+            </Border>
 
             <ContentControl x:Name="pageContent" />
         </DockPanel>

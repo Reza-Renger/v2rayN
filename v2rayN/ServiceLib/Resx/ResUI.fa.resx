@@ -2079,9 +2079,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbNavServers" xml:space="preserve">
     <value>سرورها</value>
   </data>
-  <data name="GbNavTools" xml:space="preserve">
-    <value>ابزارها</value>
-  </data>
   <data name="GbNavLogs" xml:space="preserve">
     <value>گزارش‌ها</value>
   </data>
@@ -2107,37 +2104,16 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>بدون پاسخ</value>
   </data>
   <data name="GbModeTun" xml:space="preserve">
-    <value>TUN: همه برنامه‌ها</value>
+    <value>حالت TUN</value>
   </data>
   <data name="GbModeSystemProxy" xml:space="preserve">
     <value>پروکسی سیستم</value>
   </data>
   <data name="GbModeLocalOnly" xml:space="preserve">
-    <value>فقط پروکسی محلی: برنامه‌ها هدایت نمی‌شوند</value>
-  </data>
-  <data name="GbActiveServer" xml:space="preserve">
-    <value>سرور فعال</value>
-  </data>
-  <data name="GbQuickSwitch" xml:space="preserve">
-    <value>تعویض سریع</value>
+    <value>فقط پروکسی محلی</value>
   </data>
   <data name="GbQuickSwitchHint" xml:space="preserve">
     <value>برای تعویض، روی سرور دابل‌کلیک کنید</value>
-  </data>
-  <data name="GbTraffic" xml:space="preserve">
-    <value>ترافیک زنده</value>
-  </data>
-  <data name="GbDownload" xml:space="preserve">
-    <value>دانلود</value>
-  </data>
-  <data name="GbUpload" xml:space="preserve">
-    <value>آپلود</value>
-  </data>
-  <data name="GbDelay" xml:space="preserve">
-    <value>تأخیر</value>
-  </data>
-  <data name="GbExitIp" xml:space="preserve">
-    <value>آی‌پی خروجی</value>
   </data>
   <data name="GbScanTitle" xml:space="preserve">
     <value>اسکنر آی‌پی تمیز / CDN</value>
@@ -2223,7 +2199,97 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbSpeedStop" xml:space="preserve">
     <value>توقف</value>
   </data>
-  <data name="GbAccent" xml:space="preserve">
-    <value>رنگ اصلی</value>
+  <data name="GbNavSubscriptions" xml:space="preserve">
+    <value>اشتراک‌ها</value>
+  </data>
+  <data name="GbNavRules" xml:space="preserve">
+    <value>قوانین</value>
+  </data>
+  <data name="GbNavSettings" xml:space="preserve">
+    <value>تنظیمات</value>
+  </data>
+  <data name="GbAddConfig" xml:space="preserve">
+    <value>+ افزودن کانفیگ</value>
+  </data>
+  <data name="GbManual" xml:space="preserve">
+    <value>افزودن دستی</value>
+  </data>
+  <data name="GbUpdate" xml:space="preserve">
+    <value>به‌روزرسانی</value>
+  </data>
+  <data name="GbUpdateTip" xml:space="preserve">
+    <value>به‌روزرسانی همه اشتراک‌ها</value>
+  </data>
+  <data name="GbUptime" xml:space="preserve">
+    <value>مدت اتصال: {0} · آی‌پی: {1}</value>
+  </data>
+  <data name="GbMore" xml:space="preserve">
+    <value>بیشتر</value>
+  </data>
+  <data name="GbAppearance" xml:space="preserve">
+    <value>ظاهر</value>
+  </data>
+  <data name="GbGroupNetwork" xml:space="preserve">
+    <value>شبکه</value>
+  </data>
+  <data name="GbGroupApp" xml:space="preserve">
+    <value>برنامه</value>
+  </data>
+  <data name="GbGroupLinks" xml:space="preserve">
+    <value>پروژه‌های متن‌باز</value>
+  </data>
+  <data name="GbToolsRow" xml:space="preserve">
+    <value>ابزارها: اسکنر آی‌پی، تعویض خودکار، تست سرعت</value>
+  </data>
+  <data name="GbConnection" xml:space="preserve">
+    <value>اتصال</value>
+  </data>
+  <data name="GbNetworkTraffic" xml:space="preserve">
+    <value>ترافیک شبکه</value>
+  </data>
+  <data name="GbDownload" xml:space="preserve">
+    <value>دانلود</value>
+  </data>
+  <data name="GbUpload" xml:space="preserve">
+    <value>آپلود</value>
+  </data>
+  <data name="GbReceived" xml:space="preserve">
+    <value>دریافت‌شده {0}</value>
+  </data>
+  <data name="GbSent" xml:space="preserve">
+    <value>ارسال‌شده {0}</value>
+  </data>
+  <data name="GbActiveServer" xml:space="preserve">
+    <value>سرور فعال</value>
+  </data>
+  <data name="GbFavorites" xml:space="preserve">
+    <value>علاقه‌مندی‌ها و تعویض سریع</value>
+  </data>
+  <data name="GbFavorite" xml:space="preserve">
+    <value>افزودن یا حذف از علاقه‌مندی‌ها</value>
+  </data>
+  <data name="GbLatency" xml:space="preserve">
+    <value>تأخیر {0} ms</value>
+  </data>
+  <data name="GbRoutingTotal" xml:space="preserve">
+    <value>مسیریابی: {0} · مجموع این اتصال: {1}</value>
+  </data>
+  <data name="GbFooter" xml:space="preserve">
+    <value>{0} · DNS: {1} · تعویض خودکار: {2} · حافظه: {3} MB</value>
+  </data>
+  <data name="GbModeActive" xml:space="preserve">
+    <value>{0} فعال</value>
+  </data>
+  <data name="GbModeInactive" xml:space="preserve">
+    <value>{0} غیرفعال</value>
+  </data>
+  <data name="GbEnabled" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="GbDisabled" xml:space="preserve">
+    <value>خاموش</value>
+  </data>
+  <data name="GbDnsCustom" xml:space="preserve">
+    <value>سفارشی</value>
   </data>
 </root>

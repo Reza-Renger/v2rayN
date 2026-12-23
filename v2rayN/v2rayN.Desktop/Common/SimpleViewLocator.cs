@@ -30,10 +30,9 @@ public class SimpleViewLocator : IDataTemplate
         RegisterViewFactory<ProfilesViewModel, ProfilesView>();
         RegisterViewFactory<RoutingRuleDetailsViewModel, RoutingRuleDetailsWindow>();
         RegisterViewFactory<RoutingRuleSettingViewModel, RoutingRuleSettingWindow>();
-        RegisterViewFactory<RoutingSettingViewModel, RoutingSettingWindow>();
-        RegisterViewFactory<StatusBarViewModel, StatusBarView>();
+        RegisterViewFactory<RoutingSettingViewModel, RulesView>();
         RegisterViewFactory<SubEditViewModel, SubEditWindow>();
-        RegisterViewFactory<SubSettingViewModel, SubSettingWindow>();
+        RegisterViewFactory<SubSettingViewModel, SubscriptionsView>();
         RegisterViewFactory<ThemeSettingViewModel, ThemeSettingView>();
         RegisterViewFactory<ToolsViewModel, ToolsView>();
     }

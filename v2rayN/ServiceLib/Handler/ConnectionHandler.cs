@@ -10,23 +10,22 @@ public static class ConnectionHandler
     public static async Task<AvailabilityCheckResult> RunAvailabilityCheck()
     {
         var time = await GetRealPingTimeInfo();
-        var ip = time > 0 ? await GetIPInfo() : Global.None;
+        var info = time > 0 ? await GetIPInfo() : null;
 
-        return new AvailabilityCheckResult(time, ip);
+        return new AvailabilityCheckResult(time, info?.ToString() ?? Global.None, info);
     }
 
     /// <summary>
     /// Gets IP information using the default local proxy.
     /// </summary>
-    private static async Task<string?> GetIPInfo()
+    private static async Task<IpInfoResult?> GetIPInfo()
     {
         using var downloadHandle = new DownloadService
         {
             Handler = HttpClientHelper.CreateSocketsHttpHandler(true, new()),
             DisposeHandler = true,
         };
-        var ipInfo = await GetIPInfo(downloadHandle);
-        return ipInfo?.ToString() ?? Global.None;
+        return await GetIPInfo(downloadHandle);
     }
 
     /// <summary>
@@ -135,7 +134,7 @@ public static class ConnectionHandler
             var ip = ipInfo.ip ?? ipInfo.clientIp ?? ipInfo.ip_addr ?? ipInfo.query;
             var country = ipInfo.country_code ?? ipInfo.country ?? ipInfo.countryCode ?? ipInfo.location?.country_code ?? ipInfo.location?.country ?? "unknown";
 
-            return new IpInfoResult(country, ip);
+            return new IpInfoResult(country, ip) { City = ipInfo.city ?? ipInfo.location?.city };
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {

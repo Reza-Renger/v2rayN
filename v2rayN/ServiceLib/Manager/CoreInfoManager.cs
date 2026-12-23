@@ -72,6 +72,25 @@ public sealed class CoreInfoManager
         return lst;
     }
 
+    /// <summary>
+    /// Asks the installed core for its version; null when it is missing or does not answer.
+    /// </summary>
+    public async Task<string?> GetInstalledVersion(ECoreType type)
+    {
+        var coreInfo = GetCoreInfo(type);
+        var filePath = coreInfo?.CoreExes?
+            .Select(name => Utils.GetBinPath(Utils.GetExeName(name), coreInfo.CoreType.ToString()))
+            .FirstOrDefault(File.Exists);
+        if (filePath is null)
+        {
+            return null;
+        }
+
+        var output = await Utils.GetCliWrapOutput(filePath, coreInfo.VersionArg);
+        var match = Regex.Match(output ?? string.Empty, @"\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?");
+        return match.Success ? match.Value : null;
+    }
+
     public bool IsCheckUpdateSupported(ECoreType type)
     {
         return type switch

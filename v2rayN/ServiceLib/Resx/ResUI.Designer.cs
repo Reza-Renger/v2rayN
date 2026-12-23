@@ -6058,15 +6058,6 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   Tools
-        /// </summary>
-        public static string GbNavTools {
-            get {
-                return ResourceManager.GetString("GbNavTools", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Logs
         /// </summary>
         public static string GbNavLogs {
@@ -6166,74 +6157,11 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   Active server
-        /// </summary>
-        public static string GbActiveServer {
-            get {
-                return ResourceManager.GetString("GbActiveServer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Quick switch
-        /// </summary>
-        public static string GbQuickSwitch {
-            get {
-                return ResourceManager.GetString("GbQuickSwitch", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Double-click a server to switch
         /// </summary>
         public static string GbQuickSwitchHint {
             get {
                 return ResourceManager.GetString("GbQuickSwitchHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Live traffic
-        /// </summary>
-        public static string GbTraffic {
-            get {
-                return ResourceManager.GetString("GbTraffic", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Download
-        /// </summary>
-        public static string GbDownload {
-            get {
-                return ResourceManager.GetString("GbDownload", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Upload
-        /// </summary>
-        public static string GbUpload {
-            get {
-                return ResourceManager.GetString("GbUpload", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Latency
-        /// </summary>
-        public static string GbDelay {
-            get {
-                return ResourceManager.GetString("GbDelay", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Exit IP
-        /// </summary>
-        public static string GbExitIp {
-            get {
-                return ResourceManager.GetString("GbExitIp", resourceCulture);
             }
         }
         
@@ -6488,13 +6416,283 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("GbSpeedStop", resourceCulture);
             }
         }
-        
+
         /// <summary>
-        ///   Accent color
+        ///   Subscriptions
         /// </summary>
-        public static string GbAccent {
+        public static string GbNavSubscriptions {
             get {
-                return ResourceManager.GetString("GbAccent", resourceCulture);
+                return ResourceManager.GetString("GbNavSubscriptions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Rules
+        /// </summary>
+        public static string GbNavRules {
+            get {
+                return ResourceManager.GetString("GbNavRules", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Settings
+        /// </summary>
+        public static string GbNavSettings {
+            get {
+                return ResourceManager.GetString("GbNavSettings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   + Add Config
+        /// </summary>
+        public static string GbAddConfig {
+            get {
+                return ResourceManager.GetString("GbAddConfig", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Add manually
+        /// </summary>
+        public static string GbManual {
+            get {
+                return ResourceManager.GetString("GbManual", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Update
+        /// </summary>
+        public static string GbUpdate {
+            get {
+                return ResourceManager.GetString("GbUpdate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Update all subscriptions
+        /// </summary>
+        public static string GbUpdateTip {
+            get {
+                return ResourceManager.GetString("GbUpdateTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Uptime: {0} · IP: {1}
+        /// </summary>
+        public static string GbUptime {
+            get {
+                return ResourceManager.GetString("GbUptime", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   More
+        /// </summary>
+        public static string GbMore {
+            get {
+                return ResourceManager.GetString("GbMore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Appearance
+        /// </summary>
+        public static string GbAppearance {
+            get {
+                return ResourceManager.GetString("GbAppearance", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Network
+        /// </summary>
+        public static string GbGroupNetwork {
+            get {
+                return ResourceManager.GetString("GbGroupNetwork", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Application
+        /// </summary>
+        public static string GbGroupApp {
+            get {
+                return ResourceManager.GetString("GbGroupApp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Open-source projects
+        /// </summary>
+        public static string GbGroupLinks {
+            get {
+                return ResourceManager.GetString("GbGroupLinks", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Tools: IP scanner, failover, speed test
+        /// </summary>
+        public static string GbToolsRow {
+            get {
+                return ResourceManager.GetString("GbToolsRow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Connection
+        /// </summary>
+        public static string GbConnection {
+            get {
+                return ResourceManager.GetString("GbConnection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Network Traffic
+        /// </summary>
+        public static string GbNetworkTraffic {
+            get {
+                return ResourceManager.GetString("GbNetworkTraffic", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Download
+        /// </summary>
+        public static string GbDownload {
+            get {
+                return ResourceManager.GetString("GbDownload", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Upload
+        /// </summary>
+        public static string GbUpload {
+            get {
+                return ResourceManager.GetString("GbUpload", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Received {0}
+        /// </summary>
+        public static string GbReceived {
+            get {
+                return ResourceManager.GetString("GbReceived", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Sent {0}
+        /// </summary>
+        public static string GbSent {
+            get {
+                return ResourceManager.GetString("GbSent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Active Server
+        /// </summary>
+        public static string GbActiveServer {
+            get {
+                return ResourceManager.GetString("GbActiveServer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Favorites &amp; Quick Switch
+        /// </summary>
+        public static string GbFavorites {
+            get {
+                return ResourceManager.GetString("GbFavorites", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Add to or remove from favorites
+        /// </summary>
+        public static string GbFavorite {
+            get {
+                return ResourceManager.GetString("GbFavorite", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Latency {0} ms
+        /// </summary>
+        public static string GbLatency {
+            get {
+                return ResourceManager.GetString("GbLatency", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Routing: {0} · Total session: {1}
+        /// </summary>
+        public static string GbRoutingTotal {
+            get {
+                return ResourceManager.GetString("GbRoutingTotal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   {0} · DNS: {1} · Failover: {2} · Memory: {3} MB
+        /// </summary>
+        public static string GbFooter {
+            get {
+                return ResourceManager.GetString("GbFooter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   {0} active
+        /// </summary>
+        public static string GbModeActive {
+            get {
+                return ResourceManager.GetString("GbModeActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   {0} inactive
+        /// </summary>
+        public static string GbModeInactive {
+            get {
+                return ResourceManager.GetString("GbModeInactive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Enabled
+        /// </summary>
+        public static string GbEnabled {
+            get {
+                return ResourceManager.GetString("GbEnabled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Disabled
+        /// </summary>
+        public static string GbDisabled {
+            get {
+                return ResourceManager.GetString("GbDisabled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Custom
+        /// </summary>
+        public static string GbDnsCustom {
+            get {
+                return ResourceManager.GetString("GbDnsCustom", resourceCulture);
             }
         }
     }

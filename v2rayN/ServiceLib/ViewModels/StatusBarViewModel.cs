@@ -72,6 +72,12 @@ public partial class StatusBarViewModel : MyReactiveObject
     public partial string RunningServerDisplay { get; set; }
 
     [Reactive]
+    public partial string RunningServerName { get; set; }
+
+    [Reactive]
+    public partial string RunningServerType { get; set; }
+
+    [Reactive]
     public partial string RunningServerToolTipText { get; set; }
 
     [Reactive]
@@ -258,11 +264,15 @@ public partial class StatusBarViewModel : MyReactiveObject
         if (running != null)
         {
             RunningServerDisplay = running.GetSummary();
+            RunningServerName = running.Remarks;
+            RunningServerType = running.ConfigType.ToString();
             RunningServerToolTipText = GetRunningServerToolTipText(RunningServerDisplay);
         }
         else
         {
             RunningServerDisplay = ResUI.CheckServerSettings;
+            RunningServerName = ResUI.CheckServerSettings;
+            RunningServerType = string.Empty;
             RunningServerToolTipText = GetRunningServerToolTipText(RunningServerDisplay);
         }
     }

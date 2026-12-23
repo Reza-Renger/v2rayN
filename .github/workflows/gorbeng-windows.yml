@@ -64,17 +64,24 @@ jobs:
           if (-not (Test-Path out/gorbeNG/gorbeNG.exe)) { throw 'gorbeNG.exe was not produced' }
           Copy-Item LICENSE out/gorbeNG/LICENSE.txt
 
-      - name: Start the app and take a screenshot
+      - name: Start the app and take screenshots
         run: |
           Copy-Item out/gorbeNG smoke -Recurse
           $app = Start-Process smoke/gorbeNG.exe -WorkingDirectory smoke -PassThru
           Start-Sleep -Seconds 25
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           try {
+            $shell = New-Object -ComObject WScript.Shell
             $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-            $image = [System.Drawing.Bitmap]::new($area.Width, $area.Height)
-            [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
-            $image.Save("$PWD/smoke/screenshot.png")
+            foreach ($page in 1..6) {
+              [void]$shell.AppActivate($app.Id)
+              Start-Sleep -Milliseconds 500
+              [System.Windows.Forms.SendKeys]::SendWait("^$page")
+              Start-Sleep -Seconds 2
+              $image = [System.Drawing.Bitmap]::new($area.Width, $area.Height)
+              [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
+              $image.Save("$PWD/smoke/screenshot-$page.png")
+            }
           } catch {
             Write-Host "::warning::No screenshot: $_"
           }
@@ -84,13 +91,13 @@ jobs:
           }
           Stop-Process -Id $app.Id -Force
 
-      - name: Upload screenshot and logs
+      - name: Upload screenshots and logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: gorbeNG-startup-check
           path: |
-            smoke/screenshot.png
+            smoke/screenshot-*.png
             smoke/guiLogs
           if-no-files-found: warn
 

@@ -1,0 +1,78 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.SubscriptionsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:SubSettingViewModel">
+    <DockPanel Margin="28,20">
+        <DockPanel Margin="0,0,0,12" DockPanel.Dock="Top">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button
+                    x:Name="btnAdd"
+                    Classes="flat"
+                    Content="{x:Static resx:ResUI.menuSubAdd}" />
+                <Button Classes="flat" Content="{x:Static resx:ResUI.GbMore}">
+                    <Button.Flyout>
+                        <MenuFlyout>
+                            <MenuItem x:Name="menuUpdateAll" Header="{x:Static resx:ResUI.menuSubUpdate}" />
+                            <MenuItem x:Name="menuUpdateAllViaProxy" Header="{x:Static resx:ResUI.menuSubUpdateViaProxy}" />
+                            <MenuItem x:Name="menuUpdateGroup" Header="{x:Static resx:ResUI.menuSubGroupUpdate}" />
+                            <MenuItem x:Name="menuUpdateGroupViaProxy" Header="{x:Static resx:ResUI.menuSubGroupUpdateViaProxy}" />
+                            <Separator />
+                            <MenuItem x:Name="menuWorkflow" Header="{x:Static resx:ResUI.LvSubscriptionWorkflow}" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+            <TextBlock Classes="pageTitle" Text="{x:Static resx:ResUI.GbNavSubscriptions}" />
+        </DockPanel>
+
+        <DataGrid
+            x:Name="lstSubscription"
+            AutoGenerateColumns="False"
+            BorderThickness="0"
+            CanUserResizeColumns="True"
+            CanUserSortColumns="False"
+            GridLinesVisibility="None"
+            HeadersVisibility="Column"
+            IsReadOnly="True"
+            ItemsSource="{Binding SubItems}">
+            <DataGrid.KeyBindings>
+                <KeyBinding Command="{Binding SubDeleteCmd}" Gesture="Delete" />
+            </DataGrid.KeyBindings>
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem x:Name="menuSubEdit" Header="{x:Static resx:ResUI.menuSubEdit}" />
+                    <MenuItem x:Name="menuSubShare" Header="{x:Static resx:ResUI.menuSubShare}" />
+                    <MenuItem x:Name="menuSubDelete" Header="{x:Static resx:ResUI.menuSubDelete}" />
+                    <Separator />
+                    <MenuItem Header="{x:Static resx:ResUI.menuMoveTo}">
+                        <MenuItem x:Name="menuMoveTop" Header="{x:Static resx:ResUI.menuMoveTop}" />
+                        <MenuItem x:Name="menuMoveUp" Header="{x:Static resx:ResUI.menuMoveUp}" />
+                        <MenuItem x:Name="menuMoveDown" Header="{x:Static resx:ResUI.menuMoveDown}" />
+                        <MenuItem x:Name="menuMoveBottom" Header="{x:Static resx:ResUI.menuMoveBottom}" />
+                    </MenuItem>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Remarks}"
+                    Header="{x:Static resx:ResUI.LvRemarks}" />
+                <DataGridTextColumn
+                    Width="2*"
+                    Binding="{Binding Url}"
+                    Header="{x:Static resx:ResUI.LvUrl}" />
+                <DataGridCheckBoxColumn
+                    Width="90"
+                    Binding="{Binding Enabled}"
+                    Header="{x:Static resx:ResUI.LvEnabled}" />
+                <DataGridTextColumn
+                    Width="140"
+                    Binding="{Binding AutoUpdateInterval}"
+                    Header="{x:Static resx:ResUI.LvAutoUpdateInterval}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

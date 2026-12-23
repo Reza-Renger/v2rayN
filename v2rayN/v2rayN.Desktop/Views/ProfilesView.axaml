@@ -14,12 +14,9 @@
     x:DataType="vms:ProfilesViewModel"
     Design.DataContext="{x:Static dd:DesignData.Profiles}"
     mc:Ignorable="d">
-    <UserControl.Resources>
-        <conv:DelayColorConverter x:Key="DelayColorConverter" />
-    </UserControl.Resources>
     <Grid>
-        <DockPanel>
-            <WrapPanel Margin="2" DockPanel.Dock="Top">
+        <DockPanel Margin="28,20">
+            <WrapPanel Margin="0,0,0,12" DockPanel.Dock="Top">
                 <ListBox
                     x:Name="lstGroup"
                     Margin="{StaticResource MarginLr4}"
@@ -45,7 +42,7 @@
                     <Button
                         x:Name="btnEditSub"
                         Margin="{StaticResource MarginLr4}"
-                        Classes="IconButton Success"
+                        Classes="IconButton"
                         ToolTip.Tip="{x:Static resx:ResUI.menuSubEdit}">
                         <Button.Content>
                             <PathIcon Data="{StaticResource SemiIconEdit}" />
@@ -54,7 +51,7 @@
                     <Button
                         x:Name="btnAddSub"
                         Margin="{StaticResource MarginLr4}"
-                        Classes="IconButton Success"
+                        Classes="IconButton"
                         ToolTip.Tip="{x:Static resx:ResUI.menuSubAdd}">
                         <Button.Content>
                             <PathIcon Data="{StaticResource SemiIconPlus}" />
@@ -72,7 +69,7 @@
                     <Button
                         x:Name="btnAutofitColumnWidth"
                         Margin="{StaticResource MarginLr4}"
-                        Classes="IconButton Success"
+                        Classes="IconButton"
                         ToolTip.Tip="{x:Static resx:ResUI.menuProfileAutofitColumnWidth}">
                         <Button.Content>
                             <PathIcon Data="{StaticResource SemiIconExpand}" />
@@ -82,7 +79,7 @@
                     <Button
                         x:Name="btnFastRealPing"
                         Margin="{StaticResource MarginLr4}"
-                        Classes="IconButton Success"
+                        Classes="IconButton"
                         ToolTip.Tip="{x:Static resx:ResUI.menuFastRealPing}">
                         <Button.Content>
                             <PathIcon Data="{StaticResource SemiIconBolt}" />
@@ -91,7 +88,7 @@
                     <Button
                         x:Name="menuMixedTestServer"
                         Margin="{StaticResource MarginLr4}"
-                        Classes="IconButton Success"
+                        Classes="IconButton"
                         ToolTip.Tip="{x:Static resx:ResUI.menuMixedTestServer}">
                         <Button.Content>
                             <PathIcon Data="{StaticResource building_ping}" />
@@ -105,18 +102,18 @@
             <DataGrid
                 x:Name="lstProfiles"
                 AutoGenerateColumns="False"
-                BorderThickness="1"
+                BorderThickness="0"
                 CanUserAddRows="False"
                 CanUserDeleteRows="False"
                 CanUserHideColumns="True"
                 CanUserReorderColumns="True"
                 CanUserResizeColumns="True"
                 Classes.InsetContent="True"
-                GridLinesVisibility="All"
-                HeadersVisibility="All"
+                GridLinesVisibility="None"
+                HeadersVisibility="Column"
                 IsReadOnly="False"
                 ItemsSource="{Binding ProfileItems}"
-                ShowRowNumbers="True">
+                ShowRowNumbers="False">
                 <DataGrid.KeyBindings>
                     <KeyBinding Command="{Binding Export2ShareUrlCmd}" Gesture="Ctrl+C" />
                     <KeyBinding Command="{Binding SetDefaultServerCmd}" Gesture="Enter" />
@@ -229,12 +226,12 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Margin="{StaticResource MarginLr8}" Orientation="Horizontal">
-                                    <Label
-                                        Margin="{StaticResource MarginLr4}"
-                                        Classes="Solid Red"
-                                        Content="{x:Static resx:ResUI.TipActiveServer}"
+                                    <Ellipse
+                                        Margin="0,0,8,0"
+                                        VerticalAlignment="Center"
+                                        Classes="dot on"
                                         IsVisible="{Binding IsActive}"
-                                        Theme="{DynamicResource TagLabel}" />
+                                        ToolTip.Tip="{x:Static resx:ResUI.TipActiveServer}" />
                                     <TextBlock
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
@@ -280,12 +277,14 @@
                         Tag="DelayVal">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock
+                                <Border
                                     Margin="{StaticResource MarginLr8}"
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
-                                    Foreground="{Binding Delay, Converter={StaticResource DelayColorConverter}}"
-                                    Text="{Binding Path=DelayVal, Mode=OneWay}" />
+                                    Classes="pill"
+                                    Classes.ok="{Binding Delay, Converter={x:Static conv:DelayColorConverter.IsReachable}}">
+                                    <TextBlock Text="{Binding Path=DelayVal, Mode=OneWay}" />
+                                </Border>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>

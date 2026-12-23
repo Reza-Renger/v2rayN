@@ -1,0 +1,84 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.RulesView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:RoutingSettingViewModel">
+    <DockPanel Margin="28,20">
+        <DockPanel Margin="0,0,0,12" DockPanel.Dock="Top">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button
+                    x:Name="btnAdd"
+                    Classes="flat"
+                    Content="{x:Static resx:ResUI.menuRoutingAdvancedAdd}" />
+                <Button
+                    x:Name="btnImport"
+                    Classes="flat"
+                    Content="{x:Static resx:ResUI.menuRoutingAdvancedImportRules}" />
+            </StackPanel>
+            <TextBlock Classes="pageTitle" Text="{x:Static resx:ResUI.GbNavRules}" />
+        </DockPanel>
+
+        <WrapPanel Margin="0,12,0,0" DockPanel.Dock="Bottom">
+            <StackPanel Margin="0,0,24,0" Spacing="4">
+                <TextBlock Classes="muted" Text="{x:Static resx:ResUI.TbdomainStrategy}" />
+                <ComboBox x:Name="cmbdomainStrategy" Width="220" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock Classes="muted" Text="{x:Static resx:ResUI.TbdomainStrategy4Singbox}" />
+                <ComboBox x:Name="cmbdomainStrategy4Singbox" Width="220" />
+            </StackPanel>
+        </WrapPanel>
+
+        <DataGrid
+            x:Name="lstRoutings"
+            AutoGenerateColumns="False"
+            BorderThickness="0"
+            CanUserResizeColumns="True"
+            CanUserSortColumns="False"
+            GridLinesVisibility="None"
+            HeadersVisibility="Column"
+            IsReadOnly="True"
+            ItemsSource="{Binding RoutingItems}">
+            <DataGrid.KeyBindings>
+                <KeyBinding Command="{Binding RoutingAdvancedSetDefaultCmd}" Gesture="Enter" />
+                <KeyBinding Command="{Binding RoutingAdvancedRemoveCmd}" Gesture="Delete" />
+            </DataGrid.KeyBindings>
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem
+                        x:Name="menuSetDefault"
+                        Header="{x:Static resx:ResUI.menuRoutingAdvancedSetDefault}"
+                        InputGesture="Enter" />
+                    <MenuItem
+                        x:Name="menuRemove"
+                        Header="{x:Static resx:ResUI.menuRoutingAdvancedRemove}"
+                        InputGesture="Delete" />
+                    <Separator />
+                    <MenuItem Header="{x:Static resx:ResUI.menuMoveTo}">
+                        <MenuItem x:Name="menuMoveTop" Header="{x:Static resx:ResUI.menuMoveTop}" />
+                        <MenuItem x:Name="menuMoveUp" Header="{x:Static resx:ResUI.menuMoveUp}" />
+                        <MenuItem x:Name="menuMoveDown" Header="{x:Static resx:ResUI.menuMoveDown}" />
+                        <MenuItem x:Name="menuMoveBottom" Header="{x:Static resx:ResUI.menuMoveBottom}" />
+                    </MenuItem>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn Width="48" Binding="{Binding IsActive}" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Remarks}"
+                    Header="{x:Static resx:ResUI.LvRemarks}" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding RuleNum}"
+                    Header="{x:Static resx:ResUI.LvCount}" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Url}"
+                    Header="{x:Static resx:ResUI.LvUrl}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

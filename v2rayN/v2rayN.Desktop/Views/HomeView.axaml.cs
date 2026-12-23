@@ -1,65 +1,42 @@
+using Avalonia.VisualTree;
+
 namespace v2rayN.Desktop.Views;
 
 public partial class HomeView : ReactiveUserControl<HomeViewModel>
 {
-    private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
-
     public HomeView()
     {
         InitializeComponent();
 
-        btnConnect.Click += BtnConnect_Click;
+        btnConnect.Click += async (_, _) => await RunAsync(vm => vm.ToggleConnectionAsync());
         lstQuick.DoubleTapped += LstQuick_DoubleTapped;
-
-        // Runs for the lifetime of the window so that the graph has no gaps after visiting other pages.
-        _timer.Tick += Timer_Tick;
-        _timer.Start();
-    }
-
-    private void Timer_Tick(object? sender, EventArgs e)
-    {
-        if (ViewModel is null)
-        {
-            return;
-        }
-        var (up, down) = ViewModel.Tick();
-        graph.Push(up, down);
-        UpdateStateClasses();
-    }
-
-    private void UpdateStateClasses()
-    {
-        var state = ViewModel?.State ?? EConnectionState.Disconnected;
-        foreach (var classes in new[] { btnConnect.Classes, ring.Classes })
-        {
-            classes.Set("connected", state == EConnectionState.Connected);
-            classes.Set("connecting", state == EConnectionState.Connecting);
-            classes.Set("failed", state == EConnectionState.Failed);
-        }
-    }
-
-    private async void BtnConnect_Click(object? sender, RoutedEventArgs e)
-    {
-        try
-        {
-            if (ViewModel != null)
-            {
-                await ViewModel.ToggleConnectionAsync();
-            }
-        }
-        catch (Exception ex)
-        {
-            Logging.SaveLog("HomeView", ex);
-        }
     }
 
     private async void LstQuick_DoubleTapped(object? sender, TappedEventArgs e)
     {
+        // Two quick clicks on the star are not a request to switch.
+        if ((e.Source as Visual)?.FindAncestorOfType<Button>(true) != null)
+        {
+            return;
+        }
+        await RunAsync(vm => vm.SwitchServerAsync((lstQuick.SelectedItem as HomeServerItem)?.Profile.IndexId));
+    }
+
+    private async void BtnFavorite_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: HomeServerItem item })
+        {
+            await RunAsync(vm => vm.ToggleFavoriteAsync(item.Profile.IndexId));
+        }
+    }
+
+    private async Task RunAsync(Func<HomeViewModel, Task> action)
+    {
         try
         {
-            if (ViewModel != null && lstQuick.SelectedItem is ProfileItemModel item)
+            if (ViewModel is { } vm)
             {
-                await ViewModel.SwitchServerAsync(item.IndexId);
+                await action(vm);
             }
         }
         catch (Exception ex)

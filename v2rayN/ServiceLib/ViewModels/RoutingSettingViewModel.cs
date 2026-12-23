@@ -28,7 +28,23 @@ public partial class RoutingSettingViewModel : MyReactiveObject
     public ReactiveCommand<RxVoid, RxVoid> MoveDownCmd { get; }
     public ReactiveCommand<RxVoid, RxVoid> MoveBottomCmd { get; }
 
-    public bool IsModified { get; set; }
+    /// <summary>
+    /// Raised after each saved change, for pages that have no closing dialog to report it.
+    /// </summary>
+    public EventChannel<RxVoid> Modified { get; } = new();
+
+    public bool IsModified
+    {
+        get;
+        set
+        {
+            field = value;
+            if (value)
+            {
+                Modified.Publish();
+            }
+        }
+    }
 
     #endregion Reactive
 
@@ -83,8 +99,8 @@ public partial class RoutingSettingViewModel : MyReactiveObject
             .DistinctUntilChanged()
             .SubscribeAsync(async x =>
             {
-                IsModified = true;
                 await SaveSettingsAsync();
+                IsModified = true;
             });
     }
 
@@ -248,7 +264,6 @@ public partial class RoutingSettingViewModel : MyReactiveObject
     /// </summary>
     public async Task SaveSortAsync()
     {
-        IsModified = true;
         try
         {
             for (var i = 0; i < RoutingItems.Count; i++)

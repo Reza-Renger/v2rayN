@@ -2118,9 +2118,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbNavServers" xml:space="preserve">
     <value>Servers</value>
   </data>
-  <data name="GbNavTools" xml:space="preserve">
-    <value>Tools</value>
-  </data>
   <data name="GbNavLogs" xml:space="preserve">
     <value>Logs</value>
   </data>
@@ -2146,37 +2143,16 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>No response</value>
   </data>
   <data name="GbModeTun" xml:space="preserve">
-    <value>TUN: all apps</value>
+    <value>TUN Mode</value>
   </data>
   <data name="GbModeSystemProxy" xml:space="preserve">
-    <value>System proxy</value>
+    <value>System Proxy</value>
   </data>
   <data name="GbModeLocalOnly" xml:space="preserve">
-    <value>Local proxy only: apps are not routed</value>
-  </data>
-  <data name="GbActiveServer" xml:space="preserve">
-    <value>Active server</value>
-  </data>
-  <data name="GbQuickSwitch" xml:space="preserve">
-    <value>Quick switch</value>
+    <value>Local Proxy Only</value>
   </data>
   <data name="GbQuickSwitchHint" xml:space="preserve">
     <value>Double-click a server to switch</value>
-  </data>
-  <data name="GbTraffic" xml:space="preserve">
-    <value>Live traffic</value>
-  </data>
-  <data name="GbDownload" xml:space="preserve">
-    <value>Download</value>
-  </data>
-  <data name="GbUpload" xml:space="preserve">
-    <value>Upload</value>
-  </data>
-  <data name="GbDelay" xml:space="preserve">
-    <value>Latency</value>
-  </data>
-  <data name="GbExitIp" xml:space="preserve">
-    <value>Exit IP</value>
   </data>
   <data name="GbScanTitle" xml:space="preserve">
     <value>Clean IP / CDN scanner</value>
@@ -2262,7 +2238,97 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbSpeedStop" xml:space="preserve">
     <value>Stop</value>
   </data>
-  <data name="GbAccent" xml:space="preserve">
-    <value>Accent color</value>
+  <data name="GbNavSubscriptions" xml:space="preserve">
+    <value>Subscriptions</value>
+  </data>
+  <data name="GbNavRules" xml:space="preserve">
+    <value>Rules</value>
+  </data>
+  <data name="GbNavSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="GbAddConfig" xml:space="preserve">
+    <value>+ Add Config</value>
+  </data>
+  <data name="GbManual" xml:space="preserve">
+    <value>Add manually</value>
+  </data>
+  <data name="GbUpdate" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="GbUpdateTip" xml:space="preserve">
+    <value>Update all subscriptions</value>
+  </data>
+  <data name="GbUptime" xml:space="preserve">
+    <value>Uptime: {0} · IP: {1}</value>
+  </data>
+  <data name="GbMore" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="GbAppearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="GbGroupNetwork" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="GbGroupApp" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="GbGroupLinks" xml:space="preserve">
+    <value>Open-source projects</value>
+  </data>
+  <data name="GbToolsRow" xml:space="preserve">
+    <value>Tools: IP scanner, failover, speed test</value>
+  </data>
+  <data name="GbConnection" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="GbNetworkTraffic" xml:space="preserve">
+    <value>Network Traffic</value>
+  </data>
+  <data name="GbDownload" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="GbUpload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="GbReceived" xml:space="preserve">
+    <value>Received {0}</value>
+  </data>
+  <data name="GbSent" xml:space="preserve">
+    <value>Sent {0}</value>
+  </data>
+  <data name="GbActiveServer" xml:space="preserve">
+    <value>Active Server</value>
+  </data>
+  <data name="GbFavorites" xml:space="preserve">
+    <value>Favorites &amp; Quick Switch</value>
+  </data>
+  <data name="GbFavorite" xml:space="preserve">
+    <value>Add to or remove from favorites</value>
+  </data>
+  <data name="GbLatency" xml:space="preserve">
+    <value>Latency {0} ms</value>
+  </data>
+  <data name="GbRoutingTotal" xml:space="preserve">
+    <value>Routing: {0} · Total session: {1}</value>
+  </data>
+  <data name="GbFooter" xml:space="preserve">
+    <value>{0} · DNS: {1} · Failover: {2} · Memory: {3} MB</value>
+  </data>
+  <data name="GbModeActive" xml:space="preserve">
+    <value>{0} active</value>
+  </data>
+  <data name="GbModeInactive" xml:space="preserve">
+    <value>{0} inactive</value>
+  </data>
+  <data name="GbEnabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="GbDisabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="GbDnsCustom" xml:space="preserve">
+    <value>Custom</value>
   </data>
 </root>

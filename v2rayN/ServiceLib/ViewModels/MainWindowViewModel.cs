@@ -604,13 +604,42 @@ public partial class MainWindowViewModel : MyReactiveObject
         var ret = await AppManager.Instance.WindowDialog.ShowDialogAsync(routingSettingViewModel);
         if (ret == true)
         {
-            await ConfigDbHandler.InitBuiltinRouting();
-            RxSchedulers.MainThreadScheduler.Schedule(async () =>
-            {
-                await StatusBarViewModel.RefreshRoutingsMenu();
-            });
-            await Reload();
+            await ApplyRoutingChangesAsync();
         }
+    }
+
+    private async Task ApplyRoutingChangesAsync()
+    {
+        await ConfigDbHandler.InitBuiltinRouting();
+        RxSchedulers.MainThreadScheduler.Schedule(async () =>
+        {
+            await StatusBarViewModel.RefreshRoutingsMenu();
+        });
+        await Reload();
+    }
+
+    /// <summary>
+    /// View model for the subscriptions page; its changes take effect immediately.
+    /// </summary>
+    public SubSettingViewModel CreateSubscriptionsPage()
+    {
+        var vm = new SubSettingViewModel();
+        vm.Modified.AsObservable()
+            .ObserveOn(RxSchedulers.MainThreadScheduler)
+            .SubscribeAsync(async _ => await RefreshSubscriptions());
+        return vm;
+    }
+
+    /// <summary>
+    /// View model for the rules page; its changes take effect immediately.
+    /// </summary>
+    public RoutingSettingViewModel CreateRulesPage()
+    {
+        var vm = new RoutingSettingViewModel();
+        vm.Modified.AsObservable()
+            .ObserveOn(RxSchedulers.MainThreadScheduler)
+            .SubscribeAsync(async _ => await ApplyRoutingChangesAsync());
+        return vm;
     }
 
     private async Task DNSSettingAsync()

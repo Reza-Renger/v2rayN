@@ -55,7 +55,7 @@
             <Button
                 x:Name="menuProxiesReload"
                 Margin="{StaticResource MarginLr8}"
-                Classes="IconButton Success"
+                Classes="IconButton"
                 ToolTip.Tip="{x:Static resx:ResUI.menuProxiesReload}">
                 <Button.Content>
                     <PathIcon Data="{StaticResource SemiIconRefresh}" />
@@ -65,7 +65,7 @@
             <Button
                 x:Name="menuGroupProxiesDelaytest"
                 Margin="{StaticResource MarginLr8}"
-                Classes="IconButton Success"
+                Classes="IconButton"
                 ToolTip.Tip="{x:Static resx:ResUI.menuDelaytest}">
                 <Button.Content>
                     <PathIcon Data="{StaticResource SemiIconBolt}" />

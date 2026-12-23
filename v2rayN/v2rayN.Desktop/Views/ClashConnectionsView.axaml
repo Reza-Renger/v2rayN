@@ -30,7 +30,7 @@
             <Button
                 x:Name="btnConnectionCloseAll"
                 Margin="{StaticResource MarginLr8}"
-                Classes="IconButton Success"
+                Classes="IconButton"
                 ToolTip.Tip="{x:Static resx:ResUI.menuConnectionCloseAll}">
                 <Button.Content>
                     <PathIcon Data="{StaticResource SemiIconClose}" />
@@ -40,7 +40,7 @@
             <Button
                 x:Name="btnAutofitColumnWidth"
                 Margin="{StaticResource MarginLr8}"
-                Classes="IconButton Success"
+                Classes="IconButton"
                 ToolTip.Tip="{x:Static resx:ResUI.menuProfileAutofitColumnWidth}">
                 <Button.Content>
                     <PathIcon Data="{StaticResource SemiIconExpand}" />

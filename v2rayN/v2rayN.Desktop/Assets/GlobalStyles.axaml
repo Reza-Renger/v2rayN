@@ -28,27 +28,123 @@
         <Setter Property="Background" Value="{DynamicResource GorbeCardBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource GorbeBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="CornerRadius" Value="12" />
         <Setter Property="Padding" Value="20" />
     </Style>
 
-    <Style Selector="TextBlock.cardTitle">
-        <Setter Property="FontSize" Value="16" />
+    <Style Selector="TextBlock.pageTitle">
+        <Setter Property="FontSize" Value="20" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Margin" Value="0,0,0,8" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
-
+    <Style Selector="TextBlock.cardTitle">
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
     <Style Selector="TextBlock.muted">
+        <Setter Property="FontSize" Value="13" />
         <Setter Property="Foreground" Value="{DynamicResource GorbeMutedBrush}" />
     </Style>
 
+    <Style Selector="Ellipse.dot">
+        <Setter Property="Width" Value="7" />
+        <Setter Property="Height" Value="7" />
+        <Setter Property="Fill" Value="{DynamicResource GorbeMutedBrush}" />
+    </Style>
+    <Style Selector="Ellipse.dot.on">
+        <Setter Property="Fill" Value="{DynamicResource GorbeAccentBrush}" />
+    </Style>
+
+    <Style Selector="Border.pill">
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="CornerRadius" Value="999" />
+    </Style>
+    <Style Selector="Border.pill.ok">
+        <Setter Property="Background" Value="{DynamicResource GorbeAccentSoftBrush}" />
+    </Style>
+    <Style Selector="Border.pill TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource GorbeMutedBrush}" />
+    </Style>
+    <Style Selector="Border.pill.ok TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource GorbeAccentBrush}" />
+    </Style>
+
+    <Style Selector="Button.flat">
+        <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Foreground" Value="{DynamicResource GorbeMutedBrush}" />
+    </Style>
+    <Style Selector="Button.flat:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource GorbeTextBrush}" />
+    </Style>
+
+    <Style Selector="Button.row">
+        <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Foreground" Value="{DynamicResource GorbeTextBrush}" />
+    </Style>
+    <Style Selector="Path.chevron">
+        <Setter Property="Width" Value="5" />
+        <Setter Property="Height" Value="9" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Data" Value="M0,0 L5,5 L0,10" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Stroke" Value="{DynamicResource GorbeMutedBrush}" />
+        <Setter Property="StrokeThickness" Value="1.4" />
+    </Style>
+
+    <Style Selector="Border.flag">
+        <Setter Property="Width" Value="20" />
+        <Setter Property="Height" Value="14" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="CornerRadius" Value="2" />
+    </Style>
+    <Style Selector="Border.flag Image">
+        <Setter Property="Stretch" Value="UniformToFill" />
+    </Style>
+
+    <Style Selector="Button.star">
+        <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+    </Style>
+    <Style Selector="Button.star Path">
+        <Setter Property="Width" Value="13" />
+        <Setter Property="Height" Value="13" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Stroke" Value="{DynamicResource GorbeMutedBrush}" />
+        <Setter Property="StrokeThickness" Value="1.2" />
+    </Style>
+    <Style Selector="Button.star.on Path">
+        <Setter Property="Fill" Value="{DynamicResource GorbeAccentBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource GorbeAccentBrush}" />
+    </Style>
+
     <Style Selector="Button.connect">
-        <Setter Property="Background" Value="{DynamicResource GorbeIdleBrush}" />
+        <Setter Property="Background" Value="{DynamicResource GorbeWindowBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GorbeBorderBrush}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate TargetType="Button">
                 <Panel>
-                    <Ellipse Fill="{TemplateBinding Background}" />
+                    <Ellipse
+                        Fill="{TemplateBinding Background}"
+                        Stroke="{DynamicResource GorbeBorderBrush}"
+                        StrokeThickness="1" />
+                    <Ellipse
+                        Margin="9"
+                        Stroke="{TemplateBinding BorderBrush}"
+                        StrokeThickness="1.5" />
                     <ContentPresenter
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
@@ -57,47 +153,20 @@
             </ControlTemplate>
         </Setter>
     </Style>
-    <Style Selector="Button.connect:pointerover">
-        <Setter Property="Opacity" Value="0.9" />
+    <Style Selector="Button.connect Path">
+        <Setter Property="Stroke" Value="{DynamicResource GorbeMutedBrush}" />
     </Style>
-    <Style Selector="Button.connect:pressed">
-        <Setter Property="Opacity" Value="0.75" />
-    </Style>
-    <Style Selector="Button.connect.connecting">
-        <Setter Property="Background" Value="{DynamicResource GorbeAccentBrush}" />
+    <Style Selector="Button.connect:pointerover Path">
+        <Setter Property="Stroke" Value="{DynamicResource GorbeTextBrush}" />
     </Style>
     <Style Selector="Button.connect.connected">
-        <Setter Property="Background" Value="{DynamicResource GorbeConnectedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GorbeAccentBrush}" />
     </Style>
-    <Style Selector="Button.connect.failed">
-        <Setter Property="Background" Value="{DynamicResource GorbeFailedBrush}" />
-    </Style>
-
-    <Style Selector="Ellipse.ring">
-        <Setter Property="Stroke" Value="{DynamicResource GorbeBorderBrush}" />
-        <Setter Property="StrokeThickness" Value="4" />
-    </Style>
-    <Style Selector="Ellipse.ring.connected">
-        <Setter Property="Stroke" Value="{DynamicResource GorbeConnectedBrush}" />
-    </Style>
-    <Style Selector="Ellipse.ring.failed">
-        <Setter Property="Stroke" Value="{DynamicResource GorbeFailedBrush}" />
-    </Style>
-    <Style Selector="Ellipse.ring.connecting">
+    <Style Selector="Button.connect.connected Path">
         <Setter Property="Stroke" Value="{DynamicResource GorbeAccentBrush}" />
-        <Style.Animations>
-            <Animation
-                Duration="0:0:0.9"
-                IterationCount="INFINITE"
-                PlaybackDirection="Alternate">
-                <KeyFrame Cue="0%">
-                    <Setter Property="Opacity" Value="0.2" />
-                </KeyFrame>
-                <KeyFrame Cue="100%">
-                    <Setter Property="Opacity" Value="1" />
-                </KeyFrame>
-            </Animation>
-        </Style.Animations>
+    </Style>
+    <Style Selector="Button.connect.connecting">
+        <Setter Property="Opacity" Value="0.5" />
     </Style>
 
     <Style Selector="ListBox.nav">
@@ -105,25 +174,35 @@
         <Setter Property="BorderThickness" Value="0" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem">
-        <Setter Property="CornerRadius" Value="10" />
-        <Setter Property="Margin" Value="0,2" />
-        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Margin" Value="0,3" />
+        <Setter Property="Padding" Value="12,11" />
+        <Setter Property="Foreground" Value="{DynamicResource GorbeMutedBrush}" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem:selected">
-        <Setter Property="Background" Value="{DynamicResource GorbeAccentSoftBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource GorbeAccentBrush}" />
+        <Setter Property="Background" Value="{DynamicResource GorbePillBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource GorbeTextBrush}" />
     </Style>
     <Style Selector="ListBox.nav Path">
-        <Setter Property="Width" Value="18" />
-        <Setter Property="Height" Value="18" />
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Margin" Value="0,0,12,0" />
         <Setter Property="Stretch" Value="Uniform" />
-        <Setter Property="StrokeThickness" Value="1.8" />
+        <Setter Property="StrokeThickness" Value="1.4" />
         <Setter Property="Stroke" Value="{DynamicResource GorbeMutedBrush}" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem:selected Path">
-        <Setter Property="Stroke" Value="{DynamicResource GorbeAccentBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource GorbeTextBrush}" />
     </Style>
-    <Style Selector="ListBox.nav.compact TextBlock">
+    <Style Selector="ListBox.nav Ellipse.dot">
+        <Setter Property="Width" Value="5" />
+        <Setter Property="Height" Value="5" />
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:selected Ellipse.dot">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="Border.compact TextBlock">
         <Setter Property="IsVisible" Value="False" />
     </Style>
 

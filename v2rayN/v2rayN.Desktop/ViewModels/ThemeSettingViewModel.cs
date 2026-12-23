@@ -9,8 +9,6 @@ public partial class ThemeSettingViewModel : MyReactiveObject
 
     [Reactive] public partial string CurrentTheme { get; set; }
 
-    [Reactive] public partial string CurrentAccent { get; set; }
-
     [Reactive] public partial int CurrentFontSize { get; set; }
 
     [Reactive] public partial string CurrentLanguage { get; set; }
@@ -26,7 +24,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
     private void RestoreUI()
     {
         ModifyTheme();
-        AppThemes.ApplyAccent(CurrentAccent);
+        AppThemes.ApplyPalette();
         ModifyFontFamily();
         ModifyFontSize();
     }
@@ -34,7 +32,6 @@ public partial class ThemeSettingViewModel : MyReactiveObject
     private void BindingUI()
     {
         CurrentTheme = _config.UiItem.CurrentTheme;
-        CurrentAccent = _config.UiItem.AccentColor ?? AppThemes.DefaultAccent;
         CurrentFontSize = _config.UiItem.CurrentFontSize;
         CurrentLanguage = _config.UiItem.CurrentLanguage;
 
@@ -49,18 +46,6 @@ public partial class ThemeSettingViewModel : MyReactiveObject
                 {
                     _config.UiItem.CurrentTheme = CurrentTheme;
                     ModifyTheme();
-                    await ConfigTextHandler.SaveConfig();
-                }
-            });
-
-        this.WhenAnyValue(x => x.CurrentAccent)
-            .Where(y => y.IsNotEmpty())
-            .SubscribeAsync(async _ =>
-            {
-                if (_config.UiItem.AccentColor != CurrentAccent)
-                {
-                    _config.UiItem.AccentColor = CurrentAccent;
-                    AppThemes.ApplyAccent(CurrentAccent);
                     await ConfigTextHandler.SaveConfig();
                 }
             });
@@ -142,7 +127,11 @@ public partial class ThemeSettingViewModel : MyReactiveObject
         var currentFontFamily = _config.UiItem.CurrentFontFamily;
         if (currentFontFamily.IsNullOrEmpty())
         {
-            return;
+            if (!Utils.IsWindows())
+            {
+                return;
+            }
+            currentFontFamily = "Inter, Segoe UI Variable Text, Segoe UI";
         }
 
         try

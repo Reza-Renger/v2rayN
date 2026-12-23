@@ -10,13 +10,15 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
 {
     private static Config _config;
     private readonly WindowNotificationManager? _manager;
-    private CheckUpdateView? _checkUpdateView;
-    private BackupAndRestoreView? _backupAndRestoreView;
-    private SubscriptionWorkflowView? _subscriptionWorkflowView;
+    private readonly ThemeSettingView _themeSettingView;
+    private readonly DispatcherTimer _statusTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private bool _blCloseByUser = false;
 
     private HomeView? _homeView;
     private ToolsView? _toolsView;
+    private SettingsView? _settingsView;
+    private SubscriptionsView? _subscriptionsView;
+    private RulesView? _rulesView;
     private MsgView? _msgView;
     private ProfilesView? _profilesView;
     private ClashConnectionsView? _clashConnectionsView;
@@ -30,16 +32,29 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         _manager = new WindowNotificationManager(TopLevel.GetTopLevel(this)) { MaxItems = 3, Position = NotificationPosition.TopRight };
 
         KeyDown += MainWindow_KeyDown;
-        menuSettingsSetUWP.Click += MenuSettingsSetUWP_Click;
-        navList.SelectionChanged += (_, _) => ShowSelectedPage();
-        btnSidebar.Click += BtnSidebar_Click;
-        menuCheckUpdate.Click += MenuCheckUpdate_Click;
-        btnNewUpdate.Click += MenuCheckUpdate_Click;
-        menuBackupAndRestore.Click += MenuBackupAndRestore_Click;
-        menuSubscriptionWorkflow.Click += MenuSubscriptionWorkflow_Click;
-        menuClose.Click += MenuClose_Click;
+        navList.SelectionChanged += (_, _) =>
+        {
+            if (navList.SelectedIndex >= 0)
+            {
+                navBottom.SelectedIndex = -1;
+                ShowSelectedPage();
+            }
+        };
+        navBottom.SelectionChanged += (_, _) =>
+        {
+            if (navBottom.SelectedIndex >= 0)
+            {
+                navList.SelectedIndex = -1;
+                ShowSelectedPage();
+            }
+        };
+        btnUpdate.Click += BtnUpdate_Click;
+        btnFooter.Click += (_, _) => navBottom.SelectedIndex = 0;
 
-        conTheme.Content ??= new ThemeSettingView();
+        // Creating this view applies the saved theme, so it cannot wait for the settings page.
+        _themeSettingView = new ThemeSettingView();
+        _statusTimer.Tick += (_, _) => ViewModel?.HomeViewModel.Tick();
+        _statusTimer.Start();
 
         this.WhenActivated(disposables =>
         {
@@ -64,45 +79,38 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             this.BindCommand(ViewModel, vm => vm.AddServerViaScanCmd, v => v.menuAddServerViaScan).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.AddServerViaImageCmd, v => v.menuAddServerViaImage).DisposeWith(disposables);
 
-            //sub
-            this.BindCommand(ViewModel, vm => vm.SubSettingCmd, v => v.menuSubSetting).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.SubUpdateCmd, v => v.menuSubUpdate).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.SubUpdateViaProxyCmd, v => v.menuSubUpdateViaProxy).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.SubGroupUpdateCmd, v => v.menuSubGroupUpdate).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.SubGroupUpdateViaProxyCmd, v => v.menuSubGroupUpdateViaProxy).DisposeWith(disposables);
-
-            //setting
-            this.BindCommand(ViewModel, vm => vm.OptionSettingCmd, v => v.menuOptionSetting).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.RoutingSettingCmd, v => v.menuRoutingSetting).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.DNSSettingCmd, v => v.menuDNSSetting).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.FullConfigTemplateCmd, v => v.menuFullConfigTemplate).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.GlobalHotkeySettingCmd, v => v.menuGlobalHotkeySetting).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.RebootAsAdminCmd, v => v.menuRebootAsAdmin).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.ClearServerStatisticsCmd, v => v.menuClearServerStatistics).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.OpenTheFileLocationCmd, v => v.menuOpenTheFileLocation).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.RegionalPresetDefaultCmd, v => v.menuRegionalPresetsDefault).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.RegionalPresetRussiaCmd, v => v.menuRegionalPresetsRussia).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.RegionalPresetIranCmd, v => v.menuRegionalPresetsIran).DisposeWith(disposables);
-
-            this.BindCommand(ViewModel, vm => vm.ReloadCmd, v => v.menuReload).DisposeWith(disposables);
-            this.OneWayBind(ViewModel, vm => vm.BlReloadEnabled, v => v.menuReload.IsEnabled).DisposeWith(disposables);
-            this.OneWayBind(ViewModel, vm => vm.BlNewUpdate, v => v.btnNewUpdate.IsVisible).DisposeWith(disposables);
-
-            this.OneWayBind(ViewModel, vm => vm.StatusBarViewModel, v => v.contentStatusBarView.Content).DisposeWith(disposables);
-
             this.WhenAnyValue(v => v.ViewModel!.ShowClashUI)
                 .ObserveOn(RxSchedulers.MainThreadScheduler)
                 .Subscribe(show =>
                 {
-                    navProxies.IsVisible = show;
-                    navConnections.IsVisible = show;
-                    if (!show && navList.SelectedIndex > 3)
+                    if (!show && pageContent.Content is ClashProxiesView or ClashConnectionsView)
                     {
                         navList.SelectedIndex = 0;
                     }
                 })
                 .DisposeWith(disposables);
             ShowSelectedPage();
+
+            var statusBar = ViewModel.StatusBarViewModel;
+            statusBar.SetClipboardDataInteraction.RegisterHandler(async interaction =>
+            {
+                await AvaUtils.SetClipboardData(this, interaction.Input);
+                interaction.SetOutput(RxVoid.Default);
+            }).DisposeWith(disposables);
+
+            statusBar.PasswordInputInteraction.RegisterHandler(async interaction =>
+            {
+                interaction.SetOutput(await PasswordInputAsync());
+            }).DisposeWith(disposables);
+
+            statusBar.DispatcherRefreshIconInteraction.RegisterHandler(interaction =>
+            {
+                Dispatcher.UIThread.Post(RefreshIcon, DispatcherPriority.Default);
+                interaction.SetOutput(RxVoid.Default);
+            }).DisposeWith(disposables);
+
+            // The first refresh request comes before the handler above exists.
+            RefreshIcon();
 
             ViewModel.ReadTextFromClipboardInteraction.RegisterHandler(async interaction =>
             {
@@ -152,8 +160,6 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
 
         if (Utils.IsWindows())
         {
-            Title = $"{Utils.GetVersion()} - {(Utils.IsAdministrator() ? ResUI.RunAsAdmin : ResUI.NotRunAsAdmin)}";
-
             if (!Design.IsDesignMode)
             {
                 ThreadPool.RegisterWaitForSingleObject(Program.ProgramStarted, OnProgramStarted, null, -1, false);
@@ -162,7 +168,6 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         }
         else
         {
-            Title = $"{Utils.GetVersion()}";
             menuAddServerViaScan.IsVisible = false;
         }
 
@@ -170,8 +175,6 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         {
             WindowState = WindowState.Minimized;
         }
-
-        AddHelpMenuItem();
     }
 
     #region Event
@@ -253,8 +256,16 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                     await ScanScreenTaskAsync();
                     break;
 
-                case >= Key.D1 and <= Key.D4:
+                case >= Key.D1 and <= Key.D5:
                     navList.SelectedIndex = e.Key - Key.D1;
+                    break;
+
+                case Key.D6:
+                    navBottom.SelectedIndex = 0;
+                    break;
+
+                case Key.B:
+                    ToggleSidebar();
                     break;
             }
         }
@@ -270,9 +281,46 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         }
     }
 
-    private void MenuSettingsSetUWP_Click(object? sender, RoutedEventArgs e)
+    private async void BtnUpdate_Click(object? sender, RoutedEventArgs e)
     {
-        ProcUtils.StartUwpLoopbackTool();
+        try
+        {
+            if (ViewModel != null)
+            {
+                // Subscription hosts are often blocked, so use the connection when there is one.
+                await ViewModel.UpdateSubscriptionProcess("", ViewModel.HomeViewModel.IsConnected);
+            }
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("MainWindow", ex);
+        }
+    }
+
+    private void RefreshIcon()
+    {
+        Icon = AvaUtils.GetAppIcon(_config.SystemProxyItem.SysProxyType);
+        if (Application.Current is { } app && TrayIcon.GetIcons(app) is { Count: > 0 } icons)
+        {
+            icons[0].Icon = Icon;
+            TrayIcon.SetIcons(app, icons);
+        }
+    }
+
+    private async Task<string?> PasswordInputAsync()
+    {
+        var password = (await DialogHost.Show(new SudoPasswordInputView()))?.ToString();
+        if (password.IsNullOrEmpty())
+        {
+            if (ViewModel != null)
+            {
+                ViewModel.StatusBarViewModel.EnableTun = false;
+            }
+            return password;
+        }
+
+        AppManager.Instance.LinuxSudoPwd = password;
+        return password;
     }
 
     public async Task AddServerViaClipboardAsync()
@@ -299,30 +347,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         ShowHideWindow(true);
     }
 
-    private void MenuCheckUpdate_Click(object? sender, RoutedEventArgs e)
-    {
-        _checkUpdateView ??= new CheckUpdateView();
-        _checkUpdateView.ViewModel = ViewModel?.CheckUpdateViewModel;
-        DialogHost.Show(_checkUpdateView);
-
-        AppEvents.HasUpdateNotified.Publish(false);
-    }
-
-    private void MenuBackupAndRestore_Click(object? sender, RoutedEventArgs e)
-    {
-        _backupAndRestoreView ??= new BackupAndRestoreView();
-        _backupAndRestoreView.ViewModel = ViewModel?.BackupAndRestoreViewModel;
-        DialogHost.Show(_backupAndRestoreView);
-    }
-
-    private void MenuSubscriptionWorkflow_Click(object? sender, RoutedEventArgs e)
-    {
-        _subscriptionWorkflowView ??= new SubscriptionWorkflowView();
-        _subscriptionWorkflowView.ViewModel = ViewModel?.SubscriptionWorkflowViewModel;
-        DialogHost.Show(_subscriptionWorkflowView);
-    }
-
-    private async void MenuClose_Click(object? sender, RoutedEventArgs e)
+    private async void BtnExit_Click(object? sender, RoutedEventArgs e)
     {
         try
         {
@@ -408,11 +433,11 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         ConfigTextHandler.SaveWindowSizeItem(GetType().Name, Width, Height);
     }
 
-    private void BtnSidebar_Click(object? sender, RoutedEventArgs e)
+    private void ToggleSidebar()
     {
-        var compact = !navList.Classes.Contains("compact");
-        navList.Classes.Set("compact", compact);
-        sidebar.Width = compact ? 62 : 190;
+        var compact = !sidebar.Classes.Contains("compact");
+        sidebar.Classes.Set("compact", compact);
+        sidebar.Width = compact ? 64 : 184;
     }
 
     private void ShowSelectedPage()
@@ -422,42 +447,68 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             return;
         }
 
-        // The home page is created first and kept, because it also drives the traffic counters.
-        _homeView ??= new HomeView { DataContext = ViewModel.HomeViewModel };
-        pageContent.Content = navList.SelectedIndex switch
-        {
-            1 => _profilesView ??= new ProfilesView { DataContext = ViewModel.ProfilesViewModel },
-            2 => _toolsView ??= new ToolsView { DataContext = ViewModel.ToolsViewModel },
-            3 => _msgView ??= new MsgView { DataContext = ViewModel.MsgViewModel },
-            4 => _clashProxiesView ??= new ClashProxiesView { DataContext = ViewModel.ClashProxiesViewModel },
-            5 => _clashConnectionsView ??= new ClashConnectionsView { DataContext = ViewModel.ClashConnectionsViewModel },
-            _ => _homeView,
-        };
-    }
-
-    private void AddHelpMenuItem()
-    {
-        var coreInfo = CoreInfoManager.Instance.GetCoreInfo();
-        foreach (var it in coreInfo
-            .Where(t => t.CoreType is not ECoreType.v2fly
-                        and not ECoreType.hysteria))
-        {
-            var item = new MenuItem()
+        pageContent.Content = navBottom.SelectedIndex >= 0
+            ? GetSettingsPage(ViewModel)
+            : navList.SelectedIndex switch
             {
-                Tag = it.Url?.Replace(@"/releases", ""),
-                Header = string.Format(ResUI.menuWebsiteItem, it.CoreType.ToString().Replace("_", " ")).UpperFirstChar()
+                1 => _profilesView ??= new ProfilesView { DataContext = ViewModel.ProfilesViewModel },
+                2 => GetSubscriptionsPage(ViewModel),
+                3 => GetRulesPage(ViewModel),
+                4 => _msgView ??= new MsgView { DataContext = ViewModel.MsgViewModel },
+                _ => (Control)(_homeView ??= new HomeView { DataContext = ViewModel.HomeViewModel }),
             };
-            item.Click += MenuItem_Click;
-            menuHelp.Items.Add(item);
-        }
     }
 
-    private void MenuItem_Click(object? sender, RoutedEventArgs e)
+    private Control GetSubscriptionsPage(MainWindowViewModel main)
     {
-        if (sender is MenuItem item)
+        if (_subscriptionsView is null)
         {
-            ProcUtils.ProcessStart(item.Tag?.ToString());
+            _subscriptionsView = new SubscriptionsView { DataContext = main.CreateSubscriptionsPage() };
+            _subscriptionsView.Attach(main);
         }
+        else
+        {
+            // Groups can also be edited from the servers page.
+            _ = _subscriptionsView.ViewModel?.RefreshSubItems();
+        }
+        return _subscriptionsView;
+    }
+
+    private Control GetRulesPage(MainWindowViewModel main)
+    {
+        if (_rulesView is null)
+        {
+            _rulesView = new RulesView { DataContext = main.CreateRulesPage() };
+        }
+        else
+        {
+            // The active rule set can also be changed on the home page.
+            _ = _rulesView.ViewModel?.RefreshRoutingItems();
+        }
+        return _rulesView;
+    }
+
+    private Control GetSettingsPage(MainWindowViewModel main)
+    {
+        if (_settingsView is null)
+        {
+            _settingsView = new SettingsView { DataContext = main };
+            _settingsView.conTheme.Content = _themeSettingView;
+            _settingsView.btnExit.Click += BtnExit_Click;
+            _settingsView.btnTools.Click += (_, _) => ShowSubPage(_toolsView ??= new ToolsView { DataContext = main.ToolsViewModel });
+            _settingsView.btnProxies.Click += (_, _) => ShowSubPage(_clashProxiesView ??= new ClashProxiesView { DataContext = main.ClashProxiesViewModel });
+            _settingsView.btnConnections.Click += (_, _) => ShowSubPage(_clashConnectionsView ??= new ClashConnectionsView { DataContext = main.ClashConnectionsViewModel });
+        }
+        return _settingsView;
+    }
+
+    /// <summary>
+    /// Shows a page that belongs to settings; clicking Settings again must lead back.
+    /// </summary>
+    private void ShowSubPage(Control page)
+    {
+        pageContent.Content = page;
+        navBottom.SelectedIndex = -1;
     }
 
     #endregion UI
