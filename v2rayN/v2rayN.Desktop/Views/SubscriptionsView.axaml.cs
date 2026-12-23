@@ -1,3 +1,4 @@
+using Avalonia.VisualTree;
 using DialogHostAvalonia;
 using v2rayN.Desktop.Common;
 
@@ -12,7 +13,14 @@ public partial class SubscriptionsView : ReactiveUserControl<SubSettingViewModel
     {
         InitializeComponent();
 
-        lstSubscription.DoubleTapped += (_, _) => ViewModel?.EditSubAsync(false);
+        lstSubscription.DoubleTapped += (_, e) =>
+        {
+            var source = e.Source as Visual;
+            if (source?.FindAncestorOfType<ListBoxItem>(true) != null && source.FindAncestorOfType<Button>(true) is null)
+            {
+                ViewModel?.EditSubAsync(false);
+            }
+        };
         lstSubscription.SelectionChanged += (_, _) =>
         {
             if (ViewModel != null)
@@ -36,7 +44,7 @@ public partial class SubscriptionsView : ReactiveUserControl<SubSettingViewModel
 
             if (ConfigTextHandler.Config.UiItem.EnableDragDropSort && !_isDndRegistered)
             {
-                DataGridDragSort.Attach(lstSubscription, new SubItemRowDropHandler(ViewModel));
+                ListBoxReorder.Attach(lstSubscription, MoveAsync);
                 _isDndRegistered = true;
             }
 
@@ -72,27 +80,22 @@ public partial class SubscriptionsView : ReactiveUserControl<SubSettingViewModel
         };
     }
 
-    private sealed class SubItemRowDropHandler(SubSettingViewModel viewModel) : IDataGridRowDropHandler
+    private async Task MoveAsync(int from, int to)
     {
-        private readonly DataGridRowReorderHandler _reorderHandler = new();
-
-        public bool Validate(DataGridRowDropEventArgs args)
+        if (ViewModel != null)
         {
-            ArgumentNullException.ThrowIfNull(args);
-            return _reorderHandler.Validate(args);
+            ViewModel.SubItems.Move(from, to);
+            await ViewModel.SaveSortAsync();
         }
+    }
 
-        public bool Execute(DataGridRowDropEventArgs args)
+    private async void BtnEdit_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel != null && sender is Button { DataContext: SubItem item })
         {
-            ArgumentNullException.ThrowIfNull(args);
-
-            if (!_reorderHandler.Execute(args))
-            {
-                return false;
-            }
-
-            _ = viewModel.SaveSortAsync();
-            return true;
+            lstSubscription.SelectedItem = item;
+            ViewModel.SelectedSource = item;
+            await ViewModel.EditSubAsync(false);
         }
     }
 }

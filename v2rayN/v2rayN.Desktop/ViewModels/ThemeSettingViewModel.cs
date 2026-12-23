@@ -32,7 +32,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
     private void BindingUI()
     {
         CurrentTheme = _config.UiItem.CurrentTheme;
-        CurrentFontSize = _config.UiItem.CurrentFontSize;
+        CurrentFontSize = _config.UiItem.CurrentFontSize > 0 ? _config.UiItem.CurrentFontSize : (int)DefaultFontSize;
         CurrentLanguage = _config.UiItem.CurrentLanguage;
 
         // Set Default Value
@@ -148,6 +148,9 @@ public partial class ThemeSettingViewModel : MyReactiveObject
         new()
         {
             [["SemiFontSizeSmall", "LabelTagFontSize", "TextBlockCodeFontSize", "RadioButtonButtonSmallFontSize", "CommandBarButtonLabelFontSize", "ToggleSwitchDefaultFontSize"]] = 12.0,
+            [["DsFontSizeMuted"]] = 13.0,
+            [["DsFontSizeTitle"]] = 22.0,
+            [["DsFontSizeState"]] = 26.0,
             [["SemiFontSizeRegular", "DefaultFontSize", "MenuFlyoutFontSize", "RadioButtonFontSize", "TextBlockFontSize", "NotificationCardMessageFontSize", "ButtonDefaultFontSize", "ToggleSwitchLargeFontSize", "CheckBoxFontSize", "ToggleButtonDefaultFontSize", "HyperlinkButtonFontSize"]] = 14.0,
             [["SemiFontSizeHeader6", "DrawerPageTitleFontSize", "NotificationCardTitleFontSize"]] = 16.0,
             [["SemiFontSizeHeader5"]] = 18.0,

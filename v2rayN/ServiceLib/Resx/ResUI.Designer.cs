@@ -6445,6 +6445,222 @@ namespace ServiceLib.Resx {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to + Import.
+        /// </summary>
+        public static string GbImport {
+            get {
+                return ResourceManager.GetString("GbImport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search servers.
+        /// </summary>
+        public static string GbSearchServers {
+            get {
+                return ResourceManager.GetString("GbSearchServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No servers yet.
+        /// </summary>
+        public static string GbNoServers {
+            get {
+                return ResourceManager.GetString("GbNoServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy your own config link and press Ctrl+V, or choose Import..
+        /// </summary>
+        public static string GbNoServersHint {
+            get {
+                return ResourceManager.GetString("GbNoServersHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All servers.
+        /// </summary>
+        public static string GbAllServers {
+            get {
+                return ResourceManager.GetString("GbAllServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy IP info.
+        /// </summary>
+        public static string GbCopyIpInfo {
+            get {
+                return ResourceManager.GetString("GbCopyIpInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string GbName {
+            get {
+                return ResourceManager.GetString("GbName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sort.
+        /// </summary>
+        public static string GbSort {
+            get {
+                return ResourceManager.GetString("GbSort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Latency.
+        /// </summary>
+        public static string GbSortDelay {
+            get {
+                return ResourceManager.GetString("GbSortDelay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speed.
+        /// </summary>
+        public static string GbSortSpeed {
+            get {
+                return ResourceManager.GetString("GbSortSpeed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop running tests.
+        /// </summary>
+        public static string GbStopTests {
+            get {
+                return ResourceManager.GetString("GbStopTests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add group.
+        /// </summary>
+        public static string GbGroupAdd {
+            get {
+                return ResourceManager.GetString("GbGroupAdd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit current group.
+        /// </summary>
+        public static string GbGroupEdit {
+            get {
+                return ResourceManager.GetString("GbGroupEdit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use this server.
+        /// </summary>
+        public static string GbUseServer {
+            get {
+                return ResourceManager.GetString("GbUseServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to + Add subscription.
+        /// </summary>
+        public static string GbAddSubscription {
+            get {
+                return ResourceManager.GetString("GbAddSubscription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No subscriptions yet.
+        /// </summary>
+        public static string GbNoSubscriptions {
+            get {
+                return ResourceManager.GetString("GbNoSubscriptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add your subscription link to keep its servers up to date..
+        /// </summary>
+        public static string GbNoSubscriptionsHint {
+            get {
+                return ResourceManager.GetString("GbNoSubscriptionsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to + Add rule set.
+        /// </summary>
+        public static string GbAddRuleSet {
+            get {
+                return ResourceManager.GetString("GbAddRuleSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Active.
+        /// </summary>
+        public static string GbActive {
+            get {
+                return ResourceManager.GetString("GbActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter logs.
+        /// </summary>
+        public static string GbFilterLogs {
+            get {
+                return ResourceManager.GetString("GbFilterLogs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tools.
+        /// </summary>
+        public static string GbTools {
+            get {
+                return ResourceManager.GetString("GbTools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Updates every {0} min.
+        /// </summary>
+        public static string GbAutoUpdate {
+            get {
+                return ResourceManager.GetString("GbAutoUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manual updates.
+        /// </summary>
+        public static string GbAutoUpdateOff {
+            get {
+                return ResourceManager.GetString("GbAutoUpdateOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} rules.
+        /// </summary>
+        public static string GbRuleCount {
+            get {
+                return ResourceManager.GetString("GbRuleCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   + Add Config
         /// </summary>
         public static string GbAddConfig {

@@ -2,18 +2,28 @@
     x:Class="v2rayN.Desktop.Views.ToolsView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:v2rayN.Desktop.Controls"
     xmlns:dto="clr-namespace:ServiceLib.Models.Dto;assembly=ServiceLib"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:ToolsViewModel">
     <ScrollViewer>
         <StackPanel
-            MaxWidth="1100"
-            Margin="24,8,24,24"
+            MaxWidth="760"
+            Margin="24"
             Spacing="16">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnBack"
+                    Classes="icon"
+                    ToolTip.Tip="{x:Static resx:ResUI.GbNavSettings}">
+                    <controls:LineIcon Data="{StaticResource IconChevronLeft}" />
+                </Button>
+                <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbTools}" />
+            </StackPanel>
             <Border Classes="card">
-                <StackPanel Spacing="10">
-                    <TextBlock Classes="cardTitle" Text="{x:Static resx:ResUI.GbSpeedTitle}" />
+                <StackPanel Spacing="12">
+                    <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbSpeedTitle}" />
                     <TextBlock
                         Classes="muted"
                         Text="{x:Static resx:ResUI.GbSpeedDesc}"
@@ -37,20 +47,18 @@
                             Content="{x:Static resx:ResUI.GbSpeedStop}" />
                     </WrapPanel>
                     <TextBlock
-                        FontSize="18"
                         FontWeight="SemiBold"
                         Text="{Binding SpeedStatus}" />
                 </StackPanel>
             </Border>
 
             <Border Classes="card">
-                <StackPanel Spacing="10">
+                <StackPanel Spacing="12">
                     <DockPanel>
                         <ToggleSwitch
                             DockPanel.Dock="Right"
-                            IsChecked="{Binding FailoverEnabled}"
-                            Theme="{DynamicResource SimpleToggleSwitch}" />
-                        <TextBlock Classes="cardTitle" Text="{x:Static resx:ResUI.GbFailoverTitle}" />
+                            IsChecked="{Binding FailoverEnabled}" />
+                        <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbFailoverTitle}" />
                     </DockPanel>
                     <TextBlock
                         Classes="muted"
@@ -58,7 +66,7 @@
                         TextWrapping="Wrap" />
                     <WrapPanel>
                         <StackPanel Margin="0,0,16,8" Spacing="4">
-                            <TextBlock Text="{x:Static resx:ResUI.GbFailoverInterval}" />
+                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbFailoverInterval}" />
                             <NumericUpDown
                                 Width="160"
                                 FormatString="0"
@@ -68,7 +76,7 @@
                                 Value="{Binding FailoverInterval}" />
                         </StackPanel>
                         <StackPanel Margin="0,0,16,8" Spacing="4">
-                            <TextBlock Text="{x:Static resx:ResUI.GbFailoverThreshold}" />
+                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbFailoverThreshold}" />
                             <NumericUpDown
                                 Width="160"
                                 FormatString="0"
@@ -86,31 +94,31 @@
             </Border>
 
             <Border Classes="card">
-                <StackPanel Spacing="10">
-                    <TextBlock Classes="cardTitle" Text="{x:Static resx:ResUI.GbScanTitle}" />
+                <StackPanel Spacing="12">
+                    <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbScanTitle}" />
                     <TextBlock
                         Classes="muted"
                         Text="{x:Static resx:ResUI.GbScanDesc}"
                         TextWrapping="Wrap" />
                     <Grid ColumnDefinitions="*,16,220">
                         <StackPanel Grid.Column="0" Spacing="4">
-                            <TextBlock Text="{x:Static resx:ResUI.GbScanRanges}" />
+                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbScanRanges}" />
                             <TextBox
                                 Height="190"
                                 AcceptsReturn="True"
                                 Text="{Binding ScanRanges}" />
                         </StackPanel>
                         <StackPanel Grid.Column="2" Spacing="4">
-                            <TextBlock Text="{x:Static resx:ResUI.GbScanHost}" />
+                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbScanHost}" />
                             <TextBox Text="{Binding ScanHost}" />
-                            <TextBlock Text="{x:Static resx:ResUI.GbScanCount}" />
+                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbScanCount}" />
                             <NumericUpDown
                                 FormatString="0"
                                 Increment="50"
                                 Maximum="2000"
                                 Minimum="10"
                                 Value="{Binding ScanCount}" />
-                            <TextBlock Text="{x:Static resx:ResUI.GbScanConcurrency}" />
+                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbScanConcurrency}" />
                             <NumericUpDown
                                 FormatString="0"
                                 Increment="8"
@@ -137,12 +145,11 @@
                     <TextBlock Text="{Binding ScanStatus}" TextWrapping="Wrap" />
                     <ListBox
                         Height="260"
-                        Background="Transparent"
                         ItemsSource="{Binding ScanResults}"
                         SelectedItem="{Binding SelectedResult}">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="dto:CdnScanResult">
-                                <Grid ColumnDefinitions="*,80,110,110">
+                                <Grid Background="Transparent" ColumnDefinitions="*,80,110,110">
                                     <TextBlock Text="{Binding Ip}" />
                                     <TextBlock Grid.Column="1" Text="{Binding Colo}" />
                                     <TextBlock

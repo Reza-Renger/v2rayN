@@ -1,7 +1,7 @@
 namespace v2rayN.Desktop.Controls;
 
 /// <summary>
-/// A single thin line, right-aligned while fewer than <see cref="Capacity"/> samples exist.
+/// A single thin line over the last <see cref="Capacity"/> samples; the time before the first one counts as zero.
 /// </summary>
 public class Sparkline : Control
 {
@@ -39,21 +39,23 @@ public class Sparkline : Control
 
         var width = Bounds.Width;
         var height = Bounds.Height;
-        if (Stroke is not { } stroke || Values is not { Count: > 1 } values || width <= 0 || height <= 2)
+        if (Stroke is not { } stroke || width <= 0 || height <= 2)
         {
             return;
         }
 
-        var peak = Math.Max(MinScale, values.Max());
+        var values = Values ?? [];
+        var peak = Math.Max(MinScale, values.Count > 0 ? values.Max() : 0);
         var step = width / (Capacity - 1);
-        var offset = Capacity - values.Count;
+        var missing = Capacity - values.Count;
 
         var line = new StreamGeometry();
         using (var ctx = line.Open())
         {
-            for (var i = 0; i < values.Count; i++)
+            for (var i = 0; i < Capacity; i++)
             {
-                var point = new Point((offset + i) * step, height - 1 - ((height - 2) * values[i] / peak));
+                var value = i < missing ? 0 : values[i - missing];
+                var point = new Point(i * step, height - 1 - ((height - 2) * value / peak));
                 if (i == 0)
                 {
                     ctx.BeginFigure(point, false);

@@ -1,0 +1,472 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:v2rayN.Desktop.Controls">
+
+    <!--  Button. Variants: primary, ghost, icon, pill, row, danger  -->
+    <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="RenderTransform" Value="none" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.12" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.08" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter
+                    Name="PART_ContentPresenter"
+                    Padding="{TemplateBinding Padding}"
+                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Foreground="{TemplateBinding Foreground}"
+                    RecognizesAccessKey="True" />
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DsHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource DsBorderStrongBrush}" />
+        </Style>
+        <Style Selector="^:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.45" />
+        </Style>
+
+        <Style Selector="^.primary">
+            <Setter Property="Background" Value="{DynamicResource DsPrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource DsPrimaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource DsOnPrimaryBrush}" />
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource DsPrimaryHoverBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource DsPrimaryHoverBrush}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^.ghost">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Foreground" Value="{DynamicResource DsSecondaryBrush}" />
+            <Setter Property="Padding" Value="12,6" />
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^.icon, ^.IconButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource DsSecondaryBrush}" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Width" Value="32" />
+        </Style>
+        <Style Selector="^.icon:pointerover, ^.IconButton:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
+        </Style>
+
+        <Style Selector="^.pill">
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="16,8" />
+        </Style>
+
+        <Style Selector="^.row">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="MinHeight" Value="48" />
+            <Setter Property="Padding" Value="12,8" />
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="RenderTransform" Value="none" />
+            </Style>
+        </Style>
+
+        <Style Selector="^.danger:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DsBadSoftBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource DsBadBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <!--  The connect button: a matte disc with a ring that turns emerald when connected  -->
+    <ControlTheme x:Key="DsPowerButton" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DsBorderStrongBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource DsSecondaryBrush}" />
+        <Setter Property="Height" Value="120" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="RenderTransform" Value="none" />
+        <Setter Property="Width" Value="120" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.2" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.2" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Ellipse Fill="{TemplateBinding Background}" />
+                    <Ellipse
+                        Margin="7"
+                        Stroke="{TemplateBinding BorderBrush}"
+                        StrokeThickness="2" />
+                    <Arc
+                        Name="Spinner"
+                        Margin="7"
+                        IsVisible="False"
+                        StartAngle="0"
+                        Stroke="{DynamicResource DsAccentBrush}"
+                        StrokeLineCap="Round"
+                        StrokeThickness="2"
+                        SweepAngle="80" />
+                    <controls:LineIcon
+                        Width="38"
+                        Height="38"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Data="{DynamicResource IconPower}"
+                        Foreground="{TemplateBinding Foreground}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DsHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
+        </Style>
+        <Style Selector="^:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.97)" />
+        </Style>
+        <Style Selector="^.connected">
+            <Setter Property="BorderBrush" Value="{DynamicResource DsAccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource DsAccentBrush}" />
+        </Style>
+        <Style Selector="^.connecting /template/ Arc#Spinner">
+            <Setter Property="IsVisible" Value="True" />
+            <Style.Animations>
+                <Animation IterationCount="INFINITE" Duration="0:0:1.1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="RotateTransform.Angle" Value="0" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="RotateTransform.Angle" Value="360" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </ControlTheme>
+
+    <!--  Switch. The knob parts must exist, but the thumb is moved by style so the state is never out of step.  -->
+    <ControlTheme x:Key="SimpleToggleSwitch" TargetType="ToggleSwitch">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="Track"
+                    Width="38"
+                    Height="22"
+                    Background="{DynamicResource DsHoverBrush}"
+                    CornerRadius="11">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.15" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <Panel IsHitTestVisible="False">
+                        <Panel Name="PART_SwitchKnob" Width="0" />
+                        <Panel Name="PART_MovingKnobs">
+                            <Ellipse
+                                Name="Thumb"
+                                Width="16"
+                                Height="16"
+                                Margin="3,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Fill="White"
+                                RenderTransform="translateX(0px)">
+                                <Ellipse.Transitions>
+                                    <Transitions>
+                                        <TransformOperationsTransition
+                                            Easing="CubicEaseOut"
+                                            Property="RenderTransform"
+                                            Duration="0:0:0.15" />
+                                    </Transitions>
+                                </Ellipse.Transitions>
+                            </Ellipse>
+                        </Panel>
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Track">
+            <Setter Property="Background" Value="{DynamicResource DsBorderStrongBrush}" />
+        </Style>
+        <Style Selector="^:checked /template/ Border#Track">
+            <Setter Property="Background" Value="{DynamicResource DsAccentBrush}" />
+        </Style>
+        <Style Selector="^:checked /template/ Ellipse#Thumb">
+            <Setter Property="RenderTransform" Value="translateX(16px)" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.45" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="{x:Type ToggleSwitch}"
+        BasedOn="{StaticResource SimpleToggleSwitch}"
+        TargetType="ToggleSwitch" />
+
+    <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="Transparent" ColumnDefinitions="Auto,*">
+                    <Border
+                        Name="Box"
+                        Width="18"
+                        Height="18"
+                        VerticalAlignment="Center"
+                        Background="{DynamicResource DsWindowBrush}"
+                        BorderBrush="{DynamicResource DsBorderStrongBrush}"
+                        BorderThickness="1"
+                        CornerRadius="5">
+                        <Panel>
+                            <Path
+                                Name="Glyph"
+                                Width="10"
+                                Height="8"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Data="M1,5 L4.5,8.5 L11,1"
+                                IsVisible="False"
+                                Stretch="Uniform"
+                                Stroke="White"
+                                StrokeLineCap="Round"
+                                StrokeThickness="1.8" />
+                            <Rectangle
+                                Name="Mixed"
+                                Width="8"
+                                Height="2"
+                                Fill="{DynamicResource DsTextBrush}"
+                                IsVisible="False" />
+                        </Panel>
+                    </Border>
+                    <ContentPresenter
+                        Name="PART_ContentPresenter"
+                        Grid.Column="1"
+                        Margin="10,0,0,0"
+                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                        Foreground="{TemplateBinding Foreground}"
+                        IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        RecognizesAccessKey="True" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Box">
+            <Setter Property="BorderBrush" Value="{DynamicResource DsTertiaryBrush}" />
+        </Style>
+        <Style Selector="^:checked">
+            <Style Selector="^ /template/ Border#Box">
+                <Setter Property="Background" Value="{DynamicResource DsAccentBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource DsAccentBrush}" />
+            </Style>
+            <Style Selector="^ /template/ Path#Glyph">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </Style>
+        <Style Selector="^:indeterminate /template/ Rectangle#Mixed">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.45" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ListBox}" TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.IsScrollChainingEnabled" Value="True" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <ScrollViewer
+                        Name="PART_ScrollViewer"
+                        AllowAutoHide="False"
+                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                        IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                        <ItemsPresenter
+                            Name="PART_ItemsPresenter"
+                            Margin="{TemplateBinding Padding}"
+                            ItemsPanel="{TemplateBinding ItemsPanel}" />
+                    </ScrollViewer>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ListBoxItem}" TargetType="ListBoxItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.1" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter
+                    Name="PART_ContentPresenter"
+                    Padding="{TemplateBinding Padding}"
+                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Foreground="{TemplateBinding Foreground}" />
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
+        </Style>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.45" />
+        </Style>
+    </ControlTheme>
+
+    <!--  Slim scroll bar without arrow buttons  -->
+    <ControlTheme x:Key="DsScrollThumb" TargetType="Thumb">
+        <Setter Property="Background" Value="{DynamicResource DsThumbBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="Transparent">
+                    <Border
+                        Margin="2"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="3" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DsTertiaryBrush}" />
+        </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="DsScrollPage" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="Transparent" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+        <Setter Property="Cursor" Value="Arrow" />
+        <Style Selector="^:vertical">
+            <Setter Property="Width" Value="10" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Track
+                        IsDirectionReversed="True"
+                        Maximum="{TemplateBinding Maximum}"
+                        Minimum="{TemplateBinding Minimum}"
+                        Orientation="Vertical"
+                        ViewportSize="{TemplateBinding ViewportSize}"
+                        Value="{TemplateBinding Value, Mode=TwoWay}">
+                        <Track.DecreaseButton>
+                            <RepeatButton Name="PART_PageUpButton" Theme="{StaticResource DsScrollPage}" />
+                        </Track.DecreaseButton>
+                        <Track.IncreaseButton>
+                            <RepeatButton Name="PART_PageDownButton" Theme="{StaticResource DsScrollPage}" />
+                        </Track.IncreaseButton>
+                        <Thumb MinHeight="28" Theme="{StaticResource DsScrollThumb}" />
+                    </Track>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="^:horizontal">
+            <Setter Property="Height" Value="10" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Track
+                        Maximum="{TemplateBinding Maximum}"
+                        Minimum="{TemplateBinding Minimum}"
+                        Orientation="Horizontal"
+                        ViewportSize="{TemplateBinding ViewportSize}"
+                        Value="{TemplateBinding Value, Mode=TwoWay}">
+                        <Track.DecreaseButton>
+                            <RepeatButton Name="PART_PageUpButton" Theme="{StaticResource DsScrollPage}" />
+                        </Track.DecreaseButton>
+                        <Track.IncreaseButton>
+                            <RepeatButton Name="PART_PageDownButton" Theme="{StaticResource DsScrollPage}" />
+                        </Track.IncreaseButton>
+                        <Thumb MinWidth="28" Theme="{StaticResource DsScrollThumb}" />
+                    </Track>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

@@ -1,3 +1,4 @@
+using Avalonia.VisualTree;
 using v2rayN.Desktop.Common;
 
 namespace v2rayN.Desktop.Views;
@@ -10,7 +11,14 @@ public partial class RulesView : ReactiveUserControl<RoutingSettingViewModel>
     {
         InitializeComponent();
 
-        lstRoutings.DoubleTapped += (_, _) => ViewModel?.RoutingAdvancedEditAsync(false);
+        lstRoutings.DoubleTapped += (_, e) =>
+        {
+            var source = e.Source as Visual;
+            if (source?.FindAncestorOfType<ListBoxItem>(true) != null && source.FindAncestorOfType<Button>(true) is null)
+            {
+                ViewModel?.RoutingAdvancedEditAsync(false);
+            }
+        };
         lstRoutings.SelectionChanged += (_, _) =>
         {
             if (ViewModel != null)
@@ -39,7 +47,7 @@ public partial class RulesView : ReactiveUserControl<RoutingSettingViewModel>
 
             if (ConfigTextHandler.Config.UiItem.EnableDragDropSort && !_isDndRegistered)
             {
-                DataGridDragSort.Attach(lstRoutings, new RoutingItemRowDropHandler(ViewModel));
+                ListBoxReorder.Attach(lstRoutings, MoveAsync);
                 _isDndRegistered = true;
             }
 
@@ -51,27 +59,32 @@ public partial class RulesView : ReactiveUserControl<RoutingSettingViewModel>
         });
     }
 
-    private sealed class RoutingItemRowDropHandler(RoutingSettingViewModel viewModel) : IDataGridRowDropHandler
+    private async Task MoveAsync(int from, int to)
     {
-        private readonly DataGridRowReorderHandler _reorderHandler = new();
-
-        public bool Validate(DataGridRowDropEventArgs args)
+        if (ViewModel != null)
         {
-            ArgumentNullException.ThrowIfNull(args);
-            return _reorderHandler.Validate(args);
+            ViewModel.RoutingItems.Move(from, to);
+            await ViewModel.SaveSortAsync();
         }
+    }
 
-        public bool Execute(DataGridRowDropEventArgs args)
+    private async void BtnEdit_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel != null && sender is Button { DataContext: RoutingItemModel item })
         {
-            ArgumentNullException.ThrowIfNull(args);
+            lstRoutings.SelectedItem = item;
+            ViewModel.SelectedSource = item;
+            await ViewModel.RoutingAdvancedEditAsync(false);
+        }
+    }
 
-            if (!_reorderHandler.Execute(args))
-            {
-                return false;
-            }
-
-            _ = viewModel.SaveSortAsync();
-            return true;
+    private async void BtnUse_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel != null && sender is Button { DataContext: RoutingItemModel item })
+        {
+            lstRoutings.SelectedItem = item;
+            ViewModel.SelectedSource = item;
+            await ViewModel.RoutingAdvancedSetDefault();
         }
     }
 }

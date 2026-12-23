@@ -2,19 +2,22 @@
     x:Class="v2rayN.Desktop.Views.SubscriptionsView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:v2rayN.Desktop.Controls"
+    xmlns:conv="using:v2rayN.Desktop.Converters"
+    xmlns:entities="clr-namespace:ServiceLib.Models.Entities;assembly=ServiceLib"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:SubSettingViewModel">
-    <DockPanel Margin="28,20">
-        <DockPanel Margin="0,0,0,12" DockPanel.Dock="Top">
-            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                <Button
-                    x:Name="btnAdd"
-                    Classes="flat"
-                    Content="{x:Static resx:ResUI.menuSubAdd}" />
-                <Button Classes="flat" Content="{x:Static resx:ResUI.GbMore}">
+    <DockPanel Margin="24">
+        <DockPanel Margin="0,0,0,16" DockPanel.Dock="Top">
+            <StackPanel
+                DockPanel.Dock="Right"
+                Orientation="Horizontal"
+                Spacing="4">
+                <Button Classes="icon" ToolTip.Tip="{x:Static resx:ResUI.GbMore}">
+                    <controls:LineIcon Data="{StaticResource IconMore}" />
                     <Button.Flyout>
-                        <MenuFlyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedRight">
                             <MenuItem x:Name="menuUpdateAll" Header="{x:Static resx:ResUI.menuSubUpdate}" />
                             <MenuItem x:Name="menuUpdateAllViaProxy" Header="{x:Static resx:ResUI.menuSubUpdateViaProxy}" />
                             <MenuItem x:Name="menuUpdateGroup" Header="{x:Static resx:ResUI.menuSubGroupUpdate}" />
@@ -24,55 +27,93 @@
                         </MenuFlyout>
                     </Button.Flyout>
                 </Button>
+                <Button
+                    x:Name="btnAdd"
+                    Margin="8,0,0,0"
+                    Classes="primary"
+                    Content="{x:Static resx:ResUI.GbAddSubscription}" />
             </StackPanel>
-            <TextBlock Classes="pageTitle" Text="{x:Static resx:ResUI.GbNavSubscriptions}" />
+            <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbNavSubscriptions}" />
         </DockPanel>
 
-        <DataGrid
-            x:Name="lstSubscription"
-            AutoGenerateColumns="False"
-            BorderThickness="0"
-            CanUserResizeColumns="True"
-            CanUserSortColumns="False"
-            GridLinesVisibility="None"
-            HeadersVisibility="Column"
-            IsReadOnly="True"
-            ItemsSource="{Binding SubItems}">
-            <DataGrid.KeyBindings>
-                <KeyBinding Command="{Binding SubDeleteCmd}" Gesture="Delete" />
-            </DataGrid.KeyBindings>
-            <DataGrid.ContextMenu>
-                <ContextMenu>
-                    <MenuItem x:Name="menuSubEdit" Header="{x:Static resx:ResUI.menuSubEdit}" />
-                    <MenuItem x:Name="menuSubShare" Header="{x:Static resx:ResUI.menuSubShare}" />
-                    <MenuItem x:Name="menuSubDelete" Header="{x:Static resx:ResUI.menuSubDelete}" />
-                    <Separator />
-                    <MenuItem Header="{x:Static resx:ResUI.menuMoveTo}">
-                        <MenuItem x:Name="menuMoveTop" Header="{x:Static resx:ResUI.menuMoveTop}" />
-                        <MenuItem x:Name="menuMoveUp" Header="{x:Static resx:ResUI.menuMoveUp}" />
-                        <MenuItem x:Name="menuMoveDown" Header="{x:Static resx:ResUI.menuMoveDown}" />
-                        <MenuItem x:Name="menuMoveBottom" Header="{x:Static resx:ResUI.menuMoveBottom}" />
-                    </MenuItem>
-                </ContextMenu>
-            </DataGrid.ContextMenu>
-            <DataGrid.Columns>
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Remarks}"
-                    Header="{x:Static resx:ResUI.LvRemarks}" />
-                <DataGridTextColumn
-                    Width="2*"
-                    Binding="{Binding Url}"
-                    Header="{x:Static resx:ResUI.LvUrl}" />
-                <DataGridCheckBoxColumn
-                    Width="90"
-                    Binding="{Binding Enabled}"
-                    Header="{x:Static resx:ResUI.LvEnabled}" />
-                <DataGridTextColumn
-                    Width="140"
-                    Binding="{Binding AutoUpdateInterval}"
-                    Header="{x:Static resx:ResUI.LvAutoUpdateInterval}" />
-            </DataGrid.Columns>
-        </DataGrid>
+        <Border Classes="card list">
+            <Panel>
+                <StackPanel Classes="empty" IsVisible="{Binding !SubItems.Count}">
+                    <controls:LineIcon Data="{StaticResource IconSubscriptions}" />
+                    <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbNoSubscriptions}" />
+                    <TextBlock
+                        MaxWidth="360"
+                        Classes="muted"
+                        Text="{x:Static resx:ResUI.GbNoSubscriptionsHint}" />
+                </StackPanel>
+                <ListBox
+                    x:Name="lstSubscription"
+                    Classes="rows"
+                    ItemsSource="{Binding SubItems}"
+                    SelectionMode="Multiple">
+                    <ListBox.KeyBindings>
+                        <KeyBinding Command="{Binding SubDeleteCmd}" Gesture="Delete" />
+                    </ListBox.KeyBindings>
+                    <ListBox.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="menuSubEdit" Header="{x:Static resx:ResUI.menuSubEdit}" />
+                            <MenuItem x:Name="menuSubShare" Header="{x:Static resx:ResUI.menuSubShare}" />
+                            <MenuItem
+                                x:Name="menuSubDelete"
+                                Header="{x:Static resx:ResUI.menuSubDelete}"
+                                InputGesture="Delete" />
+                            <Separator />
+                            <MenuItem Header="{x:Static resx:ResUI.menuMoveTo}">
+                                <MenuItem x:Name="menuMoveTop" Header="{x:Static resx:ResUI.menuMoveTop}" />
+                                <MenuItem x:Name="menuMoveUp" Header="{x:Static resx:ResUI.menuMoveUp}" />
+                                <MenuItem x:Name="menuMoveDown" Header="{x:Static resx:ResUI.menuMoveDown}" />
+                                <MenuItem x:Name="menuMoveBottom" Header="{x:Static resx:ResUI.menuMoveBottom}" />
+                            </MenuItem>
+                        </ContextMenu>
+                    </ListBox.ContextMenu>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="entities:SubItem">
+                            <Grid Background="Transparent" ColumnDefinitions="Auto,*,Auto,Auto">
+                                <controls:LineIcon Data="{StaticResource IconSubscriptions}" Foreground="{DynamicResource DsTertiaryBrush}" />
+                                <StackPanel
+                                    Grid.Column="1"
+                                    Margin="14,0"
+                                    VerticalAlignment="Center"
+                                    Spacing="2">
+                                    <TextBlock
+                                        FontWeight="Medium"
+                                        Text="{Binding Remarks}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <TextBlock
+                                        Classes="caption"
+                                        Text="{Binding Converter={x:Static conv:RowText.Subscription}}"
+                                        TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <StackPanel
+                                    Grid.Column="2"
+                                    Margin="0,0,12,0"
+                                    Classes="actions"
+                                    Orientation="Horizontal">
+                                    <Button
+                                        Classes="icon"
+                                        Click="BtnEdit_Click"
+                                        ToolTip.Tip="{x:Static resx:ResUI.menuSubEdit}">
+                                        <controls:LineIcon Data="{StaticResource IconEdit}" />
+                                    </Button>
+                                </StackPanel>
+                                <Panel Grid.Column="3" VerticalAlignment="Center">
+                                    <Border Classes="tag on" IsVisible="{Binding Enabled}">
+                                        <TextBlock Text="{x:Static resx:ResUI.GbEnabled}" />
+                                    </Border>
+                                    <Border Classes="tag" IsVisible="{Binding !Enabled}">
+                                        <TextBlock Text="{x:Static resx:ResUI.GbDisabled}" />
+                                    </Border>
+                                </Panel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Panel>
+        </Border>
     </DockPanel>
 </UserControl>

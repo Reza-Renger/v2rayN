@@ -1,0 +1,103 @@
+using System.Text.RegularExpressions;
+using Avalonia.Data.Converters;
+
+namespace v2rayN.Desktop.Converters;
+
+/// <summary>
+/// Grades a latency. Accepts the raw number as well as the texts shown while a test runs.
+/// </summary>
+public static class PingConverter
+{
+    private const int GoodLimit = 300;
+    private const int FairLimit = 800;
+
+    public static readonly FuncValueConverter<object?, bool> IsGood = new(value => Parse(value) is > 0 and <= GoodLimit);
+    public static readonly FuncValueConverter<object?, bool> IsFair = new(value => Parse(value) is > GoodLimit and <= FairLimit);
+    public static readonly FuncValueConverter<object?, bool> IsPoor = new(value => Parse(value) is < 0 or > FairLimit);
+    public static readonly FuncValueConverter<object?, string?> ToText = new(Describe);
+
+    private static string? Describe(object? value)
+    {
+        return Parse(value) switch
+        {
+            > 0 and var delay => $"{delay} ms",
+            < 0 => ResUI.GbNoResponse,
+            _ => value?.ToString()
+        };
+    }
+
+    private static int? Parse(object? value)
+    {
+        var text = value?.ToString();
+        if (text.IsNullOrEmpty())
+        {
+            return null;
+        }
+        if (text == ResUI.GbNoResponse)
+        {
+            return -1;
+        }
+        return int.TryParse(text.Split(' ')[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out var delay)
+            ? delay
+            : null;
+    }
+}
+
+/// <summary>
+/// Texts of the rows in the servers, subscriptions and rules lists.
+/// </summary>
+public static partial class RowText
+{
+    public static readonly FuncValueConverter<ProfileItemModel?, string?> Server = new(DescribeServer);
+    public static readonly FuncValueConverter<SubItem?, string?> Subscription = new(DescribeSubscription);
+    public static readonly FuncValueConverter<RoutingItemModel?, string?> Rule = new(DescribeRule);
+    public static readonly FuncValueConverter<string?, string?> Speed = new(DescribeSpeed);
+
+    /// <summary>
+    /// The built-in rule sets are named in Chinese with a Latin name in parentheses; shows only the latter.
+    /// </summary>
+    public static readonly FuncValueConverter<string?, string?> ReadableName =
+        new(text => text is null ? null : BuiltInNameRegex().Replace(text, "$1"));
+
+    [GeneratedRegex(@"\S*[\u4e00-\u9fff]\S*?\(([^()]+)\)")]
+    private static partial Regex BuiltInNameRegex();
+
+    private static string? DescribeServer(ProfileItemModel? item)
+    {
+        if (item is null)
+        {
+            return null;
+        }
+        var address = item.Address.IsNullOrEmpty() ? null : item.Port > 0 ? $"{item.Address}:{item.Port}" : item.Address;
+        return Join(address, item.Network, item.StreamSecurity, item.SubRemarks);
+    }
+
+    private static string? DescribeSubscription(SubItem? item)
+    {
+        if (item is null)
+        {
+            return null;
+        }
+        // The full address usually carries a private token.
+        var host = Uri.TryCreate(item.Url, UriKind.Absolute, out var uri) ? uri.Host : null;
+        var schedule = item.AutoUpdateInterval > 0
+            ? string.Format(ResUI.GbAutoUpdate, item.AutoUpdateInterval)
+            : ResUI.GbAutoUpdateOff;
+        return Join(host, schedule);
+    }
+
+    private static string? DescribeRule(RoutingItemModel? item)
+    {
+        return item is null ? null : Join(string.Format(ResUI.GbRuleCount, item.RuleNum), item.Url);
+    }
+
+    private static string? DescribeSpeed(string? speed)
+    {
+        return decimal.TryParse(speed, NumberStyles.Number, CultureInfo.InvariantCulture, out _) ? $"{speed} MB/s" : speed;
+    }
+
+    private static string Join(params string?[] parts)
+    {
+        return string.Join(" · ", parts.Where(t => t.IsNotEmpty()));
+    }
+}

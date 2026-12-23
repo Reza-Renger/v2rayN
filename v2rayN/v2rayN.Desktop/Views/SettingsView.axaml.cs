@@ -47,7 +47,7 @@ public partial class SettingsView : ReactiveUserControl<MainWindowViewModel>
         {
             var url = it.Url?.Replace("/releases", "");
             var link = new Button { Content = it.CoreType.ToString().Replace("_", "-") };
-            link.Classes.Add("flat");
+            link.Classes.Add("ghost");
             link.Click += (_, _) => ProcUtils.ProcessStart(url);
             panelLinks.Children.Add(link);
         }

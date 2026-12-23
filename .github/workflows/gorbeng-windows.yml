@@ -66,6 +66,7 @@ jobs:
 
       - name: Start the app and take screenshots
         run: |
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Host "Resolution unchanged: $_" }
           Copy-Item out/gorbeNG smoke -Recurse
           $app = Start-Process smoke/gorbeNG.exe -WorkingDirectory smoke -PassThru
           Start-Sleep -Seconds 25
@@ -73,6 +74,19 @@ jobs:
           try {
             $shell = New-Object -ComObject WScript.Shell
             $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            # Made-up servers that exist only in this test copy, so the screenshots show filled lists.
+            $id = [guid]::NewGuid()
+            Set-Clipboard -Value (@(
+              "vless://$id@de.example.com:443?encryption=none&security=tls&sni=de.example.com&type=ws&host=de.example.com&path=%2F#DE-Frankfurt-01"
+              "vless://$id@nl.example.com:443?encryption=none&security=tls&sni=nl.example.com&type=grpc&serviceName=demo#NL-Amsterdam-02"
+              "trojan://demo@fi.example.com:443?security=tls&sni=fi.example.com&type=tcp#FI-Helsinki-03"
+              "trojan://demo@us.example.com:8443?security=tls&sni=us.example.com&type=tcp#US-NewYork-04"
+              "vless://$id@demo.example.com:443?encryption=none&security=tls&sni=demo.example.com&type=tcp#Home-server"
+            ) -join "`r`n")
+            [void]$shell.AppActivate($app.Id)
+            Start-Sleep -Seconds 1
+            [System.Windows.Forms.SendKeys]::SendWait("^v")
+            Start-Sleep -Seconds 6
             foreach ($page in 1..6) {
               [void]$shell.AppActivate($app.Id)
               Start-Sleep -Milliseconds 500

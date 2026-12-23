@@ -6,34 +6,43 @@
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:v2rayN.Desktop.ViewModels"
     x:DataType="vms:ThemeSettingViewModel">
-    <Grid
-        Margin="12,4"
-        ColumnDefinitions="*,Auto"
-        RowDefinitions="Auto,12,Auto,12,Auto">
-        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbSettingsTheme}" />
-        <ComboBox
-            x:Name="cmbCurrentTheme"
-            Grid.Column="1"
-            Width="180" />
-        <TextBlock
-            Grid.Row="2"
-            VerticalAlignment="Center"
-            Text="{x:Static resx:ResUI.TbSettingsFontSize}" />
-        <ComboBox
-            x:Name="cmbCurrentFontSize"
-            Grid.Row="2"
-            Grid.Column="1"
-            Width="180" />
-        <TextBlock
-            Grid.Row="4"
-            VerticalAlignment="Center"
-            Text="{x:Static resx:ResUI.TbSettingsLanguage}" />
-        <ComboBox
-            x:Name="cmbCurrentLanguage"
-            Grid.Row="4"
-            Grid.Column="1"
-            Width="180"
-            DisplayMemberBinding="{CompiledBinding Display, x:DataType=dto:LanguageOption}"
-            SelectedValueBinding="{CompiledBinding Value, x:DataType=dto:LanguageOption}" />
-    </Grid>
+    <StackPanel>
+        <Grid
+            MinHeight="56"
+            Margin="12,0"
+            ColumnDefinitions="*,Auto">
+            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbSettingsTheme}" />
+            <ComboBox
+                x:Name="cmbCurrentTheme"
+                Grid.Column="1"
+                Width="240"
+                VerticalAlignment="Center" />
+        </Grid>
+        <Border Classes="line" />
+        <Grid
+            MinHeight="56"
+            Margin="12,0"
+            ColumnDefinitions="*,Auto">
+            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbSettingsFontSize}" />
+            <ComboBox
+                x:Name="cmbCurrentFontSize"
+                Grid.Column="1"
+                Width="240"
+                VerticalAlignment="Center" />
+        </Grid>
+        <Border Classes="line" />
+        <Grid
+            MinHeight="56"
+            Margin="12,0"
+            ColumnDefinitions="*,Auto">
+            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbSettingsLanguage}" />
+            <ComboBox
+                x:Name="cmbCurrentLanguage"
+                Grid.Column="1"
+                Width="240"
+                VerticalAlignment="Center"
+                DisplayMemberBinding="{CompiledBinding Display, x:DataType=dto:LanguageOption}"
+                SelectedValueBinding="{CompiledBinding Value, x:DataType=dto:LanguageOption}" />
+        </Grid>
+    </StackPanel>
 </UserControl>

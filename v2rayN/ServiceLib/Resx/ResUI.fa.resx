@@ -2292,4 +2292,76 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbDnsCustom" xml:space="preserve">
     <value>سفارشی</value>
   </data>
+  <data name="GbImport" xml:space="preserve">
+    <value>+ وارد کردن</value>
+  </data>
+  <data name="GbSearchServers" xml:space="preserve">
+    <value>جستجوی سرور</value>
+  </data>
+  <data name="GbNoServers" xml:space="preserve">
+    <value>هنوز سروری ندارید</value>
+  </data>
+  <data name="GbNoServersHint" xml:space="preserve">
+    <value>لینک کانفیگ خودتان را کپی کنید و Ctrl+V بزنید، یا «وارد کردن» را انتخاب کنید.</value>
+  </data>
+  <data name="GbAllServers" xml:space="preserve">
+    <value>همه سرورها</value>
+  </data>
+  <data name="GbCopyIpInfo" xml:space="preserve">
+    <value>کپی اطلاعات IP</value>
+  </data>
+  <data name="GbName" xml:space="preserve">
+    <value>نام</value>
+  </data>
+  <data name="GbSort" xml:space="preserve">
+    <value>مرتب‌سازی</value>
+  </data>
+  <data name="GbSortDelay" xml:space="preserve">
+    <value>تأخیر</value>
+  </data>
+  <data name="GbSortSpeed" xml:space="preserve">
+    <value>سرعت</value>
+  </data>
+  <data name="GbStopTests" xml:space="preserve">
+    <value>توقف تست‌ها</value>
+  </data>
+  <data name="GbGroupAdd" xml:space="preserve">
+    <value>افزودن گروه</value>
+  </data>
+  <data name="GbGroupEdit" xml:space="preserve">
+    <value>ویرایش گروه فعلی</value>
+  </data>
+  <data name="GbUseServer" xml:space="preserve">
+    <value>استفاده از این سرور</value>
+  </data>
+  <data name="GbAddSubscription" xml:space="preserve">
+    <value>+ افزودن اشتراک</value>
+  </data>
+  <data name="GbNoSubscriptions" xml:space="preserve">
+    <value>هنوز اشتراکی ندارید</value>
+  </data>
+  <data name="GbNoSubscriptionsHint" xml:space="preserve">
+    <value>لینک اشتراک خودتان را اضافه کنید تا سرورهایش به‌روز بمانند.</value>
+  </data>
+  <data name="GbAddRuleSet" xml:space="preserve">
+    <value>+ افزودن مجموعه قوانین</value>
+  </data>
+  <data name="GbActive" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="GbFilterLogs" xml:space="preserve">
+    <value>فیلتر لاگ‌ها</value>
+  </data>
+  <data name="GbTools" xml:space="preserve">
+    <value>ابزارها</value>
+  </data>
+  <data name="GbAutoUpdate" xml:space="preserve">
+    <value>به‌روزرسانی هر {0} دقیقه</value>
+  </data>
+  <data name="GbAutoUpdateOff" xml:space="preserve">
+    <value>به‌روزرسانی دستی</value>
+  </data>
+  <data name="GbRuleCount" xml:space="preserve">
+    <value>{0} قانون</value>
+  </data>
 </root>

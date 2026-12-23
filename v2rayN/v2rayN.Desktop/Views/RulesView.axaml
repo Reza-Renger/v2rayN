@@ -2,83 +2,121 @@
     x:Class="v2rayN.Desktop.Views.RulesView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:v2rayN.Desktop.Controls"
+    xmlns:conv="using:v2rayN.Desktop.Converters"
+    xmlns:dto="clr-namespace:ServiceLib.Models.Dto;assembly=ServiceLib"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:RoutingSettingViewModel">
-    <DockPanel Margin="28,20">
-        <DockPanel Margin="0,0,0,12" DockPanel.Dock="Top">
-            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                <Button
-                    x:Name="btnAdd"
-                    Classes="flat"
-                    Content="{x:Static resx:ResUI.menuRoutingAdvancedAdd}" />
+    <DockPanel Margin="24">
+        <DockPanel Margin="0,0,0,16" DockPanel.Dock="Top">
+            <StackPanel
+                DockPanel.Dock="Right"
+                Orientation="Horizontal"
+                Spacing="8">
                 <Button
                     x:Name="btnImport"
-                    Classes="flat"
+                    Classes="ghost"
                     Content="{x:Static resx:ResUI.menuRoutingAdvancedImportRules}" />
+                <Button
+                    x:Name="btnAdd"
+                    Classes="primary"
+                    Content="{x:Static resx:ResUI.GbAddRuleSet}" />
             </StackPanel>
-            <TextBlock Classes="pageTitle" Text="{x:Static resx:ResUI.GbNavRules}" />
+            <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbNavRules}" />
         </DockPanel>
 
-        <WrapPanel Margin="0,12,0,0" DockPanel.Dock="Bottom">
-            <StackPanel Margin="0,0,24,0" Spacing="4">
-                <TextBlock Classes="muted" Text="{x:Static resx:ResUI.TbdomainStrategy}" />
-                <ComboBox x:Name="cmbdomainStrategy" Width="220" />
-            </StackPanel>
-            <StackPanel Spacing="4">
-                <TextBlock Classes="muted" Text="{x:Static resx:ResUI.TbdomainStrategy4Singbox}" />
-                <ComboBox x:Name="cmbdomainStrategy4Singbox" Width="220" />
-            </StackPanel>
-        </WrapPanel>
+        <Border
+            Margin="0,16,0,0"
+            Classes="card"
+            DockPanel.Dock="Bottom">
+            <Grid ColumnDefinitions="*,24,*">
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="muted" Text="{x:Static resx:ResUI.TbdomainStrategy}" />
+                    <ComboBox x:Name="cmbdomainStrategy" HorizontalAlignment="Stretch" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Spacing="8">
+                    <TextBlock Classes="muted" Text="{x:Static resx:ResUI.TbdomainStrategy4Singbox}" />
+                    <ComboBox x:Name="cmbdomainStrategy4Singbox" HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Grid>
+        </Border>
 
-        <DataGrid
-            x:Name="lstRoutings"
-            AutoGenerateColumns="False"
-            BorderThickness="0"
-            CanUserResizeColumns="True"
-            CanUserSortColumns="False"
-            GridLinesVisibility="None"
-            HeadersVisibility="Column"
-            IsReadOnly="True"
-            ItemsSource="{Binding RoutingItems}">
-            <DataGrid.KeyBindings>
-                <KeyBinding Command="{Binding RoutingAdvancedSetDefaultCmd}" Gesture="Enter" />
-                <KeyBinding Command="{Binding RoutingAdvancedRemoveCmd}" Gesture="Delete" />
-            </DataGrid.KeyBindings>
-            <DataGrid.ContextMenu>
-                <ContextMenu>
-                    <MenuItem
-                        x:Name="menuSetDefault"
-                        Header="{x:Static resx:ResUI.menuRoutingAdvancedSetDefault}"
-                        InputGesture="Enter" />
-                    <MenuItem
-                        x:Name="menuRemove"
-                        Header="{x:Static resx:ResUI.menuRoutingAdvancedRemove}"
-                        InputGesture="Delete" />
-                    <Separator />
-                    <MenuItem Header="{x:Static resx:ResUI.menuMoveTo}">
-                        <MenuItem x:Name="menuMoveTop" Header="{x:Static resx:ResUI.menuMoveTop}" />
-                        <MenuItem x:Name="menuMoveUp" Header="{x:Static resx:ResUI.menuMoveUp}" />
-                        <MenuItem x:Name="menuMoveDown" Header="{x:Static resx:ResUI.menuMoveDown}" />
-                        <MenuItem x:Name="menuMoveBottom" Header="{x:Static resx:ResUI.menuMoveBottom}" />
-                    </MenuItem>
-                </ContextMenu>
-            </DataGrid.ContextMenu>
-            <DataGrid.Columns>
-                <DataGridCheckBoxColumn Width="48" Binding="{Binding IsActive}" />
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Remarks}"
-                    Header="{x:Static resx:ResUI.LvRemarks}" />
-                <DataGridTextColumn
-                    Width="80"
-                    Binding="{Binding RuleNum}"
-                    Header="{x:Static resx:ResUI.LvCount}" />
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Url}"
-                    Header="{x:Static resx:ResUI.LvUrl}" />
-            </DataGrid.Columns>
-        </DataGrid>
+        <Border Classes="card list">
+            <ListBox
+                x:Name="lstRoutings"
+                Classes="rows"
+                ItemsSource="{Binding RoutingItems}"
+                SelectionMode="Multiple">
+                <ListBox.KeyBindings>
+                    <KeyBinding Command="{Binding RoutingAdvancedSetDefaultCmd}" Gesture="Enter" />
+                    <KeyBinding Command="{Binding RoutingAdvancedRemoveCmd}" Gesture="Delete" />
+                </ListBox.KeyBindings>
+                <ListBox.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem
+                            x:Name="menuSetDefault"
+                            Header="{x:Static resx:ResUI.menuRoutingAdvancedSetDefault}"
+                            InputGesture="Enter" />
+                        <MenuItem
+                            x:Name="menuRemove"
+                            Header="{x:Static resx:ResUI.menuRoutingAdvancedRemove}"
+                            InputGesture="Delete" />
+                        <Separator />
+                        <MenuItem Header="{x:Static resx:ResUI.menuMoveTo}">
+                            <MenuItem x:Name="menuMoveTop" Header="{x:Static resx:ResUI.menuMoveTop}" />
+                            <MenuItem x:Name="menuMoveUp" Header="{x:Static resx:ResUI.menuMoveUp}" />
+                            <MenuItem x:Name="menuMoveDown" Header="{x:Static resx:ResUI.menuMoveDown}" />
+                            <MenuItem x:Name="menuMoveBottom" Header="{x:Static resx:ResUI.menuMoveBottom}" />
+                        </MenuItem>
+                    </ContextMenu>
+                </ListBox.ContextMenu>
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="dto:RoutingItemModel">
+                        <Grid Background="Transparent" ColumnDefinitions="Auto,*,Auto,Auto">
+                            <controls:LineIcon Data="{StaticResource IconRules}" Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <StackPanel
+                                Grid.Column="1"
+                                Margin="14,0"
+                                VerticalAlignment="Center"
+                                Spacing="2">
+                                <TextBlock
+                                    FontWeight="Medium"
+                                    Text="{Binding Remarks, Converter={x:Static conv:RowText.ReadableName}}"
+                                    TextTrimming="CharacterEllipsis" />
+                                <TextBlock
+                                    Classes="caption"
+                                    Text="{Binding Converter={x:Static conv:RowText.Rule}}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <StackPanel
+                                Grid.Column="2"
+                                Margin="0,0,12,0"
+                                Classes="actions"
+                                Orientation="Horizontal">
+                                <Button
+                                    Classes="icon"
+                                    Click="BtnUse_Click"
+                                    ToolTip.Tip="{x:Static resx:ResUI.menuRoutingAdvancedSetDefault}">
+                                    <controls:LineIcon Data="{StaticResource IconPower}" />
+                                </Button>
+                                <Button
+                                    Classes="icon"
+                                    Click="BtnEdit_Click"
+                                    ToolTip.Tip="{x:Static resx:ResUI.menuSubEdit}">
+                                    <controls:LineIcon Data="{StaticResource IconEdit}" />
+                                </Button>
+                            </StackPanel>
+                            <Border
+                                Grid.Column="3"
+                                Classes="tag on"
+                                IsVisible="{Binding IsActive}">
+                                <TextBlock Text="{x:Static resx:ResUI.GbActive}" />
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
     </DockPanel>
 </UserControl>

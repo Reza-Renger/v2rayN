@@ -12,6 +12,12 @@ public static class FlagConverter
 
     public static readonly FuncValueConverter<string?, Bitmap?> ToImage = new(Load);
 
+    /// <summary>
+    /// Takes the name of a server and its tested IP information.
+    /// </summary>
+    public static readonly FuncMultiValueConverter<string?, Bitmap?> ForServer =
+        new((IReadOnlyList<string?> values) => Load(CountryDetector.Detect(values.ElementAtOrDefault(0), values.ElementAtOrDefault(1))));
+
     private static Bitmap? Load(string? code)
     {
         return code is { Length: 2 } ? _cache.GetOrAdd(code.ToLowerInvariant(), Open) : null;

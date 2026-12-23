@@ -2331,4 +2331,76 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbDnsCustom" xml:space="preserve">
     <value>Custom</value>
   </data>
+  <data name="GbImport" xml:space="preserve">
+    <value>+ Import</value>
+  </data>
+  <data name="GbSearchServers" xml:space="preserve">
+    <value>Search servers</value>
+  </data>
+  <data name="GbNoServers" xml:space="preserve">
+    <value>No servers yet</value>
+  </data>
+  <data name="GbNoServersHint" xml:space="preserve">
+    <value>Copy your own config link and press Ctrl+V, or choose Import.</value>
+  </data>
+  <data name="GbAllServers" xml:space="preserve">
+    <value>All servers</value>
+  </data>
+  <data name="GbCopyIpInfo" xml:space="preserve">
+    <value>Copy IP info</value>
+  </data>
+  <data name="GbName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="GbSort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="GbSortDelay" xml:space="preserve">
+    <value>Latency</value>
+  </data>
+  <data name="GbSortSpeed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="GbStopTests" xml:space="preserve">
+    <value>Stop running tests</value>
+  </data>
+  <data name="GbGroupAdd" xml:space="preserve">
+    <value>Add group</value>
+  </data>
+  <data name="GbGroupEdit" xml:space="preserve">
+    <value>Edit current group</value>
+  </data>
+  <data name="GbUseServer" xml:space="preserve">
+    <value>Use this server</value>
+  </data>
+  <data name="GbAddSubscription" xml:space="preserve">
+    <value>+ Add subscription</value>
+  </data>
+  <data name="GbNoSubscriptions" xml:space="preserve">
+    <value>No subscriptions yet</value>
+  </data>
+  <data name="GbNoSubscriptionsHint" xml:space="preserve">
+    <value>Add your subscription link to keep its servers up to date.</value>
+  </data>
+  <data name="GbAddRuleSet" xml:space="preserve">
+    <value>+ Add rule set</value>
+  </data>
+  <data name="GbActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="GbFilterLogs" xml:space="preserve">
+    <value>Filter logs</value>
+  </data>
+  <data name="GbTools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="GbAutoUpdate" xml:space="preserve">
+    <value>Updates every {0} min</value>
+  </data>
+  <data name="GbAutoUpdateOff" xml:space="preserve">
+    <value>Manual updates</value>
+  </data>
+  <data name="GbRuleCount" xml:space="preserve">
+    <value>{0} rules</value>
+  </data>
 </root>

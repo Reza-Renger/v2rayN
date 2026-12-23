@@ -2,232 +2,319 @@
     x:Class="v2rayN.Desktop.Views.SettingsView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:v2rayN.Desktop.Controls"
+    xmlns:conv="using:v2rayN.Desktop.Converters"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:MainWindowViewModel">
     <ScrollViewer>
         <StackPanel
-            MaxWidth="820"
-            Margin="28,20"
-            Spacing="16">
-            <TextBlock Classes="pageTitle" Text="{x:Static resx:ResUI.GbNavSettings}" />
-            <Border Padding="8,16" Classes="card">
-                <StackPanel Spacing="2">
-                    <TextBlock
-                        Margin="12,0,0,8"
-                        Classes="cardTitle"
-                        Text="{x:Static resx:ResUI.GbConnection}" />
+            MaxWidth="760"
+            Margin="24"
+            Spacing="8">
+            <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbNavSettings}" />
+            <TextBlock
+                Margin="4,16,0,0"
+                Classes="caption"
+                Text="{x:Static resx:ResUI.GbConnection}" />
+            <Border Classes="card list">
+                <StackPanel>
                     <Grid
-                        Margin="12,4"
-                        ColumnDefinitions="*,Auto"
-                        RowDefinitions="Auto,12,Auto,12,Auto">
+                        MinHeight="56"
+                        Margin="12,0"
+                        ColumnDefinitions="*,Auto">
                         <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbEnableTunAs}" />
-                        <ToggleSwitch
-                            Grid.Column="1"
-                            HorizontalAlignment="Right"
-                            IsChecked="{Binding StatusBarViewModel.EnableTun}"
-                            Theme="{DynamicResource SimpleToggleSwitch}" />
-                        <TextBlock
-                            Grid.Row="2"
-                            VerticalAlignment="Center"
-                            Text="{x:Static resx:ResUI.menuSystemproxy}" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding StatusBarViewModel.EnableTun}" />
+                    </Grid>
+                    <Border Classes="line" />
+                    <Grid
+                        MinHeight="56"
+                        Margin="12,0"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuSystemproxy}" />
                         <ComboBox
                             x:Name="cmbSystemProxy"
-                            Grid.Row="2"
                             Grid.Column="1"
-                            Width="220"
+                            Width="240"
+                            VerticalAlignment="Center"
                             SelectedIndex="{Binding StatusBarViewModel.SystemProxySelected}">
                             <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyClear}" />
                             <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxySet}" />
                             <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyNothing}" />
                             <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyPac}" />
                         </ComboBox>
-                        <TextBlock
-                            Grid.Row="4"
-                            VerticalAlignment="Center"
-                            Text="{x:Static resx:ResUI.menuRouting}" />
+                    </Grid>
+                    <Border Classes="line" />
+                    <Grid
+                        MinHeight="56"
+                        Margin="12,0"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuRouting}" />
                         <ComboBox
-                            Grid.Row="4"
                             Grid.Column="1"
-                            Width="220"
-                            DisplayMemberBinding="{Binding Remarks}"
+                            Width="240"
+                            VerticalAlignment="Center"
+                            DisplayMemberBinding="{Binding Remarks, Converter={x:Static conv:RowText.ReadableName}}"
                             ItemsSource="{Binding StatusBarViewModel.RoutingItems}"
                             SelectedItem="{Binding StatusBarViewModel.SelectedRouting}" />
                     </Grid>
                 </StackPanel>
             </Border>
-            <Border Padding="8,16" Classes="card">
-                <StackPanel Spacing="2">
-                    <TextBlock
-                        Margin="12,0,0,8"
-                        Classes="cardTitle"
-                        Text="{x:Static resx:ResUI.GbAppearance}" />
-                    <ContentControl x:Name="conTheme" />
+            <TextBlock
+                Margin="4,16,0,0"
+                Classes="caption"
+                Text="{x:Static resx:ResUI.GbAppearance}" />
+            <Border Classes="card list">
+                <StackPanel>
+                    <ContentControl x:Name="conTheme" HorizontalContentAlignment="Stretch" />
                 </StackPanel>
             </Border>
-            <Border Padding="8,16" Classes="card">
-                <StackPanel Spacing="2">
-                    <TextBlock
-                        Margin="12,0,0,8"
-                        Classes="cardTitle"
-                        Text="{x:Static resx:ResUI.GbGroupNetwork}" />
+            <TextBlock
+                Margin="4,16,0,0"
+                Classes="caption"
+                Text="{x:Static resx:ResUI.GbGroupNetwork}" />
+            <Border Classes="card list">
+                <StackPanel>
                     <Button
                         Command="{Binding OptionSettingCmd}"
                         Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.menuOptionSetting}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuOptionSetting}" />
                         </DockPanel>
                     </Button>
+                    <Border Classes="line" />
                     <Button
                         Command="{Binding DNSSettingCmd}"
                         Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.menuDNSSetting}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuDNSSetting}" />
                         </DockPanel>
                     </Button>
+                    <Border Classes="line" />
                     <Button
                         x:Name="btnTools"
                         Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.GbToolsRow}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbToolsRow}" />
                         </DockPanel>
                     </Button>
                     <Button
                         x:Name="btnProxies"
-                        Classes="row"
-                        IsVisible="{Binding ShowClashUI}">
+                        IsVisible="{Binding ShowClashUI}"
+                        Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.TbProxies}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbProxies}" />
                         </DockPanel>
                     </Button>
                     <Button
                         x:Name="btnConnections"
-                        Classes="row"
-                        IsVisible="{Binding ShowClashUI}">
+                        IsVisible="{Binding ShowClashUI}"
+                        Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.TbConnections}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbConnections}" />
                         </DockPanel>
                     </Button>
+                    <Border Classes="line" />
                     <Button
                         Command="{Binding FullConfigTemplateCmd}"
                         Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.menuFullConfigTemplate}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuFullConfigTemplate}" />
                         </DockPanel>
                     </Button>
+                    <Border Classes="line" />
                     <Button
                         x:Name="btnUwp"
-                        Classes="row"
-                        IsVisible="{Binding BlIsWindows}">
+                        IsVisible="{Binding BlIsWindows}"
+                        Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.TbSettingsSetUWP}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbSettingsSetUWP}" />
                         </DockPanel>
                     </Button>
-                    <DockPanel Margin="12,8">
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Border Classes="line" />
+                    <Grid
+                        MinHeight="56"
+                        Margin="12,0"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuRegionalPresets}" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <Button
-                                Classes="flat"
+                                Classes="ghost"
                                 Command="{Binding RegionalPresetIranCmd}"
                                 Content="{x:Static resx:ResUI.menuRegionalPresetsIran}" />
                             <Button
-                                Classes="flat"
+                                Classes="ghost"
                                 Command="{Binding RegionalPresetRussiaCmd}"
                                 Content="{x:Static resx:ResUI.menuRegionalPresetsRussia}" />
                             <Button
-                                Classes="flat"
+                                Classes="ghost"
                                 Command="{Binding RegionalPresetDefaultCmd}"
                                 Content="{x:Static resx:ResUI.menuRegionalPresetsDefault}" />
                         </StackPanel>
-                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuRegionalPresets}" />
-                    </DockPanel>
+                    </Grid>
                 </StackPanel>
             </Border>
-            <Border Padding="8,16" Classes="card">
-                <StackPanel Spacing="2">
-                    <TextBlock
-                        Margin="12,0,0,8"
-                        Classes="cardTitle"
-                        Text="{x:Static resx:ResUI.GbGroupApp}" />
+            <TextBlock
+                Margin="4,16,0,0"
+                Classes="caption"
+                Text="{x:Static resx:ResUI.GbGroupApp}" />
+            <Border Classes="card list">
+                <StackPanel>
                     <Button
                         x:Name="btnCheckUpdate"
                         Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
                             <Ellipse
                                 Margin="0,0,12,0"
-                                VerticalAlignment="Center"
                                 Classes="dot on"
                                 DockPanel.Dock="Right"
                                 IsVisible="{Binding BlNewUpdate}" />
-                            <TextBlock Text="{x:Static resx:ResUI.menuCheckUpdate}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuCheckUpdate}" />
                         </DockPanel>
                     </Button>
+                    <Border Classes="line" />
                     <Button
                         x:Name="btnBackup"
                         Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.menuBackupAndRestore}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuBackupAndRestore}" />
                         </DockPanel>
                     </Button>
+                    <Border Classes="line" />
                     <Button
                         Command="{Binding GlobalHotkeySettingCmd}"
-                        Classes="row"
-                        IsVisible="{Binding BlIsWindows}">
+                        IsVisible="{Binding BlIsWindows}"
+                        Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.menuGlobalHotkeySetting}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuGlobalHotkeySetting}" />
                         </DockPanel>
                     </Button>
+                    <Border Classes="line" />
                     <Button
                         Command="{Binding OpenTheFileLocationCmd}"
                         Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
                         </DockPanel>
                     </Button>
+                    <Border Classes="line" />
                     <Button
                         Command="{Binding ClearServerStatisticsCmd}"
                         Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.menuClearServerStatistics}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuClearServerStatistics}" />
                         </DockPanel>
                     </Button>
+                    <Border Classes="line" />
                     <Button
                         Command="{Binding RebootAsAdminCmd}"
-                        Classes="row"
-                        IsVisible="{Binding BlIsWindows}">
+                        IsVisible="{Binding BlIsWindows}"
+                        Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.menuRebootAsAdmin}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuRebootAsAdmin}" />
                         </DockPanel>
                     </Button>
+                    <Border Classes="line" />
                     <Button
                         x:Name="btnExit"
                         Classes="row">
                         <DockPanel>
-                            <Path Classes="chevron" DockPanel.Dock="Right" />
-                            <TextBlock Text="{x:Static resx:ResUI.menuExit}" />
+                            <controls:LineIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconChevronRight}"
+                                DockPanel.Dock="Right"
+                                Foreground="{DynamicResource DsTertiaryBrush}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuExit}" />
                         </DockPanel>
                     </Button>
                 </StackPanel>
             </Border>
-            <Border Padding="8,16" Classes="card">
-                <StackPanel Spacing="2">
-                    <TextBlock
-                        Margin="12,0,0,8"
-                        Classes="cardTitle"
-                        Text="{x:Static resx:ResUI.GbGroupLinks}" />
-                    <WrapPanel x:Name="panelLinks" Margin="4,0" />
+            <TextBlock
+                Margin="4,16,0,0"
+                Classes="caption"
+                Text="{x:Static resx:ResUI.GbGroupLinks}" />
+            <Border Classes="card list">
+                <StackPanel>
+                    <WrapPanel x:Name="panelLinks" />
                 </StackPanel>
             </Border>
         </StackPanel>

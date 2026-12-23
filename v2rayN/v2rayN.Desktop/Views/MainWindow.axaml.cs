@@ -29,7 +29,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         InitializeComponent();
 
         _config = ConfigTextHandler.Config;
-        _manager = new WindowNotificationManager(TopLevel.GetTopLevel(this)) { MaxItems = 3, Position = NotificationPosition.TopRight };
+        _manager = new WindowNotificationManager(TopLevel.GetTopLevel(this)) { MaxItems = 3, Position = NotificationPosition.BottomRight };
 
         KeyDown += MainWindow_KeyDown;
         navList.SelectionChanged += (_, _) =>
@@ -49,7 +49,6 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             }
         };
         btnUpdate.Click += BtnUpdate_Click;
-        btnFooter.Click += (_, _) => navBottom.SelectedIndex = 0;
 
         // Creating this view applies the saved theme, so it cannot wait for the settings page.
         _themeSettingView = new ThemeSettingView();
@@ -437,7 +436,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
     {
         var compact = !sidebar.Classes.Contains("compact");
         sidebar.Classes.Set("compact", compact);
-        sidebar.Width = compact ? 64 : 184;
+        sidebar.Width = compact ? 68 : 208;
     }
 
     private void ShowSelectedPage()
@@ -451,12 +450,36 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             ? GetSettingsPage(ViewModel)
             : navList.SelectedIndex switch
             {
-                1 => _profilesView ??= new ProfilesView { DataContext = ViewModel.ProfilesViewModel },
+                1 => GetServersPage(ViewModel),
                 2 => GetSubscriptionsPage(ViewModel),
                 3 => GetRulesPage(ViewModel),
                 4 => _msgView ??= new MsgView { DataContext = ViewModel.MsgViewModel },
-                _ => (Control)(_homeView ??= new HomeView { DataContext = ViewModel.HomeViewModel }),
+                _ => GetHomePage(ViewModel),
             };
+    }
+
+    private Control GetHomePage(MainWindowViewModel main)
+    {
+        if (_homeView is null)
+        {
+            var view = new HomeView { DataContext = main.HomeViewModel };
+            view.btnServer.Click += (_, _) => navList.SelectedIndex = 1;
+            view.btnAllServers.Click += (_, _) => navList.SelectedIndex = 1;
+            view.btnImport.Click += (_, _) => btnAddConfig.Flyout?.ShowAt(view.btnImport);
+            _homeView = view;
+        }
+        return _homeView;
+    }
+
+    private Control GetServersPage(MainWindowViewModel main)
+    {
+        if (_profilesView is null)
+        {
+            var view = new ProfilesView { DataContext = main.ProfilesViewModel };
+            view.btnImport.Click += (_, _) => btnAddConfig.Flyout?.ShowAt(view.btnImport);
+            _profilesView = view;
+        }
+        return _profilesView;
     }
 
     private Control GetSubscriptionsPage(MainWindowViewModel main)
@@ -495,11 +518,21 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             _settingsView = new SettingsView { DataContext = main };
             _settingsView.conTheme.Content = _themeSettingView;
             _settingsView.btnExit.Click += BtnExit_Click;
-            _settingsView.btnTools.Click += (_, _) => ShowSubPage(_toolsView ??= new ToolsView { DataContext = main.ToolsViewModel });
+            _settingsView.btnTools.Click += (_, _) => ShowSubPage(GetToolsPage(main));
             _settingsView.btnProxies.Click += (_, _) => ShowSubPage(_clashProxiesView ??= new ClashProxiesView { DataContext = main.ClashProxiesViewModel });
             _settingsView.btnConnections.Click += (_, _) => ShowSubPage(_clashConnectionsView ??= new ClashConnectionsView { DataContext = main.ClashConnectionsViewModel });
         }
         return _settingsView;
+    }
+
+    private Control GetToolsPage(MainWindowViewModel main)
+    {
+        if (_toolsView is null)
+        {
+            _toolsView = new ToolsView { DataContext = main.ToolsViewModel };
+            _toolsView.btnBack.Click += (_, _) => navBottom.SelectedIndex = 0;
+        }
+        return _toolsView;
     }
 
     /// <summary>

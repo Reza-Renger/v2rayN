@@ -31,11 +31,11 @@ public static class AppThemes
             Recolor("SemiColorLinkActive", variant, AccentPressed);
         }
 
-        Recolor("SemiColorBackground0", ThemeVariant.Dark, "#111318");
-        Recolor("SemiColorBackground1", ThemeVariant.Dark, "#15171D");
-        Recolor("SemiColorBackground2", ThemeVariant.Dark, "#191C23");
-        Recolor("SemiColorBackground3", ThemeVariant.Dark, "#1D2028");
-        Recolor("SemiColorBackground4", ThemeVariant.Dark, "#23262F");
+        Recolor("SemiColorBackground0", ThemeVariant.Dark, "#0D0F12");
+        Recolor("SemiColorBackground1", ThemeVariant.Dark, "#14171C");
+        Recolor("SemiColorBackground2", ThemeVariant.Dark, "#14171C");
+        Recolor("SemiColorBackground3", ThemeVariant.Dark, "#1C2028");
+        Recolor("SemiColorBackground4", ThemeVariant.Dark, "#262B35");
     }
 
     private static void Recolor(string key, ThemeVariant variant, string color)
