@@ -71,6 +71,12 @@ jobs:
           if (-not (Test-Path cores/v2rayN-windows-64/bin)) { throw 'Unexpected layout of the core package' }
           Copy-Item cores/v2rayN-windows-64/bin out/gorbeNG -Recurse -Force
 
+      - name: Check normal and two-stage connections with the real cores
+        env:
+          GORBENG_TEST_CORES: ${{ github.workspace }}\out\gorbeNG\bin
+        working-directory: v2rayN
+        run: dotnet run --project ./ServiceLib.Tests -c Release -- --treenode-filter "/*/*/RealCoreTests/*" --output Detailed
+
       - name: Start the app and take screenshots
         run: |
           try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Host "Resolution unchanged: $_" }
@@ -170,6 +176,11 @@ jobs:
           # The proxy must be set while connected and gone after the app was killed.
           $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'
           $before = Get-ItemProperty $key
+          $port = [int](("$($before.ProxyServer)" -split ':')[-1])
+          $listener = Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue | Select-Object -First 1
+          $owner = if ($listener) { (Get-Process -Id $listener.OwningProcess).ProcessName }
+          Write-Host "Local port ${port} is served by: $owner"
+          if ($owner -notin 'xray', 'sing-box') { throw 'The core does not listen on the port of the system proxy' }
           Write-Host "While running: ProxyEnable=$($before.ProxyEnable) ProxyServer=$($before.ProxyServer)"
           Stop-Process -Id $app.Id -Force
           Start-Sleep -Seconds 8

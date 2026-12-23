@@ -2562,4 +2562,31 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbSetAboutDesc" xml:space="preserve">
     <value>Status and open-source projects used by gorbeNG</value>
   </data>
+  <data name="GbChecking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="GbCoreExited" xml:space="preserve">
+    <value>The core stopped (exit code {0}): {1}</value>
+  </data>
+  <data name="GbPortBusy" xml:space="preserve">
+    <value>Local port {0} is already used by another program. Close that program (often another VPN client) or change the port in Settings, Core.</value>
+  </data>
+  <data name="GbPortNotReady" xml:space="preserve">
+    <value>The core did not open local port {0} within {1} seconds.</value>
+  </data>
+  <data name="GbTunNoAdapter" xml:space="preserve">
+    <value>The TUN adapter did not come up within {0} seconds.</value>
+  </data>
+  <data name="GbOtherVpn" xml:space="preserve">
+    <value>Another VPN ({0}) carries the traffic of this computer. TUN mode usually fails next to it, so disconnect it first.</value>
+  </data>
+  <data name="GbServerNoAnswer" xml:space="preserve">
+    <value>The core is running, but the server “{0}” does not answer. Try another server.</value>
+  </data>
+  <data name="GbEntryNoAnswer" xml:space="preserve">
+    <value>The core is running, but the entry server “{0}” does not answer, so the two-stage connection cannot work. Choose another entry server.</value>
+  </data>
+  <data name="GbChainPairNoAnswer" xml:space="preserve">
+    <value>“{0}” and “{1}” answer on their own but not together. Two servers with the same address often cannot be chained; choose another entry server.</value>
+  </data>
 </root>

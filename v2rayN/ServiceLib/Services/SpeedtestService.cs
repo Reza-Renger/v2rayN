@@ -291,11 +291,15 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
             {
                 return false;
             }
-            await Task.Delay(1000, ct);
+            var probe = selecteds.LastOrDefault(it => it.AllowTest && it.Port > 0);
+            if (probe is not null && !await CoreManager.WaitForPortAsync(processService, probe.Port, ct))
+            {
+                return false;
+            }
 
             var parallelOptions = new ParallelOptions
             {
-                MaxDegreeOfParallelism = selecteds.Count,
+                MaxDegreeOfParallelism = Math.Clamp(selecteds.Count, 1, Global.PingConcurrency),
                 CancellationToken = ct,
             };
 

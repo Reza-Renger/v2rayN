@@ -7388,5 +7388,86 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("GbSetAboutDesc", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking….
+        /// </summary>
+        public static string GbChecking {
+            get {
+                return ResourceManager.GetString("GbChecking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The core stopped (exit code {0}): {1}.
+        /// </summary>
+        public static string GbCoreExited {
+            get {
+                return ResourceManager.GetString("GbCoreExited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Local port {0} is already used by another program. Close that program (often another VPN client) or change the port in Settings, Core..
+        /// </summary>
+        public static string GbPortBusy {
+            get {
+                return ResourceManager.GetString("GbPortBusy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The core did not open local port {0} within {1} seconds..
+        /// </summary>
+        public static string GbPortNotReady {
+            get {
+                return ResourceManager.GetString("GbPortNotReady", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The TUN adapter did not come up within {0} seconds..
+        /// </summary>
+        public static string GbTunNoAdapter {
+            get {
+                return ResourceManager.GetString("GbTunNoAdapter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another VPN ({0}) carries the traffic of this computer. TUN mode usually fails next to it, so disconnect it first..
+        /// </summary>
+        public static string GbOtherVpn {
+            get {
+                return ResourceManager.GetString("GbOtherVpn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The core is running, but the server “{0}” does not answer. Try another server..
+        /// </summary>
+        public static string GbServerNoAnswer {
+            get {
+                return ResourceManager.GetString("GbServerNoAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The core is running, but the entry server “{0}” does not answer, so the two-stage connection cannot work. Choose another entry server..
+        /// </summary>
+        public static string GbEntryNoAnswer {
+            get {
+                return ResourceManager.GetString("GbEntryNoAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to “{0}” and “{1}” answer on their own but not together. Two servers with the same address often cannot be chained; choose another entry server..
+        /// </summary>
+        public static string GbChainPairNoAnswer {
+            get {
+                return ResourceManager.GetString("GbChainPairNoAnswer", resourceCulture);
+            }
+        }
     }
 }

@@ -2523,4 +2523,31 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbSetAboutDesc" xml:space="preserve">
     <value>وضعیت و پروژه‌های متن‌باز استفاده‌شده در gorbeNG</value>
   </data>
+  <data name="GbChecking" xml:space="preserve">
+    <value>در حال بررسی…</value>
+  </data>
+  <data name="GbCoreExited" xml:space="preserve">
+    <value>هسته متوقف شد (کد خروج {0}): {1}</value>
+  </data>
+  <data name="GbPortBusy" xml:space="preserve">
+    <value>پورت محلی {0} در اختیار برنامه دیگری است. آن برنامه را ببندید (اغلب یک کلاینت VPN دیگر است) یا پورت را در تنظیمات، بخش هسته عوض کنید.</value>
+  </data>
+  <data name="GbPortNotReady" xml:space="preserve">
+    <value>هسته در {1} ثانیه پورت محلی {0} را باز نکرد.</value>
+  </data>
+  <data name="GbTunNoAdapter" xml:space="preserve">
+    <value>کارت شبکه TUN در {0} ثانیه بالا نیامد.</value>
+  </data>
+  <data name="GbOtherVpn" xml:space="preserve">
+    <value>یک VPN دیگر ({0}) ترافیک این کامپیوتر را در دست دارد. حالت TUN معمولاً کنار آن کار نمی‌کند، پس اول آن را قطع کنید.</value>
+  </data>
+  <data name="GbServerNoAnswer" xml:space="preserve">
+    <value>هسته روشن است، ولی سرور «{0}» جواب نمی‌دهد. سرور دیگری را امتحان کنید.</value>
+  </data>
+  <data name="GbEntryNoAnswer" xml:space="preserve">
+    <value>هسته روشن است، ولی پل ورودی «{0}» جواب نمی‌دهد و اتصال دو مرحله‌ای کار نمی‌کند. پل دیگری انتخاب کنید.</value>
+  </data>
+  <data name="GbChainPairNoAnswer" xml:space="preserve">
+    <value>«{0}» و «{1}» جداگانه جواب می‌دهند ولی با هم نه. دو سرور با آدرس یکسان اغلب زنجیره نمی‌شوند؛ پل دیگری انتخاب کنید.</value>
+  </data>
 </root>

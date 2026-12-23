@@ -44,7 +44,7 @@
                         <Ellipse
                             Classes="dot state"
                             Classes.busy="{Binding HomeViewModel.IsConnecting}"
-                            Classes.on="{Binding HomeViewModel.IsConnected}" />
+                            Classes.on="{Binding HomeViewModel.IsOnline}" />
                     </Border>
                 </StackPanel>
                 <views:GlobalSearch
@@ -76,7 +76,7 @@
                             <Ellipse
                                 Classes="dot state"
                                 Classes.busy="{Binding HomeViewModel.IsConnecting}"
-                                Classes.on="{Binding HomeViewModel.IsConnected}" />
+                                Classes.on="{Binding HomeViewModel.IsOnline}" />
                             <TextBlock
                                 VerticalAlignment="Center"
                                 Classes="muted"

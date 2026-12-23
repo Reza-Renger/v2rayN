@@ -106,6 +106,13 @@ public class Global
     public const string StringFalse = "false";
     public const int SqliteMaxBatchSize = 10000;
     public static readonly TimeSpan LocalFetch = TimeSpan.FromSeconds(5);
+
+    // Slow lines need several seconds for the handshakes of a proxy, more so through two servers.
+    public static readonly TimeSpan PingTimeout = TimeSpan.FromSeconds(10);
+    public static readonly TimeSpan CoreStartTimeout = TimeSpan.FromSeconds(15);
+
+    // More handshakes at once make working servers look dead.
+    public const int PingConcurrency = 30;
     public static readonly TimeSpan DirectFetch = TimeSpan.FromSeconds(10);
     public static readonly TimeSpan ProxyFetch = TimeSpan.FromSeconds(30);
     public static readonly TimeSpan DirectDownloadConnect = TimeSpan.FromSeconds(5);

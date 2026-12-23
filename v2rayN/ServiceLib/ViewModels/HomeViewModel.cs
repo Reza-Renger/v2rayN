@@ -27,6 +27,9 @@ public partial class HomeViewModel : MyReactiveObject
     [Reactive] public partial bool IsConnecting { get; set; }
     [Reactive] public partial bool HasDelay { get; set; }
     [Reactive] public partial bool IsReachable { get; set; }
+
+    /// <summary>The core runs and an answer came back through the server.</summary>
+    [Reactive] public partial bool IsOnline { get; set; }
     [Reactive] public partial string DelayText { get; set; }
     [Reactive] public partial string ExitIpText { get; set; }
     [Reactive] public partial string StatusLine { get; set; }
@@ -247,6 +250,8 @@ public partial class HomeViewModel : MyReactiveObject
         DelayText = result.Time > 0 ? $"{result.Time} ms" : ResUI.GbNoResponse;
         HasDelay = true;
         IsReachable = result.Time > 0;
+        IsOnline = IsReachable;
+        StateText = IsReachable ? ResUI.GbConnected : ResUI.GbNoResponse;
         ExitIpText = result.Info?.ToDisplay() ?? "-";
         UpdateTexts();
     }
@@ -351,6 +356,7 @@ public partial class HomeViewModel : MyReactiveObject
         State = state;
         IsConnected = state == EConnectionState.Connected;
         IsConnecting = state == EConnectionState.Connecting;
+        IsOnline = false;
         HasDelay = false;
         DelayText = "-";
         ExitIpText = "-";
@@ -369,7 +375,8 @@ public partial class HomeViewModel : MyReactiveObject
         StateText = state switch
         {
             EConnectionState.Connecting => ResUI.GbConnecting,
-            EConnectionState.Connected => ResUI.GbConnected,
+            // Only an answer through the server proves the connection; see SetAvailability.
+            EConnectionState.Connected => ResUI.GbChecking,
             EConnectionState.Failed => ResUI.GbFailed,
             _ => ResUI.GbDisconnected
         };

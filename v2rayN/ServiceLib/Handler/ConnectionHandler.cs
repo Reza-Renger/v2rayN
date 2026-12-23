@@ -79,24 +79,21 @@ public static class ConnectionHandler
     public static async Task<int> GetRealPingTime(HttpClient client, CancellationToken cancellationToken = default)
     {
         var url = ConfigTextHandler.Config.SpeedTestItem.SpeedPingTestUrl;
-        var responseTime = -1;
+        List<int> oneTime = [];
         try
         {
-            using var timeoutCts = new CancellationTokenSource();
-            timeoutCts.CancelAfter(Global.LocalFetch);
+            using var timeoutCts = new CancellationTokenSource(Global.PingTimeout);
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeoutCts.Token);
             var linkedToken = linkedCts.Token;
 
-            List<int> oneTime = [];
             for (var i = 0; i < 2; i++)
             {
                 var timer = Stopwatch.StartNew();
-                await client.GetAsync(url, linkedToken).ConfigureAwait(false);
+                using var response = await client.GetAsync(url, linkedToken).ConfigureAwait(false);
                 timer.Stop();
-                oneTime.Add((int)timer.Elapsed.TotalMilliseconds);
+                oneTime.Add(Math.Max(1, (int)timer.Elapsed.TotalMilliseconds));
                 await Task.Delay(100, linkedToken);
             }
-            responseTime = oneTime.Where(x => x > 0).OrderBy(x => x).FirstOrDefault();
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -104,9 +101,9 @@ public static class ConnectionHandler
         }
         catch
         {
-            // Ignore
+            // One answer is enough to prove that the server works
         }
-        return responseTime;
+        return oneTime.Count > 0 ? oneTime.Min() : -1;
     }
 
     public static async Task<IpInfoResult?> GetIPInfo(DownloadService downloadHandle, CancellationToken cancellationToken = default)

@@ -484,12 +484,19 @@ public partial class CoreConfigSingboxService
                 tls.fragment = true;
                 tls.record_fragment = true;
             }
-            if (_node.Fingerprint.IsNotEmpty())
+            var fingerprint = _node.Fingerprint;
+            if (fingerprint.IsNullOrEmpty() && _node.StreamSecurity == Global.StreamSecurityReality)
+            {
+                // sing-box refuses the whole configuration when a Reality server has no uTLS fingerprint;
+                // Xray uses chrome in that case.
+                fingerprint = _config.CoreBasicItem.DefFingerprint.IsNullOrEmpty() ? "chrome" : _config.CoreBasicItem.DefFingerprint;
+            }
+            if (fingerprint.IsNotEmpty())
             {
                 tls.utls = new Utls4Sbox()
                 {
                     enabled = true,
-                    fingerprint = _node.Fingerprint.IsNullOrEmpty() ? _config.CoreBasicItem.DefFingerprint : _node.Fingerprint
+                    fingerprint = fingerprint
                 };
             }
             if (_node.StreamSecurity == Global.StreamSecurity)

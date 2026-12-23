@@ -691,6 +691,7 @@ public partial class MainWindowViewModel : MyReactiveObject
     #region core job
 
     private int _reloadPending;
+    private int _attempt;
     private readonly SemaphoreSlim _reloadSemaphore = new(1, 1);
 
     private bool IsConnectionActive()
@@ -741,10 +742,11 @@ public partial class MainWindowViewModel : MyReactiveObject
                 return;
             }
             var crashed = CoreManager.Instance.HasCrashed;
+            var reason = await CoreManager.Instance.DescribeCrashAsync();
             await Task.Run(StopConnectionAsync);
             if (crashed)
             {
-                NoticeManager.Instance.SendMessageAndEnqueue(ResUI.GbConnectionLost);
+                NoticeManager.Instance.SendMessageAndEnqueue($"{ResUI.GbConnectionLost} {reason}".Trim());
             }
         }
         catch (Exception ex)
@@ -821,6 +823,7 @@ public partial class MainWindowViewModel : MyReactiveObject
         try
         {
             SetReloadEnabled(false);
+            Interlocked.Increment(ref _attempt);
 
             RxSchedulers.MainThreadScheduler.Schedule(() =>
             {
@@ -854,8 +857,11 @@ public partial class MainWindowViewModel : MyReactiveObject
                 await RefuseChainAsync(ResUI.GbChainUnsupported);
                 return;
             }
-            if (NoticeManager.Instance.NotifyValidatorResult(allResult.CombinedValidatorResult) && !allResult.Success)
+            NoticeManager.Instance.NotifyValidatorResult(allResult.CombinedValidatorResult);
+            if (!allResult.Success)
             {
+                // The previous server must not stay connected under the name of the new one.
+                await Task.Run(StopConnectionAsync);
                 SyncConnectionState();
                 return;
             }
@@ -875,6 +881,7 @@ public partial class MainWindowViewModel : MyReactiveObject
                 }
             });
             SyncConnectionState();
+            var attempt = Volatile.Read(ref _attempt);
             if (!CoreManager.Instance.IsRunning)
             {
                 ReloadResult(false);
@@ -884,6 +891,14 @@ public partial class MainWindowViewModel : MyReactiveObject
             {
                 var result = await StatusBarViewModel.TestServerAvailability();
                 HomeViewModel.SetAvailability(result);
+                if (result is { Time: <= 0 })
+                {
+                    _ = Task.Run(async () =>
+                    {
+                        await ExplainNoAnswerAsync(profileItem, useChain);
+                        await KeepCheckingAsync(attempt);
+                    });
+                }
                 if (result == null || profileItem.IndexId.IsNullOrEmpty())
                 {
                     return;
@@ -923,6 +938,90 @@ public partial class MainWindowViewModel : MyReactiveObject
                 await Task.Run(StopConnectionAsync);
             }
             SyncConnectionState();
+        }
+    }
+
+    /// <summary>
+    /// The core works but no traffic comes back: finds out which server is to blame and says so.
+    /// </summary>
+    private async Task ExplainNoAnswerAsync(ProfileItem exit, bool useChain)
+    {
+        try
+        {
+            var entry = useChain ? await ConfigDbQuery.GetProfileItem(_config.ChainItem?.EntryId ?? string.Empty) : null;
+            var messages = new List<string>();
+            if (entry is null)
+            {
+                messages.Add(string.Format(ResUI.GbServerNoAnswer, exit.Remarks));
+            }
+            else
+            {
+                var delays = new ConcurrentDictionary<string, int>();
+                var tester = new SpeedtestService(_config, result =>
+                {
+                    if (result.IndexId.IsNotEmpty() && int.TryParse(result.Delay, out var delay))
+                    {
+                        delays[result.IndexId] = delay;
+                    }
+                    return Task.CompletedTask;
+                });
+                await tester.RunLoop(ESpeedActionType.Realping, [entry, exit]);
+                var entryWorks = delays.GetValueOrDefault(entry.IndexId) > 0;
+                var exitWorks = delays.GetValueOrDefault(exit.IndexId) > 0;
+                if (!entryWorks)
+                {
+                    messages.Add(string.Format(ResUI.GbEntryNoAnswer, entry.Remarks));
+                }
+                if (!exitWorks)
+                {
+                    messages.Add(string.Format(ResUI.GbServerNoAnswer, exit.Remarks));
+                }
+                if (entryWorks && exitWorks)
+                {
+                    messages.Add(string.Format(ResUI.GbChainPairNoAnswer, entry.Remarks, exit.Remarks));
+                }
+            }
+            if (CoreManager.Instance.OtherVpn is { } vpn)
+            {
+                messages.Add(string.Format(ResUI.GbOtherVpn, vpn));
+            }
+            // The user may have moved on while the servers were tested.
+            if (!IsConnectionActive() || _config.IndexId != exit.IndexId || ProxyChainHandler.IsEnabled(_config) != useChain)
+            {
+                return;
+            }
+            var message = string.Join(" ", messages);
+            Logging.SaveLog(message);
+            NoticeManager.Instance.SendMessageAndEnqueue(message);
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("MainWindowViewModel", ex);
+        }
+    }
+
+    /// <summary>
+    /// A slow or unstable server may answer later; the status follows without a reconnect.
+    /// </summary>
+    private async Task KeepCheckingAsync(int attempt)
+    {
+        while (true)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(20));
+            if (attempt != Volatile.Read(ref _attempt) || !IsConnectionActive() || !CoreManager.Instance.IsRunning)
+            {
+                return;
+            }
+            var result = await ConnectionHandler.RunAvailabilityCheck();
+            if (attempt != Volatile.Read(ref _attempt))
+            {
+                return;
+            }
+            if (result.Time > 0)
+            {
+                RxSchedulers.MainThreadScheduler.Schedule(() => HomeViewModel.SetAvailability(result));
+                return;
+            }
         }
     }
 

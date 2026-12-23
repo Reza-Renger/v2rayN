@@ -15,11 +15,11 @@
             Margin="24,20,24,24"
             Spacing="16">
             <Grid ColumnDefinitions="*,16,1.35*,16,*">
-                <Border Classes="card hero" Classes.on="{Binding IsConnected}">
+                <Border Classes="card hero" Classes.on="{Binding IsOnline}">
                     <StackPanel VerticalAlignment="Center" Spacing="10">
                         <Button
                             x:Name="btnConnect"
-                            Classes.on="{Binding IsConnected}"
+                            Classes.on="{Binding IsOnline}"
                             AutomationProperties.Name="{Binding ActionText}"
                             IsEnabled="{Binding StatusBar.RunningServerType, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                             Theme="{StaticResource DsPower}"
@@ -57,7 +57,7 @@
                                 Grid.Column="1"
                                 Classes="tag bad"
                                 Classes.busy="{Binding IsConnecting}"
-                                Classes.on="{Binding IsConnected}">
+                                Classes.on="{Binding IsOnline}">
                                 <TextBlock Text="{Binding StateText}" />
                             </Border>
                         </Grid>

@@ -22,6 +22,16 @@ public class CoreManager
     private const string _tag = "CoreHandler";
 
     /// <summary>
+    /// Why the last start failed; null after a successful one.
+    /// </summary>
+    public string? LastError { get; private set; }
+
+    /// <summary>
+    /// Another VPN that was carrying the traffic when TUN mode was started.
+    /// </summary>
+    public string? OtherVpn { get; private set; }
+
+    /// <summary>
     /// True when every process that the connection needs is alive, including a separate TUN core.
     /// </summary>
     public bool IsRunning => IsAlive(_processService) && (!_needsPreService || IsAlive(_processPreService));
@@ -114,9 +124,12 @@ public class CoreManager
 
     private async Task LoadCoreLocked(CoreConfigContext? mainContext, CoreConfigContext? preContext)
     {
+        LastError = null;
+        OtherVpn = null;
         if (mainContext == null)
         {
-            await UpdateFunc(false, ResUI.CheckServerSettings);
+            await StopProcesses();
+            await FailAsync(ResUI.CheckServerSettings);
             return;
         }
 
@@ -125,7 +138,9 @@ public class CoreManager
         var result = await CoreConfigHandler.GenerateClientConfig(mainContext, fileName);
         if (result.Success != true)
         {
-            await UpdateFunc(true, result.Msg);
+            // The previous server must not stay connected under the name of the new one.
+            await StopProcesses();
+            await FailAsync(result.Msg.IsNullOrEmpty() ? ResUI.FailedGenDefaultConfiguration : result.Msg);
             return;
         }
 
@@ -140,13 +155,18 @@ public class CoreManager
         {
             // An adapter left over from a crash would block the new one.
             await WindowsUtils.RemoveTunDevice();
+            OtherVpn = FindOtherVpn();
+            if (OtherVpn is not null)
+            {
+                await UpdateFunc(true, string.Format(ResUI.GbOtherVpn, OtherVpn));
+            }
         }
 
         var started = await StartProcesses(mainContext, preContext, isTun);
         if (!started && isTun && Utils.IsWindows() && !UserStopped)
         {
             // Windows sometimes needs a moment to let go of the previous adapter.
-            await UpdateFunc(false, ResUI.GbTunRetry);
+            await UpdateFunc(false, $"{LastError} {ResUI.GbTunRetry}");
             await StopProcesses();
             await Task.Delay(1500);
             await WindowsUtils.RemoveTunDevice();
@@ -155,9 +175,10 @@ public class CoreManager
         if (!started)
         {
             await StopProcesses();
-            if (isTun && !UserStopped)
+            if (!UserStopped)
             {
-                await UpdateFunc(true, ResUI.GbTunFailed);
+                var reason = LastError ?? ResUI.FailedToRunCore;
+                await FailAsync(isTun ? $"{ResUI.GbTunFailed} {reason}" : reason);
             }
             return;
         }
@@ -166,10 +187,25 @@ public class CoreManager
         await UpdateFunc(true, $"{node.GetSummary()}");
     }
 
+    private async Task FailAsync(string reason)
+    {
+        LastError = reason;
+        Logging.SaveLog($"{_tag}: {reason}");
+        await UpdateFunc(true, reason);
+    }
+
     private async Task<bool> StartProcesses(CoreConfigContext mainContext, CoreConfigContext? preContext, bool isTun)
     {
         if (UserStopped)
         {
+            return false;
+        }
+        LastError = null;
+        var port = GetExpectedPort(mainContext, preContext);
+        if (port is { } wanted && IsPortOpen(wanted))
+        {
+            // Without this check the port of the other program would look like our own core.
+            LastError = string.Format(ResUI.GbPortBusy, wanted);
             return false;
         }
         _needsPreService = preContext is not null;
@@ -179,33 +215,48 @@ public class CoreManager
             return false;
         }
 
-        await WaitForProxyPort(preContext);
+        if (!await WaitForCoreAsync(_processService, port))
+        {
+            return false;
+        }
         if (!await CoreStartPreService(preContext))
         {
             return false;
         }
-
-        if (isTun && Utils.IsWindows())
+        if (preContext is { IsTunEnabled: false }
+            && !await WaitForCoreAsync(_processPreService, AppManager.Instance.GetLocalPort(EInboundProtocol.socks)))
         {
-            await WaitForTunAdapter();
+            return false;
         }
-        return IsRunning && !UserStopped;
+
+        if (isTun && Utils.IsWindows() && !await WaitForTunAdapter())
+        {
+            LastError = await DescribeCrashAsync()
+                ?? string.Format(ResUI.GbTunNoAdapter, Global.CoreStartTimeout.TotalSeconds);
+            return false;
+        }
+        if (!IsRunning)
+        {
+            LastError = await DescribeCrashAsync();
+            return false;
+        }
+        return !UserStopped;
     }
 
     /// <summary>
     /// The core reports a failed adapter only by exiting a few seconds later, so watch both.
     /// </summary>
-    private async Task WaitForTunAdapter()
+    private async Task<bool> WaitForTunAdapter()
     {
-        var end = DateTime.UtcNow.AddSeconds(10);
+        var end = DateTime.UtcNow.Add(Global.CoreStartTimeout);
         while (DateTime.UtcNow < end && IsRunning && !UserStopped)
         {
             try
             {
                 if (NetworkInterface.GetAllNetworkInterfaces().Any(t =>
-                        t.Name is "singbox_tun" or "xray_tun" && t.OperationalStatus == OperationalStatus.Up))
+                        IsOwnTun(t.Name) && t.OperationalStatus is not (OperationalStatus.Down or OperationalStatus.NotPresent)))
                 {
-                    return;
+                    return true;
                 }
             }
             catch (NetworkInformationException)
@@ -214,6 +265,7 @@ public class CoreManager
             }
             await Task.Delay(250);
         }
+        return false;
     }
 
     public async Task<ProcessService?> LoadCoreConfigSpeedtest(List<ServerTestItem> selecteds)
@@ -353,7 +405,7 @@ public class CoreManager
 
         if (_processService is not { HasExited: false })
         {
-            await UpdateFunc(true, ResUI.FailedToRunCore);
+            LastError = await DescribeCrashAsync() ?? ResUI.FailedToRunCore;
             return false;
         }
 
@@ -364,7 +416,7 @@ public class CoreManager
         {
             // Previously this result was ignored, so a missing/invalid
             // configPre.json made Linux TUN fail without any actionable error.
-            await UpdateFunc(true, result.Msg ?? ResUI.FailedGenDefaultConfiguration);
+            LastError = result.Msg.IsNullOrEmpty() ? ResUI.FailedGenDefaultConfiguration : result.Msg;
             return false;
         }
 
@@ -384,73 +436,127 @@ public class CoreManager
         await _updateFunc?.Invoke(notify, msg);
     }
 
-    private static async Task WaitForProxyPort(CoreConfigContext? preContext)
+    /// <summary>
+    /// The local port that has to open before the core can serve anyone; null when only the user's own file knows it.
+    /// </summary>
+    private static int? GetExpectedPort(CoreConfigContext mainContext, CoreConfigContext? preContext)
     {
-        if (preContext is null)
+        if (preContext is not null)
         {
-            return;
+            return preContext.Node.Port;
         }
-        if (!preContext.IsTunEnabled)
+        return mainContext.Node.ConfigType == EConfigType.Custom
+            ? null
+            : AppManager.Instance.GetLocalPort(EInboundProtocol.socks);
+    }
+
+    public static bool IsPortOpen(int port)
+    {
+        try
         {
-            return;
+            return IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(t => t.Port == port
+                && (IPAddress.IsLoopback(t.Address) || t.Address.Equals(IPAddress.Any) || t.Address.Equals(IPAddress.IPv6Any)));
         }
-
-        using var rootCts = new CancellationTokenSource(Global.LocalFetch);
-        var rootToken = rootCts.Token;
-
-        var port = preContext.Node.Port;
-        // SOCKS5 client greeting: VER=5, NMETHODS=1, METHOD=0x00 (no auth)
-        ReadOnlyMemory<byte> greeting = new byte[] { 0x05, 0x01, 0x00 };
-        var buf = new byte[2];
-
-        while (!rootToken.IsCancellationRequested)
+        catch (NetworkInformationException)
         {
-            using var tcp = new TcpClient();
-            using var attemptCts = new CancellationTokenSource(TimeSpan.FromMilliseconds(50));
-            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(rootToken, attemptCts.Token);
-            var linkedToken = linkedCts.Token;
-            try
-            {
-                await tcp.ConnectAsync(Global.Loopback, port, linkedToken);
-                var stream = tcp.GetStream();
-
-                await stream.WriteAsync(greeting, linkedToken);
-
-                var read = await stream.ReadAsync(buf.AsMemory(0, 2), linkedToken);
-
-                // Server selection: VER=5, METHOD=0x00 — proxy is fully ready
-                if (read == 2 && buf[0] == 0x05)
-                {
-                    return;
-                }
-            }
-            catch (OperationCanceledException)
-            {
-                if (!rootToken.IsCancellationRequested)
-                {
-                    continue;
-                }
-                Logging.SaveLog($"WaitForProxyPort Timeout waiting for proxy port {port} to be ready.");
-                return;
-            }
-            catch (SocketException ex) when (ex.SocketErrorCode == SocketError.ConnectionRefused)
-            {
-                // Connection refused, proxy not ready yet, wait 50ms before retrying
-                try
-                {
-                    await Task.Delay(50, rootToken);
-                }
-                catch (OperationCanceledException)
-                {
-                    Logging.SaveLog($"WaitForProxyPort Timeout waiting for proxy port {port} to be ready.");
-                    return;
-                }
-            }
-            catch
-            {
-                // Ignore other exceptions and continue
-            }
+            // The table can change while it is read
+            return false;
         }
+    }
+
+    /// <summary>
+    /// Waits until the core listens on the port. Ends early when the core has stopped.
+    /// </summary>
+    public static async Task<bool> WaitForPortAsync(ProcessService? process, int port, CancellationToken ct = default)
+    {
+        var end = DateTime.UtcNow.Add(Global.CoreStartTimeout);
+        while (DateTime.UtcNow < end && IsAlive(process))
+        {
+            if (IsPortOpen(port))
+            {
+                return true;
+            }
+            await Task.Delay(100, ct);
+        }
+        return false;
+    }
+
+    private async Task<bool> WaitForCoreAsync(ProcessService? process, int? port)
+    {
+        if (port is not > 0)
+        {
+            return true;
+        }
+        if (await WaitForPortAsync(process, port.Value))
+        {
+            return true;
+        }
+        LastError = await DescribeExitAsync(process)
+            ?? string.Format(ResUI.GbPortNotReady, port, Global.CoreStartTimeout.TotalSeconds);
+        return false;
+    }
+
+    /// <summary>
+    /// Explains why a core ended by itself; null when none did.
+    /// </summary>
+    public async Task<string?> DescribeCrashAsync()
+    {
+        return await DescribeExitAsync(_processService) ?? await DescribeExitAsync(_processPreService);
+    }
+
+    private static async Task<string?> DescribeExitAsync(ProcessService? process)
+    {
+        if (process is null || await process.GetExitReportAsync() is not { } report)
+        {
+            return null;
+        }
+        // The last lines go to the log file too, because the Logs page is empty after a restart.
+        Logging.SaveLog($"{_tag}: core ended with code {report.ExitCode}{Environment.NewLine}{string.Join(Environment.NewLine, report.Output)}");
+        return string.Format(ResUI.GbCoreExited, report.ExitCode, PickReason(report.Output));
+    }
+
+    /// <summary>
+    /// The line of the core output that tells the user most about a failure.
+    /// </summary>
+    public static string PickReason(IEnumerable<string> output)
+    {
+        var lines = output.Select(t => Regex.Replace(t, @"\x1B\[[0-9;]*m", string.Empty).Trim())
+            .Where(t => t.IsNotEmpty())
+            .ToList();
+        return lines.LastOrDefault(t => t.Contains("FATAL") || t.Contains("Failed to start") || t.Contains("panic:"))
+            ?? lines.LastOrDefault(t => t.Contains("fail", StringComparison.OrdinalIgnoreCase) || t.Contains("error", StringComparison.OrdinalIgnoreCase))
+            ?? lines.LastOrDefault()
+            ?? "-";
+    }
+
+    /// <summary>
+    /// The name of another VPN that owns the default route. Direct traffic of a TUN core leaves through
+    /// the real network card, which such a VPN usually blocks.
+    /// </summary>
+    private static string? FindOtherVpn()
+    {
+        try
+        {
+            using var udp = new UdpClient(AddressFamily.InterNetwork);
+            // Only looks up the route; nothing is sent.
+            udp.Connect(IPAddress.Parse("1.1.1.1"), 53);
+            var local = (udp.Client.LocalEndPoint as IPEndPoint)?.Address;
+            return NetworkInterface.GetAllNetworkInterfaces()
+                .Where(t => t.NetworkInterfaceType != NetworkInterfaceType.Ppp && !IsOwnTun(t.Name))
+                .FirstOrDefault(t => t.GetIPProperties() is { } ip
+                    && ip.UnicastAddresses.Any(a => a.Address.Equals(local))
+                    && ip.GatewayAddresses.Count == 0)?.Name;
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog(_tag, ex);
+            return null;
+        }
+    }
+
+    private static bool IsOwnTun(string name)
+    {
+        return name.StartsWith("singbox_tun") || name.StartsWith("xray_tun");
     }
 
     #endregion Private
@@ -475,7 +581,7 @@ public class CoreManager
         var fileName = CoreInfoManager.Instance.GetCoreExecFile(coreInfo, out var msg);
         if (fileName.IsNullOrEmpty())
         {
-            await UpdateFunc(mayNeedSudo, msg);
+            await ReportStartErrorAsync(msg, mayNeedSudo);
             return null;
         }
 
@@ -494,9 +600,21 @@ public class CoreManager
         catch (Exception ex)
         {
             Logging.SaveLog(_tag, ex);
-            await UpdateFunc(mayNeedSudo, ex.Message);
+            await ReportStartErrorAsync(ex.Message, mayNeedSudo);
             return null;
         }
+    }
+
+    /// <param name="forConnection">False for the short-lived cores of the tests, which must not touch the connection state.</param>
+    private async Task ReportStartErrorAsync(string msg, bool forConnection)
+    {
+        if (forConnection)
+        {
+            // Shown once by the caller, after a possible second attempt.
+            LastError = msg;
+            return;
+        }
+        await UpdateFunc(false, msg);
     }
 
     private async Task<ProcessService?> RunProcessNormal(string fileName, CoreInfo? coreInfo, string configPath, bool displayLog)
@@ -523,7 +641,7 @@ public class CoreManager
 
         if (procService is null or { HasExited: true })
         {
-            throw new Exception(ResUI.FailedToRunCore);
+            throw new Exception(await DescribeExitAsync(procService) ?? ResUI.FailedToRunCore);
         }
         AddProcessJob(procService.Handle);
 

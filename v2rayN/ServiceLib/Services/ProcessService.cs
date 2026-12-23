@@ -4,6 +4,9 @@ public class ProcessService : IDisposable
 {
     private readonly Process _process;
     private readonly Func<bool, string, Task>? _updateFunc;
+    private readonly bool _displayLog;
+    private readonly Queue<string> _lastLines = new();
+    private const int MaxLastLines = 40;
     private bool _isDisposed;
 
     public int Id => _process.Id;
@@ -20,6 +23,7 @@ public class ProcessService : IDisposable
         Func<bool, string, Task>? updateFunc)
     {
         _updateFunc = updateFunc;
+        _displayLog = displayLog;
 
         _process = new Process
         {
@@ -30,11 +34,11 @@ public class ProcessService : IDisposable
                 WorkingDirectory = workingDirectory,
                 UseShellExecute = false,
                 RedirectStandardInput = redirectInput,
-                RedirectStandardOutput = displayLog,
-                RedirectStandardError = displayLog,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
                 CreateNoWindow = true,
-                StandardOutputEncoding = displayLog ? Encoding.UTF8 : null,
-                StandardErrorEncoding = displayLog ? Encoding.UTF8 : null,
+                StandardOutputEncoding = Encoding.UTF8,
+                StandardErrorEncoding = Encoding.UTF8,
             },
             EnableRaisingEvents = true
         };
@@ -47,10 +51,7 @@ public class ProcessService : IDisposable
             }
         }
 
-        if (displayLog)
-        {
-            RegisterEventHandlers();
-        }
+        RegisterEventHandlers();
     }
 
     public async Task StartAsync(string pwd = null)
@@ -130,7 +131,19 @@ public class ProcessService : IDisposable
     {
         void dataHandler(object sender, DataReceivedEventArgs e)
         {
-            if (e.Data.IsNotEmpty())
+            if (e.Data.IsNullOrEmpty())
+            {
+                return;
+            }
+            lock (_lastLines)
+            {
+                _lastLines.Enqueue(e.Data);
+                if (_lastLines.Count > MaxLastLines)
+                {
+                    _lastLines.Dequeue();
+                }
+            }
+            if (_displayLog)
             {
                 _ = _updateFunc?.Invoke(false, e.Data + Environment.NewLine);
             }
@@ -138,18 +151,38 @@ public class ProcessService : IDisposable
 
         _process.OutputDataReceived += dataHandler;
         _process.ErrorDataReceived += dataHandler;
+    }
 
-        _process.Exited += (s, e) =>
+    /// <summary>
+    /// The exit code and the last output of a process that ended by itself; null while it runs.
+    /// </summary>
+    public async Task<(int ExitCode, List<string> Output)?> GetExitReportAsync()
+    {
+        try
         {
+            if (!_process.HasExited)
+            {
+                return null;
+            }
+            // The reason is often the very last line, which can arrive after the process has ended.
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
             try
             {
-                _process.OutputDataReceived -= dataHandler;
-                _process.ErrorDataReceived -= dataHandler;
+                await _process.WaitForExitAsync(cts.Token);
             }
-            catch
+            catch (OperationCanceledException)
             {
+                // Report what has arrived so far
             }
-        };
+            lock (_lastLines)
+            {
+                return (_process.ExitCode, _lastLines.ToList());
+            }
+        }
+        catch (InvalidOperationException)
+        {
+            return null;
+        }
     }
 
     public void Dispose()
