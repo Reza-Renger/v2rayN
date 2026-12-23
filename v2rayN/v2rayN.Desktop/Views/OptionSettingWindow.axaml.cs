@@ -5,11 +5,22 @@ namespace v2rayN.Desktop.Views;
 
 public partial class OptionSettingWindow : WindowBase<OptionSettingViewModel>
 {
+    public const int TabApp = 1;
+    public const int TabSystemProxy = 3;
+    public const int TabTun = 4;
+
     private static Config _config;
+
+    /// <summary>
+    /// Tab the next window opens with.
+    /// </summary>
+    public static int StartTab { get; set; }
 
     public OptionSettingWindow()
     {
         InitializeComponent();
+        tabOptions.SelectedIndex = StartTab;
+        StartTab = 0;
 
         Loaded += Window_Loaded;
         btnCancel.Click += (s, e) => Close();

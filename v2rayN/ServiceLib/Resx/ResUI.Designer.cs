@@ -6156,16 +6156,7 @@ namespace ServiceLib.Resx {
             }
         }
         
-        /// <summary>
-        ///   Double-click a server to switch
-        /// </summary>
-        public static string GbQuickSwitchHint {
-            get {
-                return ResourceManager.GetString("GbQuickSwitchHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
+/// <summary>
         ///   Clean IP / CDN scanner
         /// </summary>
         public static string GbScanTitle {
@@ -6741,16 +6732,7 @@ namespace ServiceLib.Resx {
             }
         }
         
-        /// <summary>
-        ///   + Add Config
-        /// </summary>
-        public static string GbAddConfig {
-            get {
-                return ResourceManager.GetString("GbAddConfig", resourceCulture);
-            }
-        }
-
-        /// <summary>
+/// <summary>
         ///   Add manually
         /// </summary>
         public static string GbManual {
@@ -6801,51 +6783,6 @@ namespace ServiceLib.Resx {
         public static string GbAppearance {
             get {
                 return ResourceManager.GetString("GbAppearance", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Network
-        /// </summary>
-        public static string GbGroupNetwork {
-            get {
-                return ResourceManager.GetString("GbGroupNetwork", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Application
-        /// </summary>
-        public static string GbGroupApp {
-            get {
-                return ResourceManager.GetString("GbGroupApp", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Open-source projects
-        /// </summary>
-        public static string GbGroupLinks {
-            get {
-                return ResourceManager.GetString("GbGroupLinks", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Tools: IP scanner, failover, speed test
-        /// </summary>
-        public static string GbToolsRow {
-            get {
-                return ResourceManager.GetString("GbToolsRow", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Connection
-        /// </summary>
-        public static string GbConnection {
-            get {
-                return ResourceManager.GetString("GbConnection", resourceCulture);
             }
         }
 
@@ -7047,16 +6984,7 @@ namespace ServiceLib.Resx {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to This session.
-        /// </summary>
-        public static string GbSessionTotal {
-            get {
-                return ResourceManager.GetString("GbSessionTotal", resourceCulture);
-            }
-        }
-        
-        /// <summary>
+/// <summary>
         ///   Looks up a localized string similar to More options.
         /// </summary>
         public static string GbMoreOptions {
@@ -7080,6 +7008,384 @@ namespace ServiceLib.Resx {
         public static string GbCleanUp {
             get {
                 return ResourceManager.GetString("GbCleanUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Config.
+        /// </summary>
+        public static string GbNavAdd {
+            get {
+                return ResourceManager.GetString("GbNavAdd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search servers, configs, rules....
+        /// </summary>
+        public static string GbSearchAll {
+            get {
+                return ResourceManager.GetString("GbSearchAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing found.
+        /// </summary>
+        public static string GbSearchNone {
+            get {
+                return ResourceManager.GetString("GbSearchNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pages.
+        /// </summary>
+        public static string GbKeyPages {
+            get {
+                return ResourceManager.GetString("GbKeyPages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import.
+        /// </summary>
+        public static string GbKeyImport {
+            get {
+                return ResourceManager.GetString("GbKeyImport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scan QR Code.
+        /// </summary>
+        public static string GbScanQr {
+            get {
+                return ResourceManager.GetString("GbScanQr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reads a QR code that is visible on the screen.
+        /// </summary>
+        public static string GbScanQrDesc {
+            get {
+                return ResourceManager.GetString("GbScanQrDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import from Clipboard.
+        /// </summary>
+        public static string GbFromClipboard {
+            get {
+                return ResourceManager.GetString("GbFromClipboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Share links, subscription addresses or JSON.
+        /// </summary>
+        public static string GbFromClipboardDesc {
+            get {
+                return ResourceManager.GetString("GbFromClipboardDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to QR Code from Image.
+        /// </summary>
+        public static string GbFromImage {
+            get {
+                return ResourceManager.GetString("GbFromImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opens a picture file that contains a QR code.
+        /// </summary>
+        public static string GbFromImageDesc {
+            get {
+                return ResourceManager.GetString("GbFromImageDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Groups and custom configs.
+        /// </summary>
+        public static string GbAddOther {
+            get {
+                return ResourceManager.GetString("GbAddOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Server group.
+        /// </summary>
+        public static string GbAddGroupServer {
+            get {
+                return ResourceManager.GetString("GbAddGroupServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Proxy chain.
+        /// </summary>
+        public static string GbAddChainServer {
+            get {
+                return ResourceManager.GetString("GbAddChainServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom config file.
+        /// </summary>
+        public static string GbAddCustom {
+            get {
+                return ResourceManager.GetString("GbAddCustom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom outbound.
+        /// </summary>
+        public static string GbAddOutbound {
+            get {
+                return ResourceManager.GetString("GbAddOutbound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Active server.
+        /// </summary>
+        public static string GbActiveServer {
+            get {
+                return ResourceManager.GetString("GbActiveServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Protocol.
+        /// </summary>
+        public static string GbProtocol {
+            get {
+                return ResourceManager.GetString("GbProtocol", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Uptime.
+        /// </summary>
+        public static string GbUptimeLabel {
+            get {
+                return ResourceManager.GetString("GbUptimeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Traffic &amp; speed.
+        /// </summary>
+        public static string GbTraffic {
+            get {
+                return ResourceManager.GetString("GbTraffic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browsers and apps that follow the Windows proxy use the VPN..
+        /// </summary>
+        public static string GbModeSystemProxyDesc {
+            get {
+                return ResourceManager.GetString("GbModeSystemProxyDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All traffic of this computer uses the VPN. Needs administrator rights..
+        /// </summary>
+        public static string GbModeTunDesc {
+            get {
+                return ResourceManager.GetString("GbModeTunDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only apps that you point to the local port use the VPN..
+        /// </summary>
+        public static string GbModeLocalOnlyDesc {
+            get {
+                return ResourceManager.GetString("GbModeLocalOnlyDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cloudflare IP Scanner.
+        /// </summary>
+        public static string GbIpScanner {
+            get {
+                return ResourceManager.GetString("GbIpScanner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Test All Pings.
+        /// </summary>
+        public static string GbTestAllPings {
+            get {
+                return ResourceManager.GetString("GbTestAllPings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove duplicates.
+        /// </summary>
+        public static string GbRemoveDuplicates {
+            get {
+                return ResourceManager.GetString("GbRemoveDuplicates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Theme, font size and language.
+        /// </summary>
+        public static string GbAppearanceDesc {
+            get {
+                return ResourceManager.GetString("GbAppearanceDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Core.
+        /// </summary>
+        public static string GbSetCore {
+            get {
+                return ResourceManager.GetString("GbSetCore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ports, LAN access, Fragment, Mux and config templates.
+        /// </summary>
+        public static string GbSetCoreDesc {
+            get {
+                return ResourceManager.GetString("GbSetCoreDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DNS and routing.
+        /// </summary>
+        public static string GbSetDns {
+            get {
+                return ResourceManager.GetString("GbSetDns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DNS servers, FakeIP, active rule set and regional presets.
+        /// </summary>
+        public static string GbSetDnsDesc {
+            get {
+                return ResourceManager.GetString("GbSetDnsDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TUN and system proxy.
+        /// </summary>
+        public static string GbSetProxy {
+            get {
+                return ResourceManager.GetString("GbSetProxy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection mode, PAC, exceptions and adapter options.
+        /// </summary>
+        public static string GbSetProxyDesc {
+            get {
+                return ResourceManager.GetString("GbSetProxyDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TUN options.
+        /// </summary>
+        public static string GbTunOptions {
+            get {
+                return ResourceManager.GetString("GbTunOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to System proxy options.
+        /// </summary>
+        public static string GbProxyOptions {
+            get {
+                return ResourceManager.GetString("GbProxyOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Startup and behavior.
+        /// </summary>
+        public static string GbAppOptions {
+            get {
+                return ResourceManager.GetString("GbAppOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to App and startup.
+        /// </summary>
+        public static string GbSetApp {
+            get {
+                return ResourceManager.GetString("GbSetApp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start with Windows, hotkeys and core updates.
+        /// </summary>
+        public static string GbSetAppDesc {
+            get {
+                return ResourceManager.GetString("GbSetAppDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Backup.
+        /// </summary>
+        public static string GbSetBackup {
+            get {
+                return ResourceManager.GetString("GbSetBackup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save or restore all settings, locally or over WebDAV.
+        /// </summary>
+        public static string GbSetBackupDesc {
+            get {
+                return ResourceManager.GetString("GbSetBackupDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to About.
+        /// </summary>
+        public static string GbSetAbout {
+            get {
+                return ResourceManager.GetString("GbSetAbout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status and open-source projects used by gorbeNG.
+        /// </summary>
+        public static string GbSetAboutDesc {
+            get {
+                return ResourceManager.GetString("GbSetAboutDesc", resourceCulture);
             }
         }
     }

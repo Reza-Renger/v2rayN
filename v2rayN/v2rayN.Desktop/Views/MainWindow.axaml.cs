@@ -8,6 +8,24 @@ namespace v2rayN.Desktop.Views;
 
 public partial class MainWindow : WindowBase<MainWindowViewModel>
 {
+    private const int MaxServerResults = 8;
+    private const int MaxRuleResults = 4;
+
+    /// <summary>
+    /// In the order of the sidebar; the last two are at its bottom.
+    /// </summary>
+    private enum EPage
+    {
+        Home,
+        Servers,
+        AddConfig,
+        Subscriptions,
+        Rules,
+        Logs,
+        Tools,
+        Settings
+    }
+
     private static Config _config;
     private readonly WindowNotificationManager? _manager;
     private readonly ThemeSettingView _themeSettingView;
@@ -16,6 +34,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
     private ESysProxyType? _iconType;
 
     private HomeView? _homeView;
+    private AddConfigView? _addConfigView;
     private ToolsView? _toolsView;
     private SettingsView? _settingsView;
     private SubscriptionsView? _subscriptionsView;
@@ -33,15 +52,10 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         _manager = new WindowNotificationManager(TopLevel.GetTopLevel(this)) { MaxItems = 3, Position = NotificationPosition.BottomRight };
 
         KeyDown += MainWindow_KeyDown;
-        navList.SelectionChanged += (_, _) =>
-        {
-            if (navList.SelectedIndex >= 0)
-            {
-                ShowSelectedPage();
-            }
-        };
-        // Settings stays selected while one of its sub pages is open; choosing it again leads back.
-        navList.Tapped += (_, _) => ShowSelectedPage();
+        ConnectNavigation(navList, navBottom);
+        ConnectNavigation(navBottom, navList);
+        search.Source = FindAsync;
+        txtVersion.Text = Utils.GetVersionInfo();
 
         // Creating this view applies the saved theme, so it cannot wait for the settings page.
         _themeSettingView = new ThemeSettingView();
@@ -54,27 +68,6 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
 
         this.WhenActivated(disposables =>
         {
-            //servers
-            this.BindCommand(ViewModel, vm => vm.AddVmessServerCmd, v => v.menuAddVmessServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddVlessServerCmd, v => v.menuAddVlessServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddShadowsocksServerCmd, v => v.menuAddShadowsocksServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddSocksServerCmd, v => v.menuAddSocksServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddHttpServerCmd, v => v.menuAddHttpServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddTrojanServerCmd, v => v.menuAddTrojanServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddHysteria2ServerCmd, v => v.menuAddHysteria2Server).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddTuicServerCmd, v => v.menuAddTuicServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddWireguardServerCmd, v => v.menuAddWireguardServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddAnytlsServerCmd, v => v.menuAddAnytlsServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddNaiveServerCmd, v => v.menuAddNaiveServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddMasqueServerCmd, v => v.menuAddMasqueServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddCustomServerCmd, v => v.menuAddCustomServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddCustomOutboundServerCmd, v => v.menuAddCustomOutboundServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddPolicyGroupServerCmd, v => v.menuAddPolicyGroupServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddProxyChainServerCmd, v => v.menuAddProxyChainServer).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddServerViaClipboardCmd, v => v.menuAddServerViaClipboard).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddServerViaScanCmd, v => v.menuAddServerViaScan).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.AddServerViaImageCmd, v => v.menuAddServerViaImage).DisposeWith(disposables);
-
             this.WhenAnyValue(v => v.ViewModel!.ShowClashUI)
                 .ObserveOn(RxSchedulers.MainThreadScheduler)
                 .Subscribe(show =>
@@ -171,10 +164,6 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                 HotkeyManager.Instance.Init(_config, OnHotkeyHandler);
             }
         }
-        else
-        {
-            menuAddServerViaScan.IsVisible = false;
-        }
 
         if (_config.UiItem.AutoHideStartup && Utils.IsWindows())
         {
@@ -266,9 +255,8 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                     await ScanScreenTaskAsync();
                     break;
 
-                case >= Key.D1 and <= Key.D6:
-                    navList.SelectedIndex = e.Key - Key.D1;
-                    ShowSelectedPage();
+                case >= Key.D1 and <= Key.D8:
+                    SelectPage((EPage)(e.Key - Key.D1));
                     break;
             }
         }
@@ -452,15 +440,125 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             return;
         }
 
-        pageContent.Content = navList.SelectedIndex switch
+        pageContent.Content = CurrentPage switch
         {
-            1 => GetServersPage(ViewModel),
-            2 => GetSubscriptionsPage(ViewModel),
-            3 => GetRulesPage(ViewModel),
-            4 => _msgView ??= new MsgView { DataContext = ViewModel.MsgViewModel },
-            5 => GetSettingsPage(ViewModel),
+            EPage.Servers => GetServersPage(ViewModel),
+            EPage.AddConfig => _addConfigView ??= new AddConfigView { DataContext = ViewModel },
+            EPage.Subscriptions => GetSubscriptionsPage(ViewModel),
+            EPage.Rules => GetRulesPage(ViewModel),
+            EPage.Logs => _msgView ??= new MsgView { DataContext = ViewModel.MsgViewModel },
+            EPage.Tools => GetToolsPage(ViewModel),
+            EPage.Settings => GetSettingsPage(ViewModel),
             _ => GetHomePage(ViewModel),
         };
+    }
+
+    private EPage CurrentPage => navBottom.SelectedIndex >= 0
+        ? EPage.Tools + navBottom.SelectedIndex
+        : (EPage)Math.Max(0, navList.SelectedIndex);
+
+    private void SelectPage(EPage page)
+    {
+        if (page >= EPage.Tools)
+        {
+            navBottom.SelectedIndex = page - EPage.Tools;
+        }
+        else
+        {
+            navList.SelectedIndex = (int)page;
+        }
+        ShowSelectedPage();
+    }
+
+    /// <summary>
+    /// The sidebar consists of two lists of which only one has a selection.
+    /// </summary>
+    private void ConnectNavigation(ListBox list, ListBox other)
+    {
+        list.SelectionChanged += (_, _) =>
+        {
+            if (list.SelectedIndex >= 0)
+            {
+                other.SelectedIndex = -1;
+                ShowSelectedPage();
+            }
+        };
+        // An entry stays selected while one of its sub pages is open; choosing it again leads back.
+        list.Tapped += (_, _) => ShowSelectedPage();
+    }
+
+    private async Task<List<SearchResult>> FindAsync(string text)
+    {
+        if (ViewModel is not { } main)
+        {
+            return [];
+        }
+
+        var pages = new (EPage Page, string Title, string Icon)[]
+        {
+            (EPage.Home, ResUI.GbNavHome, "IconHome"),
+            (EPage.Servers, ResUI.GbNavServers, "IconServers"),
+            (EPage.AddConfig, ResUI.GbNavAdd, "IconPlus"),
+            (EPage.Subscriptions, ResUI.GbNavSubscriptions, "IconSubscriptions"),
+            (EPage.Rules, ResUI.GbNavRules, "IconRules"),
+            (EPage.Logs, ResUI.GbNavLogs, "IconLogs"),
+            (EPage.Tools, ResUI.GbTools, "IconTools"),
+            (EPage.Settings, ResUI.GbNavSettings, "IconSettings"),
+        };
+        var results = pages
+            .Where(t => t.Title.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+            .Select(t => new SearchResult(t.Title, ResUI.GbKeyPages, GetIcon(t.Icon), () => SelectPage(t.Page)))
+            .ToList();
+
+        var servers = await ConfigDbQuery.ProfileModels(string.Empty, text) ?? [];
+        results.AddRange(servers.Take(MaxServerResults)
+            .Select(t => new SearchResult(t.Remarks, $"{t.ConfigType} · {t.Address}", GetIcon("IconServers"), () => ShowServer(main, t))));
+
+        var rules = await ConfigDbQuery.RoutingItems() ?? [];
+        results.AddRange(rules
+            .Where(t => $"{t.Remarks} {t.RuleSet}".Contains(text, StringComparison.CurrentCultureIgnoreCase))
+            .Take(MaxRuleResults)
+            .Select(t => new SearchResult(t.Remarks, ResUI.GbNavRules, GetIcon("IconRules"), () => ShowRuleSet(t.Id))));
+        return results;
+    }
+
+    private Geometry? GetIcon(string key)
+    {
+        return this.TryFindResource(key, out var icon) ? icon as Geometry : null;
+    }
+
+    private async void ShowServer(MainWindowViewModel main, ProfileItemModel server)
+    {
+        try
+        {
+            SelectPage(EPage.Servers);
+            var profiles = main.ProfilesViewModel;
+            // The server can belong to any group.
+            profiles.SelectedSub = profiles.SubItems.FirstOrDefault() ?? profiles.SelectedSub;
+            profiles.ServerFilter = server.Remarks.IsNullOrEmpty() ? server.Address : server.Remarks;
+            await profiles.RefreshServers();
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("MainWindow", ex);
+        }
+    }
+
+    private async void ShowRuleSet(string id)
+    {
+        try
+        {
+            SelectPage(EPage.Rules);
+            if (_rulesView?.ViewModel is { } rules)
+            {
+                await rules.RefreshRoutingItems();
+                rules.SelectedSource = rules.RoutingItems.FirstOrDefault(t => t.Id == id) ?? rules.SelectedSource;
+            }
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("MainWindow", ex);
+        }
     }
 
     private Control GetHomePage(MainWindowViewModel main)
@@ -468,9 +566,18 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         if (_homeView is null)
         {
             var view = new HomeView { DataContext = main.HomeViewModel };
-            view.btnServer.Click += (_, _) => navList.SelectedIndex = 1;
-            view.btnAllServers.Click += (_, _) => navList.SelectedIndex = 1;
-            view.btnImport.Click += (_, _) => btnAddConfig.Flyout?.ShowAt(view.btnImport);
+            view.btnServer.Click += (_, _) => SelectPage(EPage.Servers);
+            view.btnAllServers.Click += (_, _) => SelectPage(EPage.Servers);
+            view.btnImport.Click += (_, _) => SelectPage(EPage.AddConfig);
+            view.btnScanQr.Command = main.AddServerViaScanCmd;
+            view.btnScanQr.IsVisible = Utils.IsWindows();
+            view.btnClipboard.Command = main.AddServerViaClipboardCmd;
+            view.btnScanner.Click += (_, _) =>
+            {
+                SelectPage(EPage.Tools);
+                _toolsView?.ShowScanner();
+            };
+            view.btnTestAll.Command = main.ProfilesViewModel.FastRealPingCmd;
             _homeView = view;
         }
         return _homeView;
@@ -481,7 +588,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         if (_profilesView is null)
         {
             var view = new ProfilesView { DataContext = main.ProfilesViewModel };
-            view.btnImport.Click += (_, _) => btnAddConfig.Flyout?.ShowAt(view.btnImport);
+            view.btnImport.Click += (_, _) => SelectPage(EPage.AddConfig);
             _profilesView = view;
         }
         return _profilesView;
@@ -524,7 +631,6 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             _settingsView = new SettingsView { DataContext = main };
             _settingsView.conTheme.Content = _themeSettingView;
             _settingsView.btnExit.Click += BtnExit_Click;
-            _settingsView.btnTools.Click += (_, _) => pageContent.Content = GetToolsPage(main);
             _settingsView.btnProxies.Click += (_, _) => pageContent.Content = GetProxiesPage(main);
             _settingsView.btnConnections.Click += (_, _) => pageContent.Content = GetConnectionsPage(main);
         }
@@ -533,12 +639,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
 
     private Control GetToolsPage(MainWindowViewModel main)
     {
-        if (_toolsView is null)
-        {
-            _toolsView = new ToolsView { DataContext = main.ToolsViewModel };
-            _toolsView.btnBack.Click += (_, _) => ShowSelectedPage();
-        }
-        return _toolsView;
+        return _toolsView ??= new ToolsView { DataContext = main.ToolsViewModel };
     }
 
     private Control GetProxiesPage(MainWindowViewModel main)

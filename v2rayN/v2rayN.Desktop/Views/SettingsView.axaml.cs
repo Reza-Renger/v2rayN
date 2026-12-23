@@ -12,6 +12,9 @@ public partial class SettingsView : ReactiveUserControl<MainWindowViewModel>
     {
         InitializeComponent();
 
+        btnTunOptions.Click += (_, _) => OptionSettingWindow.StartTab = OptionSettingWindow.TabTun;
+        btnProxyOptions.Click += (_, _) => OptionSettingWindow.StartTab = OptionSettingWindow.TabSystemProxy;
+        btnAppOptions.Click += (_, _) => OptionSettingWindow.StartTab = OptionSettingWindow.TabApp;
         btnUwp.Click += (_, _) => ProcUtils.StartUwpLoopbackTool();
         btnCheckUpdate.Click += BtnCheckUpdate_Click;
         btnBackup.Click += BtnBackup_Click;

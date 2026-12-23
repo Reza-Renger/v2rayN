@@ -12,6 +12,10 @@ public partial class MessageBoxDialog : Window
     public MessageBoxDialog(string caption, string message)
     {
         InitializeComponent();
+        if (Content is Control content)
+        {
+            content.FlowDirection = Rtl.Flow;
+        }
 
         if (Design.IsDesignMode)
         {

@@ -73,10 +73,16 @@ public partial class RulesView : ReactiveUserControl<RoutingSettingViewModel>
         RowMenu.Open(lstRoutings, sender);
     }
 
-    private async void MenuEdit_Click(object? sender, RoutedEventArgs e)
+    private async void BtnEdit_Click(object? sender, RoutedEventArgs e)
     {
         if (ViewModel != null)
         {
+            // The menu entry works on the selection, the button on its own row.
+            if (sender is Button { DataContext: RoutingItemModel item })
+            {
+                lstRoutings.SelectedItems?.Clear();
+                lstRoutings.SelectedItem = item;
+            }
             await ViewModel.RoutingAdvancedEditAsync(false);
         }
     }

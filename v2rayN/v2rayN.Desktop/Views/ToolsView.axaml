@@ -7,30 +7,37 @@
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:ToolsViewModel">
-    <ScrollViewer>
+    <ScrollViewer x:Name="scroller">
         <StackPanel
-            MaxWidth="640"
-            Margin="24,16,24,32"
-            Spacing="16">
-            <StackPanel
-                Orientation="Horizontal"
-                Spacing="8"
-                DockPanel.Dock="Top">
-                <Button
-                    x:Name="btnBack"
-                    Classes="icon"
-                    ToolTip.Tip="{x:Static resx:ResUI.GbNavSettings}"
-                    AutomationProperties.Name="{x:Static resx:ResUI.GbNavSettings}">
-                    <controls:LineIcon Data="{StaticResource IconChevronLeft}" />
-                </Button>
-                <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbTools}" />
-            </StackPanel>
-            <Border Classes="card">
-                <StackPanel Spacing="12">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbSpeedTitle}" />
+            MaxWidth="1000"
+            Margin="24,20,24,24"
+            Spacing="6">
+            <TextBlock
+                Classes="title"
+                Margin="0,0,0,10"
+                Text="{x:Static resx:ResUI.GbTools}" />
+            <Expander
+                x:Name="expSpeed"
+                IsExpanded="True"
+                AutomationProperties.Name="{x:Static resx:ResUI.GbSpeedTitle}"
+                Theme="{StaticResource DsCardExpander}">
+                <Expander.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource IconBolt}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="18,0,0,0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbSpeedTitle}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbSpeedDesc}" />
+                        </StackPanel>
                     </Grid>
-                    <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbSpeedDesc}" />
+                </Expander.Header>
+                <StackPanel Margin="14,10" Spacing="12">
                     <WrapPanel>
                         <Button
                             x:Name="btnSpeedActive"
@@ -53,15 +60,33 @@
                     </WrapPanel>
                     <TextBlock Text="{Binding SpeedStatus}" TextWrapping="Wrap" />
                 </StackPanel>
-            </Border>
-            <Border Classes="card">
-                <StackPanel Spacing="12">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbFailoverTitle}" />
-                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding FailoverEnabled}" />
+            </Expander>
+            <Expander
+                x:Name="expFailover"
+                AutomationProperties.Name="{x:Static resx:ResUI.GbFailoverTitle}"
+                Theme="{StaticResource DsCardExpander}">
+                <Expander.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource IconRefresh}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="18,0,0,0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbFailoverTitle}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbFailoverDesc}" />
+                        </StackPanel>
                     </Grid>
-                    <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbFailoverDesc}" />
+                </Expander.Header>
+                <StackPanel Margin="14,10" Spacing="12">
                     <StackPanel>
+                        <Grid MinHeight="44" ColumnDefinitions="*,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbEnabled}" />
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding FailoverEnabled}" />
+                        </Grid>
                         <Grid MinHeight="44" ColumnDefinitions="*,Auto">
                             <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbFailoverInterval}" />
                             <NumericUpDown
@@ -90,13 +115,28 @@
                         HorizontalAlignment="Right"
                         Content="{x:Static resx:ResUI.GbFailoverSave}" />
                 </StackPanel>
-            </Border>
-            <Border Classes="card">
-                <StackPanel Spacing="12">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbScanTitle}" />
+            </Expander>
+            <Expander
+                x:Name="expScan"
+                AutomationProperties.Name="{x:Static resx:ResUI.GbScanTitle}"
+                Theme="{StaticResource DsCardExpander}">
+                <Expander.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource IconGlobe}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="18,0,0,0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbScanTitle}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbScanDesc}" />
+                        </StackPanel>
                     </Grid>
-                    <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbScanDesc}" />
+                </Expander.Header>
+                <StackPanel Margin="14,10" Spacing="12">
                     <TextBlock Text="{x:Static resx:ResUI.GbScanRanges}" />
                     <TextBox
                         Height="140"
@@ -108,6 +148,7 @@
                             <TextBox
                                 Grid.Column="1"
                                 Width="260"
+                                FlowDirection="LeftToRight"
                                 Text="{Binding ScanHost}" />
                         </Grid>
                         <Grid MinHeight="44" ColumnDefinitions="*,Auto">
@@ -175,7 +216,7 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </StackPanel>
-            </Border>
+            </Expander>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

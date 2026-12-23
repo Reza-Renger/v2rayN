@@ -8,16 +8,16 @@
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:SubSettingViewModel">
-    <DockPanel MaxWidth="920" Margin="24,16,24,24">
+    <DockPanel MaxWidth="1240" Margin="24,20,24,20">
         <Grid
-            Margin="0,0,0,16"
-            ColumnDefinitions="Auto,*,Auto"
+            Margin="0,0,0,14"
+            ColumnDefinitions="*,Auto"
             DockPanel.Dock="Top">
             <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbNavSubscriptions}" />
             <StackPanel
-                Grid.Column="2"
+                Grid.Column="1"
                 Orientation="Horizontal"
-                Spacing="4">
+                Spacing="8">
                 <Button
                     Classes="icon"
                     ToolTip.Tip="{x:Static resx:ResUI.GbMore}"
@@ -36,7 +36,6 @@
                 </Button>
                 <Button
                     x:Name="btnUpdate"
-                    Margin="4,0"
                     Content="{x:Static resx:ResUI.GbUpdate}"
                     ToolTip.Tip="{x:Static resx:ResUI.GbUpdateTip}" />
                 <Button
@@ -83,13 +82,10 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="entities:SubItem">
                             <Grid Background="Transparent" ColumnDefinitions="Auto,*,Auto,Auto">
-                                <controls:LineIcon
-                                    Margin="4,0"
-                                    Foreground="{DynamicResource DsTertiaryBrush}"
-                                    Data="{StaticResource IconSubscriptions}" />
+                                <controls:LineIcon Foreground="{DynamicResource DsTertiaryBrush}" Data="{StaticResource IconSubscriptions}" />
                                 <StackPanel
                                     Grid.Column="1"
-                                    Margin="10,0,16,0"
+                                    Margin="12,0,16,0"
                                     VerticalAlignment="Center"
                                     Spacing="2">
                                     <TextBlock Text="{Binding Remarks}" TextTrimming="CharacterEllipsis" />
@@ -106,14 +102,26 @@
                                     IsVisible="{Binding !Enabled}">
                                     <TextBlock Text="{x:Static resx:ResUI.GbDisabled}" />
                                 </Border>
-                                <Button
+                                <StackPanel
                                     Grid.Column="3"
-                                    Click="BtnMore_Click"
-                                    Classes="icon"
-                                    ToolTip.Tip="{x:Static resx:ResUI.GbMore}"
-                                    AutomationProperties.Name="{x:Static resx:ResUI.GbMore}">
-                                    <controls:LineIcon Data="{StaticResource IconMore}" />
-                                </Button>
+                                    HorizontalAlignment="Right"
+                                    Classes="actions"
+                                    Orientation="Horizontal">
+                                    <Button
+                                        Click="BtnEdit_Click"
+                                        Classes="icon"
+                                        ToolTip.Tip="{x:Static resx:ResUI.menuSubEdit}"
+                                        AutomationProperties.Name="{x:Static resx:ResUI.menuSubEdit}">
+                                        <controls:LineIcon Data="{StaticResource IconEdit}" />
+                                    </Button>
+                                    <Button
+                                        Click="BtnMore_Click"
+                                        Classes="icon"
+                                        ToolTip.Tip="{x:Static resx:ResUI.GbMore}"
+                                        AutomationProperties.Name="{x:Static resx:ResUI.GbMore}">
+                                        <controls:LineIcon Data="{StaticResource IconMore}" />
+                                    </Button>
+                                </StackPanel>
                             </Grid>
                         </DataTemplate>
                     </ListBox.ItemTemplate>

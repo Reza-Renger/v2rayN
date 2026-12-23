@@ -33,7 +33,7 @@
                 </StackPanel>
             </Grid>
         </Border>
-        <TabControl>
+        <TabControl x:Name="tabOptions">
             <TabItem Header="{x:Static resx:ResUI.TbSettingsCore}">
                 <ScrollViewer>
                     <StackPanel Margin="0,0,14,0" Spacing="16">

@@ -8,20 +8,17 @@
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:RoutingSettingViewModel">
-    <DockPanel MaxWidth="920" Margin="24,16,24,24">
+    <DockPanel MaxWidth="1240" Margin="24,20,24,20">
         <Grid
-            Margin="0,0,0,16"
-            ColumnDefinitions="Auto,*,Auto"
+            Margin="0,0,0,14"
+            ColumnDefinitions="*,Auto"
             DockPanel.Dock="Top">
             <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbNavRules}" />
             <StackPanel
-                Grid.Column="2"
+                Grid.Column="1"
                 Orientation="Horizontal"
-                Spacing="4">
-                <Button
-                    x:Name="btnImport"
-                    Classes="ghost"
-                    Content="{x:Static resx:ResUI.menuRoutingAdvancedImportRules}" />
+                Spacing="8">
+                <Button x:Name="btnImport" Content="{x:Static resx:ResUI.menuRoutingAdvancedImportRules}" />
                 <Button
                     x:Name="btnAdd"
                     Classes="primary"
@@ -71,7 +68,7 @@
                             x:Name="menuSetDefault"
                             Header="{x:Static resx:ResUI.menuRoutingAdvancedSetDefault}"
                             InputGesture="Enter" />
-                        <MenuItem Click="MenuEdit_Click" Header="{x:Static resx:ResUI.menuSubEdit}" />
+                        <MenuItem Click="BtnEdit_Click" Header="{x:Static resx:ResUI.menuSubEdit}" />
                         <MenuItem
                             x:Name="menuRemove"
                             Header="{x:Static resx:ResUI.menuRoutingAdvancedRemove}"
@@ -97,7 +94,7 @@
                             </Button>
                             <StackPanel
                                 Grid.Column="1"
-                                Margin="10,0,16,0"
+                                Margin="12,0,16,0"
                                 VerticalAlignment="Center"
                                 Spacing="2">
                                 <TextBlock
@@ -109,14 +106,26 @@
                                     TextTrimming="CharacterEllipsis"
                                     TextWrapping="NoWrap" />
                             </StackPanel>
-                            <Button
+                            <StackPanel
                                 Grid.Column="2"
-                                Click="BtnMore_Click"
-                                Classes="icon"
-                                ToolTip.Tip="{x:Static resx:ResUI.GbMore}"
-                                AutomationProperties.Name="{x:Static resx:ResUI.GbMore}">
-                                <controls:LineIcon Data="{StaticResource IconMore}" />
-                            </Button>
+                                HorizontalAlignment="Right"
+                                Classes="actions"
+                                Orientation="Horizontal">
+                                <Button
+                                    Click="BtnEdit_Click"
+                                    Classes="icon"
+                                    ToolTip.Tip="{x:Static resx:ResUI.menuSubEdit}"
+                                    AutomationProperties.Name="{x:Static resx:ResUI.menuSubEdit}">
+                                    <controls:LineIcon Data="{StaticResource IconEdit}" />
+                                </Button>
+                                <Button
+                                    Click="BtnMore_Click"
+                                    Classes="icon"
+                                    ToolTip.Tip="{x:Static resx:ResUI.GbMore}"
+                                    AutomationProperties.Name="{x:Static resx:ResUI.GbMore}">
+                                    <controls:LineIcon Data="{StaticResource IconMore}" />
+                                </Button>
+                            </StackPanel>
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>

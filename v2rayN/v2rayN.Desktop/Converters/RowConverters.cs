@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Avalonia.Data.Converters;
+using v2rayN.Desktop.Controls;
 
 namespace v2rayN.Desktop.Converters;
 
@@ -52,6 +53,9 @@ public static partial class RowText
     public static readonly FuncValueConverter<SubItem?, string?> Subscription = new(DescribeSubscription);
     public static readonly FuncValueConverter<RoutingItemModel?, string?> Rule = new(DescribeRule);
     public static readonly FuncValueConverter<RulesItemModel?, string?> RuleItem = new(DescribeRuleItem);
+    public static readonly FuncValueConverter<string?, string?> Upper = new(text => text?.ToUpper(CultureInfo.CurrentUICulture));
+    public static readonly FuncValueConverter<IReadOnlyList<double>?, string?> Mbps = new(values => TrafficChart.ToMbps(values is { Count: > 0 } ? values[values.Count - 1] : 0));
+    public static readonly FuncValueConverter<ProfileItemModel?, string?> Address = new(DescribeAddress);
     public static readonly FuncValueConverter<string?, string?> Speed = new(DescribeSpeed);
 
     /// <summary>
@@ -69,8 +73,12 @@ public static partial class RowText
         {
             return null;
         }
-        var address = item.Address.IsNullOrEmpty() ? null : item.Port > 0 ? $"{item.Address}:{item.Port}" : item.Address;
-        return Join(address, item.Network, item.StreamSecurity, item.SubRemarks);
+        return Join(DescribeAddress(item), item.Network, item.StreamSecurity, item.SubRemarks);
+    }
+
+    private static string? DescribeAddress(ProfileItemModel? item)
+    {
+        return item is null || item.Address.IsNullOrEmpty() ? null : item.Port > 0 ? $"{item.Address}:{item.Port}" : item.Address;
     }
 
     private static string? DescribeSubscription(SubItem? item)

@@ -2,9 +2,11 @@ namespace v2rayN.Desktop.Common;
 
 public static class AppThemes
 {
-    private const string Accent = "#3D70E6";
-    private const string AccentHover = "#4C7DEE";
-    private const string AccentPressed = "#3464D3";
+    private static readonly Dictionary<ThemeVariant, (string Accent, string Hover, string Pressed)> Accents = new()
+    {
+        [ThemeVariant.Light] = ("#0067C0", "#005BA8", "#004F93"),
+        [ThemeVariant.Dark] = ("#60CDFF", "#7AD6FF", "#4FBCEC"),
+    };
 
     public static readonly ThemeVariant Amoled = new(nameof(Amoled), ThemeVariant.Dark);
 
@@ -14,28 +16,28 @@ public static class AppThemes
     /// </summary>
     public static void ApplyPalette()
     {
-        foreach (var variant in new[] { ThemeVariant.Dark, ThemeVariant.Light })
+        foreach (var (variant, (accent, hover, pressed)) in Accents)
         {
             foreach (var name in new[] { "Primary", "Success" })
             {
-                Recolor($"SemiColor{name}", variant, Accent);
-                Recolor($"SemiColor{name}Pointerover", variant, AccentHover);
-                Recolor($"SemiColor{name}Active", variant, AccentPressed);
-                Recolor($"SemiColor{name}Light", variant, Accent);
-                Recolor($"SemiColor{name}LightPointerover", variant, Accent);
-                Recolor($"SemiColor{name}LightActive", variant, Accent);
+                Recolor($"SemiColor{name}", variant, accent);
+                Recolor($"SemiColor{name}Pointerover", variant, hover);
+                Recolor($"SemiColor{name}Active", variant, pressed);
+                Recolor($"SemiColor{name}Light", variant, accent);
+                Recolor($"SemiColor{name}LightPointerover", variant, accent);
+                Recolor($"SemiColor{name}LightActive", variant, accent);
             }
-            Recolor("SemiColorFocusBorder", variant, Accent);
-            Recolor("SemiColorLink", variant, Accent);
-            Recolor("SemiColorLinkPointerover", variant, AccentHover);
-            Recolor("SemiColorLinkActive", variant, AccentPressed);
+            Recolor("SemiColorFocusBorder", variant, accent);
+            Recolor("SemiColorLink", variant, accent);
+            Recolor("SemiColorLinkPointerover", variant, hover);
+            Recolor("SemiColorLinkActive", variant, pressed);
         }
 
-        Recolor("SemiColorBackground0", ThemeVariant.Dark, "#17181B");
-        Recolor("SemiColorBackground1", ThemeVariant.Dark, "#1F2124");
-        Recolor("SemiColorBackground2", ThemeVariant.Dark, "#1F2124");
-        Recolor("SemiColorBackground3", ThemeVariant.Dark, "#2A2C31");
-        Recolor("SemiColorBackground4", ThemeVariant.Dark, "#33363C");
+        Recolor("SemiColorBackground0", ThemeVariant.Dark, "#202020");
+        Recolor("SemiColorBackground1", ThemeVariant.Dark, "#2B2B2B");
+        Recolor("SemiColorBackground2", ThemeVariant.Dark, "#2B2B2B");
+        Recolor("SemiColorBackground3", ThemeVariant.Dark, "#353535");
+        Recolor("SemiColorBackground4", ThemeVariant.Dark, "#3C3C3C");
     }
 
     private static void Recolor(string key, ThemeVariant variant, string color)

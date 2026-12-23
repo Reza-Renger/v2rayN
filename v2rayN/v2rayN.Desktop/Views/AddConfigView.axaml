@@ -1,0 +1,194 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.AddConfigView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:v2rayN.Desktop.Controls"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:MainWindowViewModel">
+    <ScrollViewer>
+        <StackPanel
+            MaxWidth="1240"
+            Margin="24,20,12,24"
+            Spacing="12">
+            <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbNavAdd}" />
+            <UniformGrid Margin="0,4,0,0" Columns="3">
+                <Button
+                    x:Name="btnClipboard"
+                    Margin="0,0,12,0"
+                    VerticalAlignment="Stretch"
+                    Padding="16,14"
+                    Classes="tile"
+                    Command="{Binding AddServerViaClipboardCmd}">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="22"
+                            Height="22"
+                            Foreground="{DynamicResource DsAccentTextBrush}"
+                            Data="{StaticResource IconClipboard}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="14,0,0,0"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbFromClipboard}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbFromClipboardDesc}" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+                <Button
+                    x:Name="btnImage"
+                    Margin="0,0,12,0"
+                    VerticalAlignment="Stretch"
+                    Padding="16,14"
+                    Classes="tile"
+                    Command="{Binding AddServerViaImageCmd}">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="22"
+                            Height="22"
+                            Foreground="{DynamicResource DsAccentTextBrush}"
+                            Data="{StaticResource IconImage}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="14,0,0,0"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbFromImage}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbFromImageDesc}" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+                <Button
+                    x:Name="btnScan"
+                    Margin="0,0,12,0"
+                    VerticalAlignment="Stretch"
+                    Padding="16,14"
+                    Classes="tile"
+                    Command="{Binding AddServerViaScanCmd}"
+                    IsVisible="{Binding BlIsWindows}">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="22"
+                            Height="22"
+                            Foreground="{DynamicResource DsAccentTextBrush}"
+                            Data="{StaticResource IconScan}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="14,0,0,0"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbScanQr}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbScanQrDesc}" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+            </UniformGrid>
+            <TextBlock
+                Classes="heading"
+                Margin="0,16,0,0"
+                Text="{x:Static resx:ResUI.GbManual}" />
+            <UniformGrid Columns="4">
+                <Button
+                    x:Name="btnAddVless"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddVlessServerCmd}"
+                    Content="VLESS" />
+                <Button
+                    x:Name="btnAddVmess"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddVmessServerCmd}"
+                    Content="VMess" />
+                <Button
+                    x:Name="btnAddTrojan"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddTrojanServerCmd}"
+                    Content="Trojan" />
+                <Button
+                    x:Name="btnAddShadowsocks"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddShadowsocksServerCmd}"
+                    Content="Shadowsocks" />
+                <Button
+                    x:Name="btnAddHysteria2"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddHysteria2ServerCmd}"
+                    Content="Hysteria2" />
+                <Button
+                    x:Name="btnAddTuic"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddTuicServerCmd}"
+                    Content="TUIC" />
+                <Button
+                    x:Name="btnAddWireguard"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddWireguardServerCmd}"
+                    Content="WireGuard" />
+                <Button
+                    x:Name="btnAddMasque"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddMasqueServerCmd}"
+                    Content="MASQUE" />
+                <Button
+                    x:Name="btnAddAnytls"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddAnytlsServerCmd}"
+                    Content="AnyTLS" />
+                <Button
+                    x:Name="btnAddNaive"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddNaiveServerCmd}"
+                    Content="NaïveProxy" />
+                <Button
+                    x:Name="btnAddSocks"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddSocksServerCmd}"
+                    Content="SOCKS" />
+                <Button
+                    x:Name="btnAddHttp"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddHttpServerCmd}"
+                    Content="HTTP" />
+            </UniformGrid>
+            <TextBlock
+                Classes="heading"
+                Margin="0,4,0,0"
+                Text="{x:Static resx:ResUI.GbAddOther}" />
+            <UniformGrid Columns="4">
+                <Button
+                    x:Name="btnAddPolicyGroup"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddPolicyGroupServerCmd}"
+                    Content="{x:Static resx:ResUI.GbAddGroupServer}" />
+                <Button
+                    x:Name="btnAddProxyChain"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddProxyChainServerCmd}"
+                    Content="{x:Static resx:ResUI.GbAddChainServer}" />
+                <Button
+                    x:Name="btnAddCustom"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddCustomServerCmd}"
+                    Content="{x:Static resx:ResUI.GbAddCustom}" />
+                <Button
+                    x:Name="btnAddCustomOutbound"
+                    Margin="0,0,12,12"
+                    Classes="tile"
+                    Command="{Binding AddCustomOutboundServerCmd}"
+                    Content="{x:Static resx:ResUI.GbAddOutbound}" />
+            </UniformGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,59 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.GlobalSearch"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:v2rayN.Desktop.Controls"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:common="clr-namespace:v2rayN.Desktop.Common">
+    <Panel>
+        <TextBox x:Name="txtSearch" PlaceholderText="{x:Static resx:ResUI.GbSearchAll}">
+            <TextBox.InnerLeftContent>
+                <controls:LineIcon
+                    Width="16"
+                    Height="16"
+                    Data="{StaticResource IconSearch}" />
+            </TextBox.InnerLeftContent>
+        </TextBox>
+        <Popup
+            x:Name="popup"
+            IsLightDismissEnabled="True"
+            Placement="BottomEdgeAlignedLeft"
+            PlacementTarget="{Binding #txtSearch}"
+            VerticalOffset="4">
+            <Border
+                Width="400"
+                MaxHeight="420"
+                Classes="card list">
+                <Panel>
+                    <TextBlock
+                        x:Name="txtNone"
+                        Margin="14,10"
+                        Classes="muted"
+                        Text="{x:Static resx:ResUI.GbSearchNone}" />
+                    <ListBox
+                        x:Name="lstSearch"
+                        MaxHeight="410"
+                        Classes="rows compact">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="common:SearchResult">
+                                <Grid Background="Transparent" ColumnDefinitions="Auto,*">
+                                    <controls:LineIcon Data="{Binding Icon}" Foreground="{DynamicResource DsSecondaryBrush}" />
+                                    <StackPanel
+                                        Grid.Column="1"
+                                        Margin="12,2"
+                                        VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock
+                                            Classes="muted"
+                                            Text="{Binding Detail}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Panel>
+            </Border>
+        </Popup>
+    </Panel>
+</UserControl>

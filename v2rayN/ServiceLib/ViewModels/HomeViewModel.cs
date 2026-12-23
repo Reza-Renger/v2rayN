@@ -36,6 +36,7 @@ public partial class HomeViewModel : MyReactiveObject
     [Reactive] public partial string RoutingLine { get; set; }
     [Reactive] public partial string FooterLine { get; set; }
     [Reactive] public partial string CoreText { get; set; }
+    [Reactive] public partial string ModeText { get; set; }
     [Reactive] public partial bool ChainEnabled { get; set; }
     [Reactive] public partial string ChainEntryText { get; set; }
     [Reactive] public partial string ChainExitText { get; set; }
@@ -153,6 +154,11 @@ public partial class HomeViewModel : MyReactiveObject
             ChainEntryText = entry?.Remarks ?? ResUI.GbChainChoose;
             ChainExitText = exit?.Remarks ?? ResUI.GbChainChoose;
             ChainEntryCountry = CountryDetector.Detect(entry?.Remarks);
+            if (CoreText.IsNullOrEmpty() && exit is not null)
+            {
+                // The version is added once the core runs.
+                CoreText = AppManager.Instance.GetCoreType(exit, exit.ConfigType).ToString().Replace("_", "-");
+            }
         }
         catch (Exception ex)
         {
@@ -188,6 +194,19 @@ public partial class HomeViewModel : MyReactiveObject
         {
             await _main.SwitchServerAsync(indexId);
         }
+    }
+
+    /// <summary>
+    /// Switches to a server and connects, also when the user had disconnected before.
+    /// </summary>
+    public async Task ConnectToAsync(string? indexId)
+    {
+        if (indexId.IsNullOrEmpty() || indexId == _config?.IndexId)
+        {
+            return;
+        }
+        CoreManager.Instance.UserStopped = false;
+        await _main.SwitchServerAsync(indexId);
     }
 
     public async Task ToggleFavoriteAsync(string? indexId)
@@ -300,6 +319,7 @@ public partial class HomeViewModel : MyReactiveObject
     private void UpdateTexts()
     {
         var mode = GetModeText();
+        ModeText = mode;
         StatusLine = IsConnected ? $"{StateText} · {mode}" : StateText;
         DurationText = _connectedAt is { } start ? FormatDuration(DateTime.UtcNow - start) : "00:00:00";
         DetailLine = IsConnected ? string.Format(ResUI.GbUptime, DurationText, ExitIpText) : string.Empty;

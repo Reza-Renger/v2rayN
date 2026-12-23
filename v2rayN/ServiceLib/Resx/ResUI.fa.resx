@@ -2112,9 +2112,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbModeLocalOnly" xml:space="preserve">
     <value>فقط پروکسی محلی</value>
   </data>
-  <data name="GbQuickSwitchHint" xml:space="preserve">
-    <value>برای تعویض، روی سرور دابل‌کلیک کنید</value>
-  </data>
   <data name="GbScanTitle" xml:space="preserve">
     <value>اسکنر آی‌پی تمیز / CDN</value>
   </data>
@@ -2208,9 +2205,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbNavSettings" xml:space="preserve">
     <value>تنظیمات</value>
   </data>
-  <data name="GbAddConfig" xml:space="preserve">
-    <value>+ افزودن کانفیگ</value>
-  </data>
   <data name="GbManual" xml:space="preserve">
     <value>افزودن دستی</value>
   </data>
@@ -2228,21 +2222,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="GbAppearance" xml:space="preserve">
     <value>ظاهر</value>
-  </data>
-  <data name="GbGroupNetwork" xml:space="preserve">
-    <value>شبکه</value>
-  </data>
-  <data name="GbGroupApp" xml:space="preserve">
-    <value>برنامه</value>
-  </data>
-  <data name="GbGroupLinks" xml:space="preserve">
-    <value>پروژه‌های متن‌باز</value>
-  </data>
-  <data name="GbToolsRow" xml:space="preserve">
-    <value>ابزارها: اسکنر آی‌پی، تعویض خودکار، تست سرعت</value>
-  </data>
-  <data name="GbConnection" xml:space="preserve">
-    <value>اتصال</value>
   </data>
   <data name="GbDownload" xml:space="preserve">
     <value>دانلود</value>
@@ -2409,9 +2388,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbChainUnsupported" xml:space="preserve">
     <value>این دو سرور را نمی‌توان با هم در اتصال دو مرحله‌ای استفاده کرد.</value>
   </data>
-  <data name="GbSessionTotal" xml:space="preserve">
-    <value>این نشست</value>
-  </data>
   <data name="GbMoreOptions" xml:space="preserve">
     <value>گزینه‌های بیشتر</value>
   </data>
@@ -2420,5 +2396,131 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="GbCleanUp" xml:space="preserve">
     <value>پاک‌سازی</value>
+  </data>
+  <data name="GbNavAdd" xml:space="preserve">
+    <value>افزودن کانفیگ</value>
+  </data>
+  <data name="GbSearchAll" xml:space="preserve">
+    <value>جستجوی سرور، کانفیگ، قانون…</value>
+  </data>
+  <data name="GbSearchNone" xml:space="preserve">
+    <value>چیزی پیدا نشد</value>
+  </data>
+  <data name="GbKeyPages" xml:space="preserve">
+    <value>صفحه‌ها</value>
+  </data>
+  <data name="GbKeyImport" xml:space="preserve">
+    <value>وارد کردن</value>
+  </data>
+  <data name="GbScanQr" xml:space="preserve">
+    <value>اسکن کد QR</value>
+  </data>
+  <data name="GbScanQrDesc" xml:space="preserve">
+    <value>کد QR روی صفحه نمایش را می‌خواند</value>
+  </data>
+  <data name="GbFromClipboard" xml:space="preserve">
+    <value>وارد کردن از کلیپ‌بورد</value>
+  </data>
+  <data name="GbFromClipboardDesc" xml:space="preserve">
+    <value>لینک سرور، آدرس اشتراک یا JSON</value>
+  </data>
+  <data name="GbFromImage" xml:space="preserve">
+    <value>کد QR از عکس</value>
+  </data>
+  <data name="GbFromImageDesc" xml:space="preserve">
+    <value>فایل عکسی را که کد QR دارد باز می‌کند</value>
+  </data>
+  <data name="GbAddOther" xml:space="preserve">
+    <value>گروه‌ها و کانفیگ سفارشی</value>
+  </data>
+  <data name="GbAddGroupServer" xml:space="preserve">
+    <value>گروه سرور</value>
+  </data>
+  <data name="GbAddChainServer" xml:space="preserve">
+    <value>زنجیره پروکسی</value>
+  </data>
+  <data name="GbAddCustom" xml:space="preserve">
+    <value>فایل کانفیگ سفارشی</value>
+  </data>
+  <data name="GbAddOutbound" xml:space="preserve">
+    <value>خروجی سفارشی</value>
+  </data>
+  <data name="GbActiveServer" xml:space="preserve">
+    <value>سرور فعال</value>
+  </data>
+  <data name="GbProtocol" xml:space="preserve">
+    <value>پروتکل</value>
+  </data>
+  <data name="GbUptimeLabel" xml:space="preserve">
+    <value>مدت اتصال</value>
+  </data>
+  <data name="GbTraffic" xml:space="preserve">
+    <value>ترافیک و سرعت</value>
+  </data>
+  <data name="GbModeSystemProxyDesc" xml:space="preserve">
+    <value>مرورگرها و برنامه‌هایی که از پروکسی ویندوز پیروی می‌کنند از VPN رد می‌شوند.</value>
+  </data>
+  <data name="GbModeTunDesc" xml:space="preserve">
+    <value>همه ترافیک این کامپیوتر از VPN رد می‌شود. دسترسی مدیر لازم است.</value>
+  </data>
+  <data name="GbModeLocalOnlyDesc" xml:space="preserve">
+    <value>فقط برنامه‌هایی که خودتان روی پورت محلی تنظیم کنید از VPN رد می‌شوند.</value>
+  </data>
+  <data name="GbIpScanner" xml:space="preserve">
+    <value>اسکنر IP کلودفلر</value>
+  </data>
+  <data name="GbTestAllPings" xml:space="preserve">
+    <value>تست پینگ همه</value>
+  </data>
+  <data name="GbRemoveDuplicates" xml:space="preserve">
+    <value>حذف تکراری‌ها</value>
+  </data>
+  <data name="GbAppearanceDesc" xml:space="preserve">
+    <value>تم، اندازه فونت و زبان</value>
+  </data>
+  <data name="GbSetCore" xml:space="preserve">
+    <value>هسته</value>
+  </data>
+  <data name="GbSetCoreDesc" xml:space="preserve">
+    <value>پورت‌ها، دسترسی LAN، ‏Fragment، ‏Mux و قالب کانفیگ</value>
+  </data>
+  <data name="GbSetDns" xml:space="preserve">
+    <value>DNS و مسیریابی</value>
+  </data>
+  <data name="GbSetDnsDesc" xml:space="preserve">
+    <value>سرورهای DNS، ‏FakeIP، مجموعه قوانین فعال و پیش‌تنظیم منطقه</value>
+  </data>
+  <data name="GbSetProxy" xml:space="preserve">
+    <value>TUN و پروکسی سیستم</value>
+  </data>
+  <data name="GbSetProxyDesc" xml:space="preserve">
+    <value>حالت اتصال، PAC، استثناها و تنظیمات کارت شبکه</value>
+  </data>
+  <data name="GbTunOptions" xml:space="preserve">
+    <value>تنظیمات TUN</value>
+  </data>
+  <data name="GbProxyOptions" xml:space="preserve">
+    <value>تنظیمات پروکسی سیستم</value>
+  </data>
+  <data name="GbAppOptions" xml:space="preserve">
+    <value>اجرا با ویندوز و رفتار برنامه</value>
+  </data>
+  <data name="GbSetApp" xml:space="preserve">
+    <value>برنامه و اجرا</value>
+  </data>
+  <data name="GbSetAppDesc" xml:space="preserve">
+    <value>اجرا با ویندوز، کلیدهای میانبر و به‌روزرسانی هسته‌ها</value>
+  </data>
+  <data name="GbSetBackup" xml:space="preserve">
+    <value>پشتیبان‌گیری</value>
+  </data>
+  <data name="GbSetBackupDesc" xml:space="preserve">
+    <value>ذخیره یا بازیابی همه تنظیمات، محلی یا با WebDAV</value>
+  </data>
+  <data name="GbSetAbout" xml:space="preserve">
+    <value>درباره</value>
+  </data>
+  <data name="GbSetAboutDesc" xml:space="preserve">
+    <value>وضعیت و پروژه‌های متن‌باز استفاده‌شده در gorbeNG</value>
   </data>
 </root>

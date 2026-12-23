@@ -10,68 +10,62 @@
     x:DataType="vms:MainWindowViewModel">
     <ScrollViewer>
         <StackPanel
-            MaxWidth="640"
-            Margin="24,16,24,32"
-            Spacing="8">
-            <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbNavSettings}" />
-            <TextBlock Classes="group" Text="{x:Static resx:ResUI.GbConnection}" />
-            <Border Classes="card list">
-                <StackPanel>
-                    <Grid
-                        MinHeight="52"
-                        Margin="14,0"
-                        ColumnDefinitions="*,Auto">
-                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbConnectionMode}" />
-                        <views:ModeSelector
+            MaxWidth="1000"
+            Margin="24,20,24,24"
+            Spacing="6">
+            <TextBlock
+                Classes="title"
+                Margin="0,0,0,10"
+                Text="{x:Static resx:ResUI.GbNavSettings}" />
+            <Expander
+                x:Name="expAppearance"
+                AutomationProperties.Name="{x:Static resx:ResUI.GbAppearance}"
+                Theme="{StaticResource DsCardExpander}">
+                <Expander.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource IconPalette}" />
+                        <StackPanel
                             Grid.Column="1"
-                            Width="340"
+                            Margin="18,0,0,0"
                             VerticalAlignment="Center"
-                            DataContext="{Binding StatusBarViewModel}" />
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbAppearance}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbAppearanceDesc}" />
+                        </StackPanel>
                     </Grid>
-                    <Grid
-                        MinHeight="52"
-                        Margin="14,0"
-                        ColumnDefinitions="*,Auto"
-                        IsVisible="{Binding StatusBarViewModel.BlSystemProxyPacVisible}">
-                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbUsePac}" />
-                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding StatusBarViewModel.UsePac}" />
-                    </Grid>
-                    <Grid
-                        MinHeight="52"
-                        Margin="14,0"
-                        ColumnDefinitions="*,Auto">
-                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuRouting}" />
-                        <ComboBox
-                            Grid.Column="1"
-                            Width="240"
-                            DisplayMemberBinding="{Binding Remarks, Converter={x:Static conv:RowText.ReadableName}}"
-                            ItemsSource="{Binding StatusBarViewModel.RoutingItems}"
-                            SelectedItem="{Binding StatusBarViewModel.SelectedRouting}" />
-                    </Grid>
-                    <Button x:Name="btnTools" Classes="row">
-                        <Grid ColumnDefinitions="*,Auto,Auto">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbToolsRow}" />
-                            <Panel Grid.Column="2">
-                                <controls:LineIcon
-                                    Width="16"
-                                    Height="16"
-                                    Foreground="{DynamicResource DsTertiaryBrush}"
-                                    Data="{StaticResource IconChevronRight}" />
-                            </Panel>
-                        </Grid>
-                    </Button>
-                </StackPanel>
-            </Border>
-            <TextBlock Classes="group" Text="{x:Static resx:ResUI.GbAppearance}" />
-            <Border Classes="card list">
+                </Expander.Header>
                 <StackPanel>
                     <ContentControl x:Name="conTheme" HorizontalContentAlignment="Stretch" />
                 </StackPanel>
-            </Border>
-            <TextBlock Classes="group" Text="{x:Static resx:ResUI.GbGroupNetwork}" />
-            <Border Classes="card list">
+            </Expander>
+            <Expander
+                x:Name="expCore"
+                AutomationProperties.Name="{x:Static resx:ResUI.GbSetCore}"
+                Theme="{StaticResource DsCardExpander}">
+                <Expander.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource IconCore}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="18,0,0,0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbSetCore}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbSetCoreDesc}" />
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
                 <StackPanel>
-                    <Button x:Name="btnOptions" Command="{Binding OptionSettingCmd}" Classes="row">
+                    <Button
+                        x:Name="btnOptions"
+                        Command="{Binding OptionSettingCmd}"
+                        Classes="row">
                         <Grid ColumnDefinitions="*,Auto,Auto">
                             <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuOptionSetting}" />
                             <Panel Grid.Column="2">
@@ -83,19 +77,10 @@
                             </Panel>
                         </Grid>
                     </Button>
-                    <Button x:Name="btnDns" Command="{Binding DNSSettingCmd}" Classes="row">
-                        <Grid ColumnDefinitions="*,Auto,Auto">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuDNSSetting}" />
-                            <Panel Grid.Column="2">
-                                <controls:LineIcon
-                                    Width="16"
-                                    Height="16"
-                                    Foreground="{DynamicResource DsTertiaryBrush}"
-                                    Data="{StaticResource IconChevronRight}" />
-                            </Panel>
-                        </Grid>
-                    </Button>
-                    <Button x:Name="btnTemplates" Command="{Binding FullConfigTemplateCmd}" Classes="row">
+                    <Button
+                        x:Name="btnTemplates"
+                        Command="{Binding FullConfigTemplateCmd}"
+                        Classes="row">
                         <Grid ColumnDefinitions="*,Auto,Auto">
                             <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuFullConfigTemplate}" />
                             <Panel Grid.Column="2">
@@ -137,6 +122,166 @@
                             </Panel>
                         </Grid>
                     </Button>
+                    <Button Command="{Binding ClearServerStatisticsCmd}" Classes="row">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuClearServerStatistics}" />
+                            <Panel Grid.Column="2">
+                                <controls:LineIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="{DynamicResource DsTertiaryBrush}"
+                                    Data="{StaticResource IconChevronRight}" />
+                            </Panel>
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Expander>
+            <Expander
+                x:Name="expDns"
+                AutomationProperties.Name="{x:Static resx:ResUI.GbSetDns}"
+                Theme="{StaticResource DsCardExpander}">
+                <Expander.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource IconGlobe}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="18,0,0,0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbSetDns}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbSetDnsDesc}" />
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel>
+                    <Button
+                        x:Name="btnDns"
+                        Command="{Binding DNSSettingCmd}"
+                        Classes="row">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuDNSSetting}" />
+                            <Panel Grid.Column="2">
+                                <controls:LineIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="{DynamicResource DsTertiaryBrush}"
+                                    Data="{StaticResource IconChevronRight}" />
+                            </Panel>
+                        </Grid>
+                    </Button>
+                    <Grid
+                        MinHeight="52"
+                        Margin="14,0"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuRouting}" />
+                        <ComboBox
+                            Grid.Column="1"
+                            Width="240"
+                            DisplayMemberBinding="{Binding Remarks, Converter={x:Static conv:RowText.ReadableName}}"
+                            ItemsSource="{Binding StatusBarViewModel.RoutingItems}"
+                            SelectedItem="{Binding StatusBarViewModel.SelectedRouting}" />
+                    </Grid>
+                    <Grid
+                        MinHeight="52"
+                        Margin="14,0"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuRegionalPresets}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                            <Button
+                                Classes="small"
+                                VerticalAlignment="Center"
+                                Command="{Binding RegionalPresetIranCmd}"
+                                Content="{x:Static resx:ResUI.menuRegionalPresetsIran}" />
+                            <Button
+                                Classes="small"
+                                VerticalAlignment="Center"
+                                Command="{Binding RegionalPresetRussiaCmd}"
+                                Content="{x:Static resx:ResUI.menuRegionalPresetsRussia}" />
+                            <Button
+                                Classes="small"
+                                VerticalAlignment="Center"
+                                Command="{Binding RegionalPresetDefaultCmd}"
+                                Content="{x:Static resx:ResUI.menuRegionalPresetsDefault}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Expander>
+            <Expander
+                x:Name="expProxy"
+                AutomationProperties.Name="{x:Static resx:ResUI.GbSetProxy}"
+                Theme="{StaticResource DsCardExpander}">
+                <Expander.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource IconShield}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="18,0,0,0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbSetProxy}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbSetProxyDesc}" />
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel>
+                    <Grid
+                        MinHeight="52"
+                        Margin="14,0"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbConnectionMode}" />
+                        <views:ModeSelector
+                            Grid.Column="1"
+                            Width="420"
+                            VerticalAlignment="Center"
+                            DataContext="{Binding StatusBarViewModel}" />
+                    </Grid>
+                    <Grid
+                        MinHeight="52"
+                        Margin="14,0"
+                        ColumnDefinitions="*,Auto"
+                        IsVisible="{Binding StatusBarViewModel.BlSystemProxyPacVisible}">
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbUsePac}" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding StatusBarViewModel.UsePac}" />
+                    </Grid>
+                    <Button
+                        x:Name="btnTunOptions"
+                        Command="{Binding OptionSettingCmd}"
+                        Classes="row">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbTunOptions}" />
+                            <Panel Grid.Column="2">
+                                <controls:LineIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="{DynamicResource DsTertiaryBrush}"
+                                    Data="{StaticResource IconChevronRight}" />
+                            </Panel>
+                        </Grid>
+                    </Button>
+                    <Button
+                        x:Name="btnProxyOptions"
+                        Command="{Binding OptionSettingCmd}"
+                        Classes="row">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbProxyOptions}" />
+                            <Panel Grid.Column="2">
+                                <controls:LineIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="{DynamicResource DsTertiaryBrush}"
+                                    Data="{StaticResource IconChevronRight}" />
+                            </Panel>
+                        </Grid>
+                    </Button>
                     <Button
                         x:Name="btnUwp"
                         IsVisible="{Binding BlIsWindows}"
@@ -152,51 +297,35 @@
                             </Panel>
                         </Grid>
                     </Button>
-                    <Grid
-                        MinHeight="52"
-                        Margin="14,0"
-                        ColumnDefinitions="*,Auto">
-                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuRegionalPresets}" />
-                        <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Button
-                                Classes="ghost"
-                                Command="{Binding RegionalPresetIranCmd}"
-                                Content="{x:Static resx:ResUI.menuRegionalPresetsIran}" />
-                            <Button
-                                Classes="ghost"
-                                Command="{Binding RegionalPresetRussiaCmd}"
-                                Content="{x:Static resx:ResUI.menuRegionalPresetsRussia}" />
-                            <Button
-                                Classes="ghost"
-                                Command="{Binding RegionalPresetDefaultCmd}"
-                                Content="{x:Static resx:ResUI.menuRegionalPresetsDefault}" />
+                </StackPanel>
+            </Expander>
+            <Expander
+                x:Name="expApp"
+                AutomationProperties.Name="{x:Static resx:ResUI.GbSetApp}"
+                Theme="{StaticResource DsCardExpander}">
+                <Expander.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource IconApp}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="18,0,0,0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbSetApp}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbSetAppDesc}" />
                         </StackPanel>
                     </Grid>
-                </StackPanel>
-            </Border>
-            <TextBlock Classes="group" Text="{x:Static resx:ResUI.GbGroupApp}" />
-            <Border Classes="card list">
+                </Expander.Header>
                 <StackPanel>
-                    <Button x:Name="btnCheckUpdate" Classes="row">
+                    <Button
+                        x:Name="btnAppOptions"
+                        Command="{Binding OptionSettingCmd}"
+                        Classes="row">
                         <Grid ColumnDefinitions="*,Auto,Auto">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuCheckUpdate}" />
-                            <Ellipse
-                                Grid.Column="1"
-                                Margin="0,0,12,0"
-                                Classes="dot current"
-                                IsVisible="{Binding BlNewUpdate}" />
-                            <Panel Grid.Column="2">
-                                <controls:LineIcon
-                                    Width="16"
-                                    Height="16"
-                                    Foreground="{DynamicResource DsTertiaryBrush}"
-                                    Data="{StaticResource IconChevronRight}" />
-                            </Panel>
-                        </Grid>
-                    </Button>
-                    <Button x:Name="btnBackup" Classes="row">
-                        <Grid ColumnDefinitions="*,Auto,Auto">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuBackupAndRestore}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbAppOptions}" />
                             <Panel Grid.Column="2">
                                 <controls:LineIcon
                                     Width="16"
@@ -222,9 +351,14 @@
                             </Panel>
                         </Grid>
                     </Button>
-                    <Button Command="{Binding OpenTheFileLocationCmd}" Classes="row">
+                    <Button x:Name="btnCheckUpdate" Classes="row">
                         <Grid ColumnDefinitions="*,Auto,Auto">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuCheckUpdate}" />
+                            <Ellipse
+                                Grid.Column="1"
+                                Margin="0,0,12,0"
+                                Classes="dot current"
+                                IsVisible="{Binding BlNewUpdate}" />
                             <Panel Grid.Column="2">
                                 <controls:LineIcon
                                     Width="16"
@@ -234,9 +368,9 @@
                             </Panel>
                         </Grid>
                     </Button>
-                    <Button Command="{Binding ClearServerStatisticsCmd}" Classes="row">
+                    <Button Command="{Binding OpenTheFileLocationCmd}" Classes="row">
                         <Grid ColumnDefinitions="*,Auto,Auto">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuClearServerStatistics}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
                             <Panel Grid.Column="2">
                                 <controls:LineIcon
                                     Width="16"
@@ -274,17 +408,70 @@
                         </Grid>
                     </Button>
                 </StackPanel>
-            </Border>
-            <TextBlock Classes="group" Text="{x:Static resx:ResUI.GbGroupLinks}" />
-            <WrapPanel x:Name="panelLinks" />
-            <TextBlock
-                Margin="14,8,14,0"
-                Classes="caption"
-                Text="{Binding HomeViewModel.CoreText}" />
-            <TextBlock
-                Margin="14,0"
-                Classes="caption"
-                Text="{Binding HomeViewModel.FooterLine}" />
+            </Expander>
+            <Expander
+                x:Name="expBackup"
+                AutomationProperties.Name="{x:Static resx:ResUI.GbSetBackup}"
+                Theme="{StaticResource DsCardExpander}">
+                <Expander.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource IconSave}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="18,0,0,0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbSetBackup}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbSetBackupDesc}" />
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel>
+                    <Button x:Name="btnBackup" Classes="row">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuBackupAndRestore}" />
+                            <Panel Grid.Column="2">
+                                <controls:LineIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="{DynamicResource DsTertiaryBrush}"
+                                    Data="{StaticResource IconChevronRight}" />
+                            </Panel>
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Expander>
+            <Expander
+                x:Name="expAbout"
+                AutomationProperties.Name="{x:Static resx:ResUI.GbSetAbout}"
+                Theme="{StaticResource DsCardExpander}">
+                <Expander.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <controls:LineIcon
+                            Width="20"
+                            Height="20"
+                            Data="{StaticResource IconInfo}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="18,0,0,0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbSetAbout}" />
+                            <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbSetAboutDesc}" />
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel>
+                    <WrapPanel x:Name="panelLinks" />
+                    <TextBlock
+                        Margin="14,8,14,10"
+                        Classes="caption"
+                        Text="{Binding HomeViewModel.FooterLine}" />
+                </StackPanel>
+            </Expander>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

@@ -1,3 +1,5 @@
+using v2rayN.Desktop.Common;
+
 namespace v2rayN.Desktop.Base;
 
 public class WindowBase<TViewModel> : ReactiveWindow<TViewModel> where TViewModel : class
@@ -17,6 +19,17 @@ public class WindowBase<TViewModel> : ReactiveWindow<TViewModel> where TViewMode
     private void ReactiveWindowBase_Closed(object? sender, EventArgs e)
     {
         throw new NotImplementedException();
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+
+        // Only the content is mirrored, the window buttons stay where Windows has them.
+        if (change.Property == ContentProperty && Content is Control content)
+        {
+            content.FlowDirection = Rtl.Flow;
+        }
     }
 
     protected virtual void OnLoaded(object? sender, RoutedEventArgs e)

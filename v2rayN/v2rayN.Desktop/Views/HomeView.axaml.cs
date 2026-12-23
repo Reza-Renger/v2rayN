@@ -21,7 +21,15 @@ public partial class HomeView : ReactiveUserControl<HomeViewModel>
         {
             return;
         }
-        await RunAsync(vm => vm.SwitchServerAsync((lstQuick.SelectedItem as HomeServerItem)?.Profile.IndexId));
+        await RunAsync(vm => vm.ConnectToAsync((lstQuick.SelectedItem as HomeServerItem)?.Profile.IndexId));
+    }
+
+    private async void BtnUse_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: HomeServerItem item })
+        {
+            await RunAsync(vm => vm.ConnectToAsync(item.Profile.IndexId));
+        }
     }
 
     private async void BtnFavorite_Click(object? sender, RoutedEventArgs e)

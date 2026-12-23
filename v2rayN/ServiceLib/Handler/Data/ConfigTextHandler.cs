@@ -119,7 +119,7 @@ public static class ConfigTextHandler
         config.SubscriptionWorkflowItem ??= new();
 
         config.UiItem ??= new();
-        config.UiItem.CurrentTheme ??= nameof(ETheme.Dark);
+        config.UiItem.CurrentTheme ??= nameof(ETheme.Light);
         config.FailoverItem ??= new();
         config.ChainItem ??= new();
         config.UiItem.MainColumnItem ??= [];

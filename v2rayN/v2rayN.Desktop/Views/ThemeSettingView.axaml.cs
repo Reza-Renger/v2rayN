@@ -12,7 +12,7 @@ public partial class ThemeSettingView : ReactiveUserControl<ThemeSettingViewMode
         InitializeComponent();
         ViewModel = new ThemeSettingViewModel();
 
-        cmbCurrentTheme.ItemsSource = new List<string> { nameof(ETheme.Dark), nameof(ETheme.Amoled), nameof(ETheme.Light), nameof(ETheme.FollowSystem) };
+        cmbCurrentTheme.ItemsSource = new List<string> { nameof(ETheme.Light), nameof(ETheme.Dark), nameof(ETheme.Amoled), nameof(ETheme.FollowSystem) };
         cmbCurrentFontSize.ItemsSource = Enumerable.Range(Global.MinFontSize, Global.MinFontSizeCount).ToList();
         cmbCurrentLanguage.ItemsSource = Global.LanguageOptions;
 

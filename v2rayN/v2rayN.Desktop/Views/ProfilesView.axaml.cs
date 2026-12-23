@@ -66,7 +66,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
             this.BindCommand(ViewModel, vm => vm.SortServerResultCmd, v => v.menuSortServerResult).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.RemoveInvalidServerResultCmd, v => v.menuRemoveInvalidServerResult).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.RemoveInvalidServerResultCmd, v => v.menuAllRemoveInvalid).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.RemoveDuplicateServerCmd, v => v.menuAllRemoveDuplicate).DisposeWith(disposables);
+            this.BindCommand(ViewModel, vm => vm.RemoveDuplicateServerCmd, v => v.btnRemoveDuplicate).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.FastRealPingCmd, v => v.btnFastRealPing).DisposeWith(disposables);
 
             //servers export
@@ -294,7 +294,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
 
     private async void MenuSort_Click(object? sender, RoutedEventArgs e)
     {
-        if (ViewModel != null && sender is MenuItem { Tag: string column })
+        if (ViewModel != null && sender is Control { Tag: string column })
         {
             await ViewModel.SortServer(column);
         }
@@ -306,6 +306,44 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
         {
             await ViewModel.SetDefaultServer(item.IndexId);
         }
+    }
+
+    private async void BtnEdit_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel != null && SelectRow(sender))
+        {
+            await ViewModel.EditServerAsync();
+        }
+    }
+
+    private async void BtnShare_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel != null && SelectRow(sender))
+        {
+            await ViewModel.ShareServerAsync();
+        }
+    }
+
+    private async void BtnRemove_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel != null && SelectRow(sender))
+        {
+            await ViewModel.RemoveServerAsync();
+        }
+    }
+
+    /// <summary>
+    /// A button in a row means only that row, whatever else is selected.
+    /// </summary>
+    private bool SelectRow(object? sender)
+    {
+        if (sender is not Button { DataContext: ProfileItemModel item })
+        {
+            return false;
+        }
+        lstProfiles.SelectedItems?.Clear();
+        lstProfiles.SelectedItem = item;
+        return true;
     }
 
     private void BtnMore_Click(object? sender, RoutedEventArgs e)

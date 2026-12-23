@@ -97,7 +97,7 @@ jobs:
             [void]$shell.AppActivate($app.Id)
             [System.Windows.Forms.SendKeys]::SendWait("{F5}")
             Start-Sleep -Seconds 12
-            foreach ($page in 1..6) {
+            foreach ($page in 1..8) {
               [void]$shell.AppActivate($app.Id)
               Start-Sleep -Milliseconds 500
               [System.Windows.Forms.SendKeys]::SendWait("^$page")
@@ -128,15 +128,20 @@ jobs:
               Start-Sleep -Seconds 1
             }
             $dialogs = @(
-              @(6, 'btnOptions'), @(6, 'btnDns'), @(6, 'btnTemplates'), @(6, 'btnHotkeys'),
-              @(4, 'btnAdd'), @(3, 'btnAdd'), @(1, 'togChain'), @(2, 'lstProfiles')
+              @(8, 'btnOptions', 'expCore'), @(8, 'btnTemplates', 'expCore'), @(8, 'btnDns', 'expDns'),
+              @(8, 'btnTunOptions', 'expProxy'), @(8, 'btnHotkeys', 'expApp'), @(3, 'btnAddVless'),
+              @(5, 'btnAdd'), @(4, 'btnAdd'), @(1, 'togChain'), @(2, 'lstProfiles')
             )
             foreach ($dialog in $dialogs) {
-              $page, $id = $dialog
+              $page, $id, $card = $dialog
               try {
                 [void]$shell.AppActivate($app.Id)
                 [System.Windows.Forms.SendKeys]::SendWait("^$page")
                 Start-Sleep -Seconds 1
+                if ($card) {
+                  (Find-Control $card).GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
+                  Start-Sleep -Seconds 1
+                }
                 $control = Find-Control $id
                 if (-not $control) { throw 'control not found' }
                 switch ($id) {
@@ -176,6 +181,32 @@ jobs:
           }
           if ($after.ProxyEnable -ne 0) { throw 'The system proxy was left on after the app was killed' }
           if (Get-Process gorbeNG -ErrorAction SilentlyContinue) { throw 'A gorbeNG process is still running' }
+
+          # The other themes, one of them in Persian to show the right-to-left layout.
+          foreach ($look in @(@('Dark', 'en'), @('Amoled', 'fa'))) {
+            $theme, $language = $look
+            try {
+              $file = 'smoke/guiConfigs/guiNConfig.json'
+              $config = Get-Content $file -Raw | ConvertFrom-Json
+              $config.UiItem.CurrentTheme = $theme
+              $config.UiItem.CurrentLanguage = $language
+              $config | ConvertTo-Json -Depth 32 | Set-Content $file
+              $app = Start-Process smoke/gorbeNG.exe -WorkingDirectory smoke -PassThru
+              Start-Sleep -Seconds 20
+              foreach ($page in 1, 2, 8) {
+                [void]$shell.AppActivate($app.Id)
+                [System.Windows.Forms.SendKeys]::SendWait("^$page")
+                Start-Sleep -Seconds 2
+                $image = [System.Drawing.Bitmap]::new($area.Width, $area.Height)
+                [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
+                $image.Save("$PWD/smoke/screenshot-$theme-$page.png")
+              }
+              if ($app.HasExited) { Write-Host "::warning::gorbeNG exited with theme $theme" } else { Stop-Process -Id $app.Id -Force }
+              Start-Sleep -Seconds 8
+            } catch {
+              Write-Host "::warning::Theme ${theme}: $_"
+            }
+          }
 
       - name: Upload screenshots and logs
         if: always()

@@ -24,6 +24,13 @@ public partial class ToolsView : ReactiveUserControl<ToolsViewModel>
         });
     }
 
+    public void ShowScanner()
+    {
+        expScan.IsExpanded = true;
+        // The card has its full height only after the next layout.
+        Dispatcher.UIThread.Post(expScan.BringIntoView, DispatcherPriority.Background);
+    }
+
     private async Task RunAsync(Func<ToolsViewModel, Task> action)
     {
         try

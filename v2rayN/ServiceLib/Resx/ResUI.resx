@@ -2151,9 +2151,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbModeLocalOnly" xml:space="preserve">
     <value>Local Proxy Only</value>
   </data>
-  <data name="GbQuickSwitchHint" xml:space="preserve">
-    <value>Double-click a server to switch</value>
-  </data>
   <data name="GbScanTitle" xml:space="preserve">
     <value>Clean IP / CDN scanner</value>
   </data>
@@ -2247,9 +2244,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbNavSettings" xml:space="preserve">
     <value>Settings</value>
   </data>
-  <data name="GbAddConfig" xml:space="preserve">
-    <value>+ Add Config</value>
-  </data>
   <data name="GbManual" xml:space="preserve">
     <value>Add manually</value>
   </data>
@@ -2267,21 +2261,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="GbAppearance" xml:space="preserve">
     <value>Appearance</value>
-  </data>
-  <data name="GbGroupNetwork" xml:space="preserve">
-    <value>Network</value>
-  </data>
-  <data name="GbGroupApp" xml:space="preserve">
-    <value>Application</value>
-  </data>
-  <data name="GbGroupLinks" xml:space="preserve">
-    <value>Open-source projects</value>
-  </data>
-  <data name="GbToolsRow" xml:space="preserve">
-    <value>Tools: IP scanner, failover, speed test</value>
-  </data>
-  <data name="GbConnection" xml:space="preserve">
-    <value>Connection</value>
   </data>
   <data name="GbDownload" xml:space="preserve">
     <value>Download</value>
@@ -2448,9 +2427,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbChainUnsupported" xml:space="preserve">
     <value>These two servers cannot be used together in a two-stage connection.</value>
   </data>
-  <data name="GbSessionTotal" xml:space="preserve">
-    <value>This session</value>
-  </data>
   <data name="GbMoreOptions" xml:space="preserve">
     <value>More options</value>
   </data>
@@ -2459,5 +2435,131 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="GbCleanUp" xml:space="preserve">
     <value>Clean up</value>
+  </data>
+  <data name="GbNavAdd" xml:space="preserve">
+    <value>Add Config</value>
+  </data>
+  <data name="GbSearchAll" xml:space="preserve">
+    <value>Search servers, configs, rules...</value>
+  </data>
+  <data name="GbSearchNone" xml:space="preserve">
+    <value>Nothing found</value>
+  </data>
+  <data name="GbKeyPages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="GbKeyImport" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="GbScanQr" xml:space="preserve">
+    <value>Scan QR Code</value>
+  </data>
+  <data name="GbScanQrDesc" xml:space="preserve">
+    <value>Reads a QR code that is visible on the screen</value>
+  </data>
+  <data name="GbFromClipboard" xml:space="preserve">
+    <value>Import from Clipboard</value>
+  </data>
+  <data name="GbFromClipboardDesc" xml:space="preserve">
+    <value>Share links, subscription addresses or JSON</value>
+  </data>
+  <data name="GbFromImage" xml:space="preserve">
+    <value>QR Code from Image</value>
+  </data>
+  <data name="GbFromImageDesc" xml:space="preserve">
+    <value>Opens a picture file that contains a QR code</value>
+  </data>
+  <data name="GbAddOther" xml:space="preserve">
+    <value>Groups and custom configs</value>
+  </data>
+  <data name="GbAddGroupServer" xml:space="preserve">
+    <value>Server group</value>
+  </data>
+  <data name="GbAddChainServer" xml:space="preserve">
+    <value>Proxy chain</value>
+  </data>
+  <data name="GbAddCustom" xml:space="preserve">
+    <value>Custom config file</value>
+  </data>
+  <data name="GbAddOutbound" xml:space="preserve">
+    <value>Custom outbound</value>
+  </data>
+  <data name="GbActiveServer" xml:space="preserve">
+    <value>Active server</value>
+  </data>
+  <data name="GbProtocol" xml:space="preserve">
+    <value>Protocol</value>
+  </data>
+  <data name="GbUptimeLabel" xml:space="preserve">
+    <value>Uptime</value>
+  </data>
+  <data name="GbTraffic" xml:space="preserve">
+    <value>Traffic &amp; speed</value>
+  </data>
+  <data name="GbModeSystemProxyDesc" xml:space="preserve">
+    <value>Browsers and apps that follow the Windows proxy use the VPN.</value>
+  </data>
+  <data name="GbModeTunDesc" xml:space="preserve">
+    <value>All traffic of this computer uses the VPN. Needs administrator rights.</value>
+  </data>
+  <data name="GbModeLocalOnlyDesc" xml:space="preserve">
+    <value>Only apps that you point to the local port use the VPN.</value>
+  </data>
+  <data name="GbIpScanner" xml:space="preserve">
+    <value>Cloudflare IP Scanner</value>
+  </data>
+  <data name="GbTestAllPings" xml:space="preserve">
+    <value>Test All Pings</value>
+  </data>
+  <data name="GbRemoveDuplicates" xml:space="preserve">
+    <value>Remove duplicates</value>
+  </data>
+  <data name="GbAppearanceDesc" xml:space="preserve">
+    <value>Theme, font size and language</value>
+  </data>
+  <data name="GbSetCore" xml:space="preserve">
+    <value>Core</value>
+  </data>
+  <data name="GbSetCoreDesc" xml:space="preserve">
+    <value>Ports, LAN access, Fragment, Mux and config templates</value>
+  </data>
+  <data name="GbSetDns" xml:space="preserve">
+    <value>DNS and routing</value>
+  </data>
+  <data name="GbSetDnsDesc" xml:space="preserve">
+    <value>DNS servers, FakeIP, active rule set and regional presets</value>
+  </data>
+  <data name="GbSetProxy" xml:space="preserve">
+    <value>TUN and system proxy</value>
+  </data>
+  <data name="GbSetProxyDesc" xml:space="preserve">
+    <value>Connection mode, PAC, exceptions and adapter options</value>
+  </data>
+  <data name="GbTunOptions" xml:space="preserve">
+    <value>TUN options</value>
+  </data>
+  <data name="GbProxyOptions" xml:space="preserve">
+    <value>System proxy options</value>
+  </data>
+  <data name="GbAppOptions" xml:space="preserve">
+    <value>Startup and behavior</value>
+  </data>
+  <data name="GbSetApp" xml:space="preserve">
+    <value>App and startup</value>
+  </data>
+  <data name="GbSetAppDesc" xml:space="preserve">
+    <value>Start with Windows, hotkeys and core updates</value>
+  </data>
+  <data name="GbSetBackup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="GbSetBackupDesc" xml:space="preserve">
+    <value>Save or restore all settings, locally or over WebDAV</value>
+  </data>
+  <data name="GbSetAbout" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="GbSetAboutDesc" xml:space="preserve">
+    <value>Status and open-source projects used by gorbeNG</value>
   </data>
 </root>
