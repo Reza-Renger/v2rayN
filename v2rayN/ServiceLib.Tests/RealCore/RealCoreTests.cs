@@ -131,7 +131,9 @@ public class RealCoreTests
             }
 
             var broken = CreateReality(core, "b", "broken.example.com");
+            // Wrong on purpose: the message of the core has to reach the user.
             broken.PublicKey = "broken";
+            Console.WriteLine("The next core error is expected, this test checks that it is reported:");
             await StartAsync(config, CreateContext(config, core, null, broken, "[]"));
             await CoreManager.Instance.IsRunning.Should().BeFalse();
             await (CoreManager.Instance.LastError ?? string.Empty).StartsWith(ResUI.GbCoreExited.Split('{')[0]).Should().BeTrue();
@@ -200,7 +202,7 @@ public class RealCoreTests
     }
 
     /// <summary>
-    /// Without a fingerprint, as most subscriptions deliver it.
+    /// Without a fingerprint and an encryption value: the generated configuration has to work anyway.
     /// </summary>
     private static ProfileItem CreateReality(ECoreType core, string id, string address)
     {

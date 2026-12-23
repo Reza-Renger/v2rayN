@@ -75,7 +75,17 @@ jobs:
         env:
           GORBENG_TEST_CORES: ${{ github.workspace }}\out\gorbeNG\bin
         working-directory: v2rayN
-        run: dotnet run --project ./ServiceLib.Tests -c Release -- --treenode-filter "/*/*/RealCoreTests/*" --output Detailed
+        run: |
+          dotnet run --project ./ServiceLib.Tests -c Release -- --treenode-filter "/*/*/RealCoreTests/*" --output Detailed | Tee-Object -Variable lines
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            # Name the failed tests on the summary page; the end of the log also shows errors that are expected.
+            $lines | Select-String -Pattern '^\s*(\x1b\[[0-9;]*m)*failed ' -Context 0, 8 | ForEach-Object {
+              $text = (@($_.Line) + $_.Context.PostContext) -join '%0A' -replace '\x1b\[[0-9;]*m', ''
+              Write-Host "::error title=Real core test::$text"
+            }
+            exit $code
+          }
 
       - name: Start the app and take screenshots
         run: |

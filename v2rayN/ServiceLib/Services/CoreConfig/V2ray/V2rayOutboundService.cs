@@ -145,7 +145,8 @@ public partial class CoreConfigV2rayService
                         outboundSettings.port = _node.Port;
                         outboundSettings.id = _node.Password;
                         outboundSettings.email = Global.UserEMail;
-                        outboundSettings.encryption = protocolExtra.VlessEncryption;
+                        // Xray refuses the whole configuration without this value.
+                        outboundSettings.encryption = protocolExtra.VlessEncryption.NullIfEmpty() ?? Global.None;
 
                         if (protocolExtra.Flow.IsNullOrEmpty())
                         {
