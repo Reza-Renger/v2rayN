@@ -22,7 +22,6 @@
     <Application.Styles>
         <semi:SemiTheme />
         <semi:AvaloniaEditSemiTheme />
-        <StyleInclude Source="avares://Semi.Avalonia.DataGrid/Index.axaml" />
         <dialogHost:DialogHostStyles />
         <StyleInclude Source="DesignSystem/DesignSystem.axaml" />
     </Application.Styles>

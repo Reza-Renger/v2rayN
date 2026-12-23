@@ -3,264 +3,203 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:common="clr-namespace:v2rayN.Desktop.Common">
     <!--
-        Colour, shape and icon tokens. Emerald is reserved for connected and active states.
-        The second block of each theme maps the same colours to the names used by the base theme for text boxes,
-        selectors and menus, whose popups keep their original structure.
+        Colours, sizes and icons. Blue marks what can be used or is selected, green only an active connection.
+        The second block of each theme passes the same colours to the text boxes and menus of the base theme.
     -->
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-            <SolidColorBrush x:Key="DsWindowBrush" Color="#F7F8FA" />
+            <SolidColorBrush x:Key="DsWindowBrush" Color="#F4F5F7" />
             <SolidColorBrush x:Key="DsCardBrush" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="DsElevatedBrush" Color="#EFF1F4" />
-            <SolidColorBrush x:Key="DsHoverBrush" Color="#E3E6EB" />
-            <SolidColorBrush x:Key="DsBorderBrush" Color="#E3E6EA" />
-            <SolidColorBrush x:Key="DsBorderStrongBrush" Color="#C5CAD3" />
-            <SolidColorBrush x:Key="DsTextBrush" Color="#14171C" />
-            <SolidColorBrush x:Key="DsSecondaryBrush" Color="#565E6C" />
-            <SolidColorBrush x:Key="DsTertiaryBrush" Color="#6B7382" />
-            <SolidColorBrush x:Key="DsAccentBrush" Color="#059669" />
-            <SolidColorBrush x:Key="DsAccentSoftBrush" Color="#1F059669" />
-            <SolidColorBrush x:Key="DsWarnBrush" Color="#946200" />
-            <SolidColorBrush x:Key="DsWarnSoftBrush" Color="#1F946200" />
-            <SolidColorBrush x:Key="DsBadBrush" Color="#B93A2E" />
-            <SolidColorBrush x:Key="DsBadSoftBrush" Color="#1FB93A2E" />
-            <SolidColorBrush x:Key="DsPrimaryBrush" Color="#14171C" />
-            <SolidColorBrush x:Key="DsPrimaryHoverBrush" Color="#2E3440" />
-            <SolidColorBrush x:Key="DsOnPrimaryBrush" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="DsThumbBrush" Color="#C5CAD3" />
-            <SolidColorBrush x:Key="DsOverlayBrush" Color="#66000000" />
+            <SolidColorBrush x:Key="DsElevatedBrush" Color="#ECEDF1" />
+            <SolidColorBrush x:Key="DsHoverBrush" Color="#E4E6EB" />
+            <SolidColorBrush x:Key="DsPressedBrush" Color="#DADDE3" />
+            <SolidColorBrush x:Key="DsBorderBrush" Color="#E3E5EA" />
+            <SolidColorBrush x:Key="DsBorderStrongBrush" Color="#C3C7D0" />
+            <SolidColorBrush x:Key="DsTextBrush" Color="#1A1C20" />
+            <SolidColorBrush x:Key="DsSecondaryBrush" Color="#565B66" />
+            <SolidColorBrush x:Key="DsTertiaryBrush" Color="#6A707B" />
+            <SolidColorBrush x:Key="DsAccentBrush" Color="#2F62D9" />
+            <SolidColorBrush x:Key="DsAccentHoverBrush" Color="#2857C6" />
+            <SolidColorBrush x:Key="DsAccentPressedBrush" Color="#224CB0" />
+            <SolidColorBrush x:Key="DsAccentTextBrush" Color="#2857C6" />
+            <SolidColorBrush x:Key="DsAccentSoftBrush" Color="#142F62D9" />
+            <SolidColorBrush x:Key="DsOnAccentBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="DsGoodBrush" Color="#17804F" />
+            <SolidColorBrush x:Key="DsGoodSoftBrush" Color="#1417804F" />
+            <SolidColorBrush x:Key="DsWarnBrush" Color="#8A5A00" />
+            <SolidColorBrush x:Key="DsBadBrush" Color="#B3372C" />
+            <SolidColorBrush x:Key="DsBadSoftBrush" Color="#14B3372C" />
+            <SolidColorBrush x:Key="DsThumbBrush" Color="#C3C7D0" />
+            <SolidColorBrush x:Key="DsOverlayBrush" Color="#59000000" />
 
-            <SolidColorBrush x:Key="TextBoxDefaultBackground" Color="#F7F8FA" />
-            <SolidColorBrush x:Key="TextBoxPointeroverBackground" Color="#F7F8FA" />
-            <SolidColorBrush x:Key="TextBoxPressedBackground" Color="#F7F8FA" />
-            <SolidColorBrush x:Key="TextBoxDefaultBorderBrush" Color="#E3E6EA" />
-            <SolidColorBrush x:Key="TextBoxPointeroverBorderBrush" Color="#C5CAD3" />
-            <SolidColorBrush x:Key="TextBoxFocusBorderBrush" Color="#6B7382" />
-            <SolidColorBrush x:Key="TextBoxForeground" Color="#14171C" />
-            <SolidColorBrush x:Key="TextBoxPlaceholderForeground" Color="#6B7382" />
-            <SolidColorBrush x:Key="TextBoxInnerForeground" Color="#6B7382" />
-            <SolidColorBrush x:Key="TextBoxTextCaretBrush" Color="#14171C" />
-            <SolidColorBrush x:Key="TextBoxDisabledBackground" Color="#EFF1F4" />
-            <SolidColorBrush x:Key="TextBoxDisabledBorderBrush" Color="#E3E6EA" />
-            <SolidColorBrush x:Key="TextBoxDisabledForeground" Color="#6B7382" />
-            <SolidColorBrush x:Key="TextBoxSelectionBackground" Color="#C5CAD3" />
-            <SolidColorBrush x:Key="TextBoxSelectionForeground" Color="#14171C" />
-            <SolidColorBrush x:Key="ComboBoxSelectorBackground" Color="#F7F8FA" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBackground" Color="#F7F8FA" />
-            <SolidColorBrush x:Key="ComboBoxSelectorFocusBackground" Color="#F7F8FA" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPressedBackground" Color="#F7F8FA" />
-            <SolidColorBrush x:Key="ComboBoxSelectorDisabledBackground" Color="#EFF1F4" />
-            <SolidColorBrush x:Key="ComboBoxSelectorBorderBrush" Color="#E3E6EA" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBorderBrush" Color="#C5CAD3" />
-            <SolidColorBrush x:Key="ComboBoxSelectorFocusBorderBrush" Color="#6B7382" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPressedBorderBrush" Color="#6B7382" />
-            <SolidColorBrush x:Key="ComboBoxSelectorDisabledBorderBrush" Color="#E3E6EA" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPlaceHolderForeground" Color="#6B7382" />
-            <SolidColorBrush x:Key="ComboBoxIconDefaultForeground" Color="#6B7382" />
-            <SolidColorBrush x:Key="ComboBoxPopupBackground" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="ComboBoxPopupBorderBrush" Color="#E3E6EA" />
-            <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#14171C" />
-            <SolidColorBrush x:Key="ComboBoxItemPointeroverBackground" Color="#EFF1F4" />
-            <SolidColorBrush x:Key="ComboBoxItemFocusBackground" Color="#EFF1F4" />
-            <SolidColorBrush x:Key="ComboBoxItemPressedBackground" Color="#E3E6EB" />
-            <SolidColorBrush x:Key="ComboBoxItemSelectedBackground" Color="#EFF1F4" />
-            <SolidColorBrush x:Key="ComboBoxItemSelectedPointeroverBackground" Color="#E3E6EB" />
-            <SolidColorBrush x:Key="ComboBoxItemSelectedForeground" Color="#14171C" />
+            <SolidColorBrush x:Key="TextBoxDefaultBackground" Color="#ECEDF1" />
+            <SolidColorBrush x:Key="TextBoxPointeroverBackground" Color="#ECEDF1" />
+            <SolidColorBrush x:Key="TextBoxPressedBackground" Color="#ECEDF1" />
+            <SolidColorBrush x:Key="TextBoxDefaultBorderBrush" Color="#ECEDF1" />
+            <SolidColorBrush x:Key="TextBoxPointeroverBorderBrush" Color="#C3C7D0" />
+            <SolidColorBrush x:Key="TextBoxFocusBorderBrush" Color="#2F62D9" />
+            <SolidColorBrush x:Key="TextBoxForeground" Color="#1A1C20" />
+            <SolidColorBrush x:Key="TextBoxPlaceholderForeground" Color="#6A707B" />
+            <SolidColorBrush x:Key="TextBoxInnerForeground" Color="#6A707B" />
+            <SolidColorBrush x:Key="TextBoxTextCaretBrush" Color="#1A1C20" />
+            <SolidColorBrush x:Key="TextBoxDisabledBackground" Color="#ECEDF1" />
+            <SolidColorBrush x:Key="TextBoxDisabledBorderBrush" Color="#ECEDF1" />
+            <SolidColorBrush x:Key="TextBoxDisabledForeground" Color="#6A707B" />
+            <SolidColorBrush x:Key="TextBoxSelectionBackground" Color="#2F62D9" />
+            <SolidColorBrush x:Key="TextBoxSelectionForeground" Color="#FFFFFF" />
             <SolidColorBrush x:Key="MenuFlyoutBackground" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="MenuFlyoutBorderBrush" Color="#E3E6EA" />
-            <SolidColorBrush x:Key="MenuItemForeground" Color="#14171C" />
-            <SolidColorBrush x:Key="MenuItemPointeroverForeground" Color="#14171C" />
-            <SolidColorBrush x:Key="MenuItemPointeroverBackground" Color="#EFF1F4" />
-            <SolidColorBrush x:Key="MenuItemPressedBackground" Color="#E3E6EB" />
-            <SolidColorBrush x:Key="MenuItemSeparatorBackground" Color="#E3E6EA" />
-            <SolidColorBrush x:Key="MenuItemInputGestureTextForeground" Color="#6B7382" />
-            <SolidColorBrush x:Key="MenuItemExpandIconForeground" Color="#6B7382" />
+            <SolidColorBrush x:Key="MenuFlyoutBorderBrush" Color="#C3C7D0" />
+            <SolidColorBrush x:Key="MenuItemForeground" Color="#1A1C20" />
+            <SolidColorBrush x:Key="MenuItemPointeroverForeground" Color="#1A1C20" />
+            <SolidColorBrush x:Key="MenuItemPointeroverBackground" Color="#ECEDF1" />
+            <SolidColorBrush x:Key="MenuItemPressedBackground" Color="#E4E6EB" />
+            <SolidColorBrush x:Key="MenuItemSeparatorBackground" Color="#E3E5EA" />
+            <SolidColorBrush x:Key="MenuItemInputGestureTextForeground" Color="#6A707B" />
+            <SolidColorBrush x:Key="MenuItemExpandIconForeground" Color="#6A707B" />
             <SolidColorBrush x:Key="FlyoutBackground" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="FlyoutBorderBrush" Color="#E3E6EA" />
-            <SolidColorBrush x:Key="ToolTipBackground" Color="#EFF1F4" />
-            <SolidColorBrush x:Key="ToolTipForeground" Color="#14171C" />
-            <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#C5CAD3" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBackground" Color="#F7F8FA" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPointeroverBackground" Color="#EFF1F4" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPressedBackground" Color="#E3E6EB" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonForeground" Color="#6B7382" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBorderBrush" Color="#E3E6EA" />
-            <SolidColorBrush x:Key="TabItemLinePipeSelectedBackground" Color="#14171C" />
-            <SolidColorBrush x:Key="TabItemLineHeaderForeground" Color="#565E6C" />
-            <SolidColorBrush x:Key="CaptionButtonForeground" Color="#565E6C" />
-            <SolidColorBrush x:Key="CaptionButtonPointeroverBackground" Color="#EFF1F4" />
-            <SolidColorBrush x:Key="CaptionButtonPressedBackground" Color="#E3E6EB" />
+            <SolidColorBrush x:Key="FlyoutBorderBrush" Color="#C3C7D0" />
+            <SolidColorBrush x:Key="ToolTipBackground" Color="#E4E6EB" />
+            <SolidColorBrush x:Key="ToolTipForeground" Color="#1A1C20" />
+            <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#C3C7D0" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBackground" Color="#ECEDF1" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPointeroverBackground" Color="#E4E6EB" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPressedBackground" Color="#DADDE3" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonForeground" Color="#565B66" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBorderBrush" Color="#E3E5EA" />
+            <SolidColorBrush x:Key="CaptionButtonForeground" Color="#565B66" />
+            <SolidColorBrush x:Key="CaptionButtonPointeroverBackground" Color="#E4E6EB" />
+            <SolidColorBrush x:Key="CaptionButtonPressedBackground" Color="#DADDE3" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-            <SolidColorBrush x:Key="DsWindowBrush" Color="#0D0F12" />
-            <SolidColorBrush x:Key="DsCardBrush" Color="#14171C" />
-            <SolidColorBrush x:Key="DsElevatedBrush" Color="#1C2028" />
-            <SolidColorBrush x:Key="DsHoverBrush" Color="#262B35" />
-            <SolidColorBrush x:Key="DsBorderBrush" Color="#232832" />
-            <SolidColorBrush x:Key="DsBorderStrongBrush" Color="#343B48" />
-            <SolidColorBrush x:Key="DsTextBrush" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="DsSecondaryBrush" Color="#9CA3AF" />
-            <SolidColorBrush x:Key="DsTertiaryBrush" Color="#7C8594" />
-            <SolidColorBrush x:Key="DsAccentBrush" Color="#10B981" />
-            <SolidColorBrush x:Key="DsAccentSoftBrush" Color="#1F10B981" />
-            <SolidColorBrush x:Key="DsWarnBrush" Color="#D9A441" />
-            <SolidColorBrush x:Key="DsWarnSoftBrush" Color="#1FD9A441" />
-            <SolidColorBrush x:Key="DsBadBrush" Color="#E07A70" />
-            <SolidColorBrush x:Key="DsBadSoftBrush" Color="#1FE07A70" />
-            <SolidColorBrush x:Key="DsPrimaryBrush" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="DsPrimaryHoverBrush" Color="#DADDE2" />
-            <SolidColorBrush x:Key="DsOnPrimaryBrush" Color="#0D0F12" />
-            <SolidColorBrush x:Key="DsThumbBrush" Color="#343B48" />
-            <SolidColorBrush x:Key="DsOverlayBrush" Color="#99000000" />
+            <SolidColorBrush x:Key="DsWindowBrush" Color="#17181B" />
+            <SolidColorBrush x:Key="DsCardBrush" Color="#1F2124" />
+            <SolidColorBrush x:Key="DsElevatedBrush" Color="#2A2C31" />
+            <SolidColorBrush x:Key="DsHoverBrush" Color="#33363C" />
+            <SolidColorBrush x:Key="DsPressedBrush" Color="#3B3F46" />
+            <SolidColorBrush x:Key="DsBorderBrush" Color="#2C2F34" />
+            <SolidColorBrush x:Key="DsBorderStrongBrush" Color="#484C55" />
+            <SolidColorBrush x:Key="DsTextBrush" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="DsSecondaryBrush" Color="#ABB0BA" />
+            <SolidColorBrush x:Key="DsTertiaryBrush" Color="#8C929D" />
+            <SolidColorBrush x:Key="DsAccentBrush" Color="#3D70E6" />
+            <SolidColorBrush x:Key="DsAccentHoverBrush" Color="#4C7DEE" />
+            <SolidColorBrush x:Key="DsAccentPressedBrush" Color="#3464D3" />
+            <SolidColorBrush x:Key="DsAccentTextBrush" Color="#8FB1FF" />
+            <SolidColorBrush x:Key="DsAccentSoftBrush" Color="#244C7DEE" />
+            <SolidColorBrush x:Key="DsOnAccentBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="DsGoodBrush" Color="#57C98F" />
+            <SolidColorBrush x:Key="DsGoodSoftBrush" Color="#2057C98F" />
+            <SolidColorBrush x:Key="DsWarnBrush" Color="#E2B357" />
+            <SolidColorBrush x:Key="DsBadBrush" Color="#F08A82" />
+            <SolidColorBrush x:Key="DsBadSoftBrush" Color="#20F08A82" />
+            <SolidColorBrush x:Key="DsThumbBrush" Color="#484C55" />
+            <SolidColorBrush x:Key="DsOverlayBrush" Color="#8C000000" />
 
-            <SolidColorBrush x:Key="TextBoxDefaultBackground" Color="#0D0F12" />
-            <SolidColorBrush x:Key="TextBoxPointeroverBackground" Color="#0D0F12" />
-            <SolidColorBrush x:Key="TextBoxPressedBackground" Color="#0D0F12" />
-            <SolidColorBrush x:Key="TextBoxDefaultBorderBrush" Color="#232832" />
-            <SolidColorBrush x:Key="TextBoxPointeroverBorderBrush" Color="#343B48" />
-            <SolidColorBrush x:Key="TextBoxFocusBorderBrush" Color="#7C8594" />
-            <SolidColorBrush x:Key="TextBoxForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="TextBoxPlaceholderForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="TextBoxInnerForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="TextBoxTextCaretBrush" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="TextBoxDisabledBackground" Color="#1C2028" />
-            <SolidColorBrush x:Key="TextBoxDisabledBorderBrush" Color="#232832" />
-            <SolidColorBrush x:Key="TextBoxDisabledForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="TextBoxSelectionBackground" Color="#343B48" />
-            <SolidColorBrush x:Key="TextBoxSelectionForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="ComboBoxSelectorBackground" Color="#0D0F12" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBackground" Color="#0D0F12" />
-            <SolidColorBrush x:Key="ComboBoxSelectorFocusBackground" Color="#0D0F12" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPressedBackground" Color="#0D0F12" />
-            <SolidColorBrush x:Key="ComboBoxSelectorDisabledBackground" Color="#1C2028" />
-            <SolidColorBrush x:Key="ComboBoxSelectorBorderBrush" Color="#232832" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBorderBrush" Color="#343B48" />
-            <SolidColorBrush x:Key="ComboBoxSelectorFocusBorderBrush" Color="#7C8594" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPressedBorderBrush" Color="#7C8594" />
-            <SolidColorBrush x:Key="ComboBoxSelectorDisabledBorderBrush" Color="#232832" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPlaceHolderForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="ComboBoxIconDefaultForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="ComboBoxPopupBackground" Color="#14171C" />
-            <SolidColorBrush x:Key="ComboBoxPopupBorderBrush" Color="#232832" />
-            <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="ComboBoxItemPointeroverBackground" Color="#1C2028" />
-            <SolidColorBrush x:Key="ComboBoxItemFocusBackground" Color="#1C2028" />
-            <SolidColorBrush x:Key="ComboBoxItemPressedBackground" Color="#262B35" />
-            <SolidColorBrush x:Key="ComboBoxItemSelectedBackground" Color="#1C2028" />
-            <SolidColorBrush x:Key="ComboBoxItemSelectedPointeroverBackground" Color="#262B35" />
-            <SolidColorBrush x:Key="ComboBoxItemSelectedForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="MenuFlyoutBackground" Color="#14171C" />
-            <SolidColorBrush x:Key="MenuFlyoutBorderBrush" Color="#232832" />
-            <SolidColorBrush x:Key="MenuItemForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="MenuItemPointeroverForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="MenuItemPointeroverBackground" Color="#1C2028" />
-            <SolidColorBrush x:Key="MenuItemPressedBackground" Color="#262B35" />
-            <SolidColorBrush x:Key="MenuItemSeparatorBackground" Color="#232832" />
-            <SolidColorBrush x:Key="MenuItemInputGestureTextForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="MenuItemExpandIconForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="FlyoutBackground" Color="#14171C" />
-            <SolidColorBrush x:Key="FlyoutBorderBrush" Color="#232832" />
-            <SolidColorBrush x:Key="ToolTipBackground" Color="#1C2028" />
-            <SolidColorBrush x:Key="ToolTipForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#343B48" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBackground" Color="#0D0F12" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPointeroverBackground" Color="#1C2028" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPressedBackground" Color="#262B35" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBorderBrush" Color="#232832" />
-            <SolidColorBrush x:Key="TabItemLinePipeSelectedBackground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="TabItemLineHeaderForeground" Color="#9CA3AF" />
-            <SolidColorBrush x:Key="CaptionButtonForeground" Color="#9CA3AF" />
-            <SolidColorBrush x:Key="CaptionButtonPointeroverBackground" Color="#1C2028" />
-            <SolidColorBrush x:Key="CaptionButtonPressedBackground" Color="#262B35" />
+            <SolidColorBrush x:Key="TextBoxDefaultBackground" Color="#2A2C31" />
+            <SolidColorBrush x:Key="TextBoxPointeroverBackground" Color="#2A2C31" />
+            <SolidColorBrush x:Key="TextBoxPressedBackground" Color="#2A2C31" />
+            <SolidColorBrush x:Key="TextBoxDefaultBorderBrush" Color="#2A2C31" />
+            <SolidColorBrush x:Key="TextBoxPointeroverBorderBrush" Color="#484C55" />
+            <SolidColorBrush x:Key="TextBoxFocusBorderBrush" Color="#3D70E6" />
+            <SolidColorBrush x:Key="TextBoxForeground" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="TextBoxPlaceholderForeground" Color="#8C929D" />
+            <SolidColorBrush x:Key="TextBoxInnerForeground" Color="#8C929D" />
+            <SolidColorBrush x:Key="TextBoxTextCaretBrush" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="TextBoxDisabledBackground" Color="#2A2C31" />
+            <SolidColorBrush x:Key="TextBoxDisabledBorderBrush" Color="#2A2C31" />
+            <SolidColorBrush x:Key="TextBoxDisabledForeground" Color="#8C929D" />
+            <SolidColorBrush x:Key="TextBoxSelectionBackground" Color="#3D70E6" />
+            <SolidColorBrush x:Key="TextBoxSelectionForeground" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="MenuFlyoutBackground" Color="#1F2124" />
+            <SolidColorBrush x:Key="MenuFlyoutBorderBrush" Color="#484C55" />
+            <SolidColorBrush x:Key="MenuItemForeground" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="MenuItemPointeroverForeground" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="MenuItemPointeroverBackground" Color="#2A2C31" />
+            <SolidColorBrush x:Key="MenuItemPressedBackground" Color="#33363C" />
+            <SolidColorBrush x:Key="MenuItemSeparatorBackground" Color="#2C2F34" />
+            <SolidColorBrush x:Key="MenuItemInputGestureTextForeground" Color="#8C929D" />
+            <SolidColorBrush x:Key="MenuItemExpandIconForeground" Color="#8C929D" />
+            <SolidColorBrush x:Key="FlyoutBackground" Color="#1F2124" />
+            <SolidColorBrush x:Key="FlyoutBorderBrush" Color="#484C55" />
+            <SolidColorBrush x:Key="ToolTipBackground" Color="#33363C" />
+            <SolidColorBrush x:Key="ToolTipForeground" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#484C55" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBackground" Color="#2A2C31" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPointeroverBackground" Color="#33363C" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPressedBackground" Color="#3B3F46" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonForeground" Color="#ABB0BA" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBorderBrush" Color="#2C2F34" />
+            <SolidColorBrush x:Key="CaptionButtonForeground" Color="#ABB0BA" />
+            <SolidColorBrush x:Key="CaptionButtonPointeroverBackground" Color="#33363C" />
+            <SolidColorBrush x:Key="CaptionButtonPressedBackground" Color="#3B3F46" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="{x:Static common:AppThemes.Amoled}">
             <SolidColorBrush x:Key="DsWindowBrush" Color="#000000" />
-            <SolidColorBrush x:Key="DsCardBrush" Color="#0A0B0D" />
-            <SolidColorBrush x:Key="DsElevatedBrush" Color="#15181D" />
-            <SolidColorBrush x:Key="DsHoverBrush" Color="#1F232B" />
-            <SolidColorBrush x:Key="DsBorderBrush" Color="#1E222A" />
-            <SolidColorBrush x:Key="DsBorderStrongBrush" Color="#343B48" />
-            <SolidColorBrush x:Key="DsTextBrush" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="DsSecondaryBrush" Color="#9CA3AF" />
-            <SolidColorBrush x:Key="DsTertiaryBrush" Color="#7C8594" />
-            <SolidColorBrush x:Key="DsAccentBrush" Color="#10B981" />
-            <SolidColorBrush x:Key="DsAccentSoftBrush" Color="#1F10B981" />
-            <SolidColorBrush x:Key="DsWarnBrush" Color="#D9A441" />
-            <SolidColorBrush x:Key="DsWarnSoftBrush" Color="#1FD9A441" />
-            <SolidColorBrush x:Key="DsBadBrush" Color="#E07A70" />
-            <SolidColorBrush x:Key="DsBadSoftBrush" Color="#1FE07A70" />
-            <SolidColorBrush x:Key="DsPrimaryBrush" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="DsPrimaryHoverBrush" Color="#DADDE2" />
-            <SolidColorBrush x:Key="DsOnPrimaryBrush" Color="#0D0F12" />
-            <SolidColorBrush x:Key="DsThumbBrush" Color="#343B48" />
-            <SolidColorBrush x:Key="DsOverlayBrush" Color="#99000000" />
+            <SolidColorBrush x:Key="DsCardBrush" Color="#0E0F11" />
+            <SolidColorBrush x:Key="DsElevatedBrush" Color="#1B1D20" />
+            <SolidColorBrush x:Key="DsHoverBrush" Color="#24272B" />
+            <SolidColorBrush x:Key="DsPressedBrush" Color="#2D3035" />
+            <SolidColorBrush x:Key="DsBorderBrush" Color="#1D1F23" />
+            <SolidColorBrush x:Key="DsBorderStrongBrush" Color="#3C4048" />
+            <SolidColorBrush x:Key="DsTextBrush" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="DsSecondaryBrush" Color="#ABB0BA" />
+            <SolidColorBrush x:Key="DsTertiaryBrush" Color="#8C929D" />
+            <SolidColorBrush x:Key="DsAccentBrush" Color="#3D70E6" />
+            <SolidColorBrush x:Key="DsAccentHoverBrush" Color="#4C7DEE" />
+            <SolidColorBrush x:Key="DsAccentPressedBrush" Color="#3464D3" />
+            <SolidColorBrush x:Key="DsAccentTextBrush" Color="#8FB1FF" />
+            <SolidColorBrush x:Key="DsAccentSoftBrush" Color="#244C7DEE" />
+            <SolidColorBrush x:Key="DsOnAccentBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="DsGoodBrush" Color="#57C98F" />
+            <SolidColorBrush x:Key="DsGoodSoftBrush" Color="#2057C98F" />
+            <SolidColorBrush x:Key="DsWarnBrush" Color="#E2B357" />
+            <SolidColorBrush x:Key="DsBadBrush" Color="#F08A82" />
+            <SolidColorBrush x:Key="DsBadSoftBrush" Color="#20F08A82" />
+            <SolidColorBrush x:Key="DsThumbBrush" Color="#3C4048" />
+            <SolidColorBrush x:Key="DsOverlayBrush" Color="#A6000000" />
 
-            <SolidColorBrush x:Key="TextBoxDefaultBackground" Color="#000000" />
-            <SolidColorBrush x:Key="TextBoxPointeroverBackground" Color="#000000" />
-            <SolidColorBrush x:Key="TextBoxPressedBackground" Color="#000000" />
-            <SolidColorBrush x:Key="TextBoxDefaultBorderBrush" Color="#1E222A" />
-            <SolidColorBrush x:Key="TextBoxPointeroverBorderBrush" Color="#343B48" />
-            <SolidColorBrush x:Key="TextBoxFocusBorderBrush" Color="#7C8594" />
-            <SolidColorBrush x:Key="TextBoxForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="TextBoxPlaceholderForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="TextBoxInnerForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="TextBoxTextCaretBrush" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="TextBoxDisabledBackground" Color="#15181D" />
-            <SolidColorBrush x:Key="TextBoxDisabledBorderBrush" Color="#1E222A" />
-            <SolidColorBrush x:Key="TextBoxDisabledForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="TextBoxSelectionBackground" Color="#343B48" />
-            <SolidColorBrush x:Key="TextBoxSelectionForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="ComboBoxSelectorBackground" Color="#000000" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBackground" Color="#000000" />
-            <SolidColorBrush x:Key="ComboBoxSelectorFocusBackground" Color="#000000" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPressedBackground" Color="#000000" />
-            <SolidColorBrush x:Key="ComboBoxSelectorDisabledBackground" Color="#15181D" />
-            <SolidColorBrush x:Key="ComboBoxSelectorBorderBrush" Color="#1E222A" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPointeroverBorderBrush" Color="#343B48" />
-            <SolidColorBrush x:Key="ComboBoxSelectorFocusBorderBrush" Color="#7C8594" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPressedBorderBrush" Color="#7C8594" />
-            <SolidColorBrush x:Key="ComboBoxSelectorDisabledBorderBrush" Color="#1E222A" />
-            <SolidColorBrush x:Key="ComboBoxSelectorPlaceHolderForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="ComboBoxIconDefaultForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="ComboBoxPopupBackground" Color="#0A0B0D" />
-            <SolidColorBrush x:Key="ComboBoxPopupBorderBrush" Color="#1E222A" />
-            <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="ComboBoxItemPointeroverBackground" Color="#15181D" />
-            <SolidColorBrush x:Key="ComboBoxItemFocusBackground" Color="#15181D" />
-            <SolidColorBrush x:Key="ComboBoxItemPressedBackground" Color="#1F232B" />
-            <SolidColorBrush x:Key="ComboBoxItemSelectedBackground" Color="#15181D" />
-            <SolidColorBrush x:Key="ComboBoxItemSelectedPointeroverBackground" Color="#1F232B" />
-            <SolidColorBrush x:Key="ComboBoxItemSelectedForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="MenuFlyoutBackground" Color="#0A0B0D" />
-            <SolidColorBrush x:Key="MenuFlyoutBorderBrush" Color="#1E222A" />
-            <SolidColorBrush x:Key="MenuItemForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="MenuItemPointeroverForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="MenuItemPointeroverBackground" Color="#15181D" />
-            <SolidColorBrush x:Key="MenuItemPressedBackground" Color="#1F232B" />
-            <SolidColorBrush x:Key="MenuItemSeparatorBackground" Color="#1E222A" />
-            <SolidColorBrush x:Key="MenuItemInputGestureTextForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="MenuItemExpandIconForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="FlyoutBackground" Color="#0A0B0D" />
-            <SolidColorBrush x:Key="FlyoutBorderBrush" Color="#1E222A" />
-            <SolidColorBrush x:Key="ToolTipBackground" Color="#15181D" />
-            <SolidColorBrush x:Key="ToolTipForeground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#343B48" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBackground" Color="#000000" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPointeroverBackground" Color="#15181D" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPressedBackground" Color="#1F232B" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonForeground" Color="#7C8594" />
-            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBorderBrush" Color="#1E222A" />
-            <SolidColorBrush x:Key="TabItemLinePipeSelectedBackground" Color="#F4F5F7" />
-            <SolidColorBrush x:Key="TabItemLineHeaderForeground" Color="#9CA3AF" />
-            <SolidColorBrush x:Key="CaptionButtonForeground" Color="#9CA3AF" />
-            <SolidColorBrush x:Key="CaptionButtonPointeroverBackground" Color="#15181D" />
-            <SolidColorBrush x:Key="CaptionButtonPressedBackground" Color="#1F232B" />
+            <SolidColorBrush x:Key="TextBoxDefaultBackground" Color="#1B1D20" />
+            <SolidColorBrush x:Key="TextBoxPointeroverBackground" Color="#1B1D20" />
+            <SolidColorBrush x:Key="TextBoxPressedBackground" Color="#1B1D20" />
+            <SolidColorBrush x:Key="TextBoxDefaultBorderBrush" Color="#1B1D20" />
+            <SolidColorBrush x:Key="TextBoxPointeroverBorderBrush" Color="#3C4048" />
+            <SolidColorBrush x:Key="TextBoxFocusBorderBrush" Color="#3D70E6" />
+            <SolidColorBrush x:Key="TextBoxForeground" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="TextBoxPlaceholderForeground" Color="#8C929D" />
+            <SolidColorBrush x:Key="TextBoxInnerForeground" Color="#8C929D" />
+            <SolidColorBrush x:Key="TextBoxTextCaretBrush" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="TextBoxDisabledBackground" Color="#1B1D20" />
+            <SolidColorBrush x:Key="TextBoxDisabledBorderBrush" Color="#1B1D20" />
+            <SolidColorBrush x:Key="TextBoxDisabledForeground" Color="#8C929D" />
+            <SolidColorBrush x:Key="TextBoxSelectionBackground" Color="#3D70E6" />
+            <SolidColorBrush x:Key="TextBoxSelectionForeground" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="MenuFlyoutBackground" Color="#0E0F11" />
+            <SolidColorBrush x:Key="MenuFlyoutBorderBrush" Color="#3C4048" />
+            <SolidColorBrush x:Key="MenuItemForeground" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="MenuItemPointeroverForeground" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="MenuItemPointeroverBackground" Color="#1B1D20" />
+            <SolidColorBrush x:Key="MenuItemPressedBackground" Color="#24272B" />
+            <SolidColorBrush x:Key="MenuItemSeparatorBackground" Color="#1D1F23" />
+            <SolidColorBrush x:Key="MenuItemInputGestureTextForeground" Color="#8C929D" />
+            <SolidColorBrush x:Key="MenuItemExpandIconForeground" Color="#8C929D" />
+            <SolidColorBrush x:Key="FlyoutBackground" Color="#0E0F11" />
+            <SolidColorBrush x:Key="FlyoutBorderBrush" Color="#3C4048" />
+            <SolidColorBrush x:Key="ToolTipBackground" Color="#24272B" />
+            <SolidColorBrush x:Key="ToolTipForeground" Color="#F2F3F5" />
+            <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#3C4048" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBackground" Color="#1B1D20" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPointeroverBackground" Color="#24272B" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonPressedBackground" Color="#2D3035" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonForeground" Color="#ABB0BA" />
+            <SolidColorBrush x:Key="ButtonSpinnerRepeatButtonBorderBrush" Color="#1D1F23" />
+            <SolidColorBrush x:Key="CaptionButtonForeground" Color="#ABB0BA" />
+            <SolidColorBrush x:Key="CaptionButtonPointeroverBackground" Color="#24272B" />
+            <SolidColorBrush x:Key="CaptionButtonPressedBackground" Color="#2D3035" />
             <SolidColorBrush x:Key="SemiColorBackground0" Color="#000000" />
-            <SolidColorBrush x:Key="SemiColorBackground1" Color="#0A0B0D" />
-            <SolidColorBrush x:Key="SemiColorBackground2" Color="#0A0B0D" />
-            <SolidColorBrush x:Key="SemiColorBackground3" Color="#15181D" />
-            <SolidColorBrush x:Key="SemiColorBackground4" Color="#1F232B" />
+            <SolidColorBrush x:Key="SemiColorBackground1" Color="#0E0F11" />
+            <SolidColorBrush x:Key="SemiColorBackground2" Color="#0E0F11" />
+            <SolidColorBrush x:Key="SemiColorBackground3" Color="#1B1D20" />
+            <SolidColorBrush x:Key="SemiColorBackground4" Color="#24272B" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
@@ -270,9 +209,9 @@
     <CornerRadius x:Key="ComboBoxPopupBoxCornerRadius">10</CornerRadius>
     <CornerRadius x:Key="MenuFlyoutCornerRadius">10</CornerRadius>
     <CornerRadius x:Key="MenuItemCornerRadius">6</CornerRadius>
-    <x:Double x:Key="TextBoxDefaultHeight">34</x:Double>
-    <x:Double x:Key="ComboBoxDefaultHeight">34</x:Double>
-    <x:Double x:Key="NumericUpDownDefaultHeight">34</x:Double>
+    <x:Double x:Key="TextBoxDefaultHeight">36</x:Double>
+    <x:Double x:Key="ComboBoxDefaultHeight">36</x:Double>
+    <x:Double x:Key="NumericUpDownDefaultHeight">36</x:Double>
     <x:Double x:Key="MenuFlyoutMaxHeight">1000</x:Double>
     <Thickness x:Key="MenuFlyoutPadding">6</Thickness>
     <Thickness x:Key="MenuItemPadding">12,8</Thickness>
@@ -301,19 +240,15 @@
     <StreamGeometry x:Key="IconStar">M12,3 L14.8,8.9 L21,9.7 L16.4,14 L17.6,20.3 L12,17.2 L6.4,20.3 L7.6,14 L3,9.7 L9.2,8.9 Z</StreamGeometry>
     <StreamGeometry x:Key="IconDown">M12,4 V19 M6,13 L12,19 L18,13</StreamGeometry>
     <StreamGeometry x:Key="IconUp">M12,20 V5 M6,11 L12,5 L18,11</StreamGeometry>
+    <StreamGeometry x:Key="IconRefresh">M20,5 V10 H15 M19.5,10 A8,8 0 1 0 20,14</StreamGeometry>
+    <StreamGeometry x:Key="IconArrow">M4,12 H20 M14,6 L20,12 L14,18</StreamGeometry>
+    <StreamGeometry x:Key="IconChevronDown">M6,9 L12,15 L18,9</StreamGeometry>
+    <StreamGeometry x:Key="IconCheck">M5,12.5 L10,17.5 L19,7</StreamGeometry>
+    <StreamGeometry x:Key="IconClose">M6,6 L18,18 M18,6 L6,18</StreamGeometry>
+    <StreamGeometry x:Key="IconChain">M5,9 A3,3 0 1 0 5,15 A3,3 0 1 0 5,9 M19,9 A3,3 0 1 0 19,15 A3,3 0 1 0 19,9 M8,12 H16</StreamGeometry>
 
     <!--  Scaled together with the font size setting  -->
     <x:Double x:Key="DsFontSizeMuted">13</x:Double>
     <x:Double x:Key="DsFontSizeTitle">22</x:Double>
-    <x:Double x:Key="DsFontSizeState">26</x:Double>
-
-    <!--  Used by the editor windows  -->
-    <x:Double x:Key="IconButtonWidth">32</x:Double>
-    <x:Double x:Key="IconButtonHeight">32</x:Double>
-    <Thickness x:Key="Margin2">2</Thickness>
-    <Thickness x:Key="MarginLr4">4,0</Thickness>
-    <Thickness x:Key="Margin4">4</Thickness>
-    <Thickness x:Key="MarginLr8">8,0</Thickness>
-    <Thickness x:Key="MarginTb8">0,8</Thickness>
-    <Thickness x:Key="Margin8">8</Thickness>
+    <x:Double x:Key="DsFontSizeState">30</x:Double>
 </ResourceDictionary>

@@ -7,25 +7,25 @@
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:StatusBarViewModel">
     <Border Classes="segments">
-        <StackPanel Orientation="Horizontal" Spacing="2">
+        <UniformGrid Rows="1">
             <Button
-                Classes="segment"
                 Classes.on="{Binding BlModeSystemProxy}"
                 Command="{Binding SetModeCmd}"
                 CommandParameter="{x:Static enums:EConnectionMode.SystemProxy}"
-                Content="{x:Static resx:ResUI.GbModeSystemProxy}" />
+                Content="{x:Static resx:ResUI.GbModeSystemProxy}"
+                Theme="{StaticResource DsSegment}" />
             <Button
-                Classes="segment"
                 Classes.on="{Binding BlModeTun}"
                 Command="{Binding SetModeCmd}"
                 CommandParameter="{x:Static enums:EConnectionMode.Tun}"
-                Content="{x:Static resx:ResUI.GbModeTun}" />
+                Content="{x:Static resx:ResUI.GbModeTun}"
+                Theme="{StaticResource DsSegment}" />
             <Button
-                Classes="segment"
                 Classes.on="{Binding BlModeLocalOnly}"
                 Command="{Binding SetModeCmd}"
                 CommandParameter="{x:Static enums:EConnectionMode.LocalOnly}"
-                Content="{x:Static resx:ResUI.GbModeOff}" />
-        </StackPanel>
+                Content="{x:Static resx:ResUI.GbModeOff}"
+                Theme="{StaticResource DsSegment}" />
+        </UniformGrid>
     </Border>
 </UserControl>

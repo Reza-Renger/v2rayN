@@ -51,6 +51,7 @@ public static partial class RowText
     public static readonly FuncValueConverter<ProfileItemModel?, string?> Server = new(DescribeServer);
     public static readonly FuncValueConverter<SubItem?, string?> Subscription = new(DescribeSubscription);
     public static readonly FuncValueConverter<RoutingItemModel?, string?> Rule = new(DescribeRule);
+    public static readonly FuncValueConverter<RulesItemModel?, string?> RuleItem = new(DescribeRuleItem);
     public static readonly FuncValueConverter<string?, string?> Speed = new(DescribeSpeed);
 
     /// <summary>
@@ -89,6 +90,11 @@ public static partial class RowText
     private static string? DescribeRule(RoutingItemModel? item)
     {
         return item is null ? null : Join(string.Format(ResUI.GbRuleCount, item.RuleNum), item.Url);
+    }
+
+    private static string? DescribeRuleItem(RulesItemModel? item)
+    {
+        return item is null ? null : Join(item.RuleTypeName, item.Domains, item.Ips, item.Port, item.Protocols, item.Network, item.InboundTags);
     }
 
     private static string? DescribeSpeed(string? speed)

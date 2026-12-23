@@ -37,19 +37,11 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         {
             if (navList.SelectedIndex >= 0)
             {
-                navBottom.SelectedIndex = -1;
                 ShowSelectedPage();
             }
         };
-        navBottom.SelectionChanged += (_, _) =>
-        {
-            if (navBottom.SelectedIndex >= 0)
-            {
-                navList.SelectedIndex = -1;
-                ShowSelectedPage();
-            }
-        };
-        btnUpdate.Click += BtnUpdate_Click;
+        // Settings stays selected while one of its sub pages is open; choosing it again leads back.
+        navList.Tapped += (_, _) => ShowSelectedPage();
 
         // Creating this view applies the saved theme, so it cannot wait for the settings page.
         _themeSettingView = new ThemeSettingView();
@@ -274,16 +266,9 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                     await ScanScreenTaskAsync();
                     break;
 
-                case >= Key.D1 and <= Key.D5:
+                case >= Key.D1 and <= Key.D6:
                     navList.SelectedIndex = e.Key - Key.D1;
-                    break;
-
-                case Key.D6:
-                    navBottom.SelectedIndex = 0;
-                    break;
-
-                case Key.B:
-                    ToggleSidebar();
+                    ShowSelectedPage();
                     break;
             }
         }
@@ -460,13 +445,6 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         ConfigTextHandler.SaveWindowSizeItem(GetType().Name, Width, Height);
     }
 
-    private void ToggleSidebar()
-    {
-        var compact = !sidebar.Classes.Contains("compact");
-        sidebar.Classes.Set("compact", compact);
-        sidebar.Width = compact ? 68 : 208;
-    }
-
     private void ShowSelectedPage()
     {
         if (ViewModel is null)
@@ -474,16 +452,15 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             return;
         }
 
-        pageContent.Content = navBottom.SelectedIndex >= 0
-            ? GetSettingsPage(ViewModel)
-            : navList.SelectedIndex switch
-            {
-                1 => GetServersPage(ViewModel),
-                2 => GetSubscriptionsPage(ViewModel),
-                3 => GetRulesPage(ViewModel),
-                4 => _msgView ??= new MsgView { DataContext = ViewModel.MsgViewModel },
-                _ => GetHomePage(ViewModel),
-            };
+        pageContent.Content = navList.SelectedIndex switch
+        {
+            1 => GetServersPage(ViewModel),
+            2 => GetSubscriptionsPage(ViewModel),
+            3 => GetRulesPage(ViewModel),
+            4 => _msgView ??= new MsgView { DataContext = ViewModel.MsgViewModel },
+            5 => GetSettingsPage(ViewModel),
+            _ => GetHomePage(ViewModel),
+        };
     }
 
     private Control GetHomePage(MainWindowViewModel main)
@@ -516,6 +493,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         {
             _subscriptionsView = new SubscriptionsView { DataContext = main.CreateSubscriptionsPage() };
             _subscriptionsView.Attach(main);
+            _subscriptionsView.btnUpdate.Click += BtnUpdate_Click;
         }
         else
         {
@@ -546,9 +524,9 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             _settingsView = new SettingsView { DataContext = main };
             _settingsView.conTheme.Content = _themeSettingView;
             _settingsView.btnExit.Click += BtnExit_Click;
-            _settingsView.btnTools.Click += (_, _) => ShowSubPage(GetToolsPage(main));
-            _settingsView.btnProxies.Click += (_, _) => ShowSubPage(_clashProxiesView ??= new ClashProxiesView { DataContext = main.ClashProxiesViewModel });
-            _settingsView.btnConnections.Click += (_, _) => ShowSubPage(_clashConnectionsView ??= new ClashConnectionsView { DataContext = main.ClashConnectionsViewModel });
+            _settingsView.btnTools.Click += (_, _) => pageContent.Content = GetToolsPage(main);
+            _settingsView.btnProxies.Click += (_, _) => pageContent.Content = GetProxiesPage(main);
+            _settingsView.btnConnections.Click += (_, _) => pageContent.Content = GetConnectionsPage(main);
         }
         return _settingsView;
     }
@@ -558,18 +536,29 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         if (_toolsView is null)
         {
             _toolsView = new ToolsView { DataContext = main.ToolsViewModel };
-            _toolsView.btnBack.Click += (_, _) => navBottom.SelectedIndex = 0;
+            _toolsView.btnBack.Click += (_, _) => ShowSelectedPage();
         }
         return _toolsView;
     }
 
-    /// <summary>
-    /// Shows a page that belongs to settings; clicking Settings again must lead back.
-    /// </summary>
-    private void ShowSubPage(Control page)
+    private Control GetProxiesPage(MainWindowViewModel main)
     {
-        pageContent.Content = page;
-        navBottom.SelectedIndex = -1;
+        if (_clashProxiesView is null)
+        {
+            _clashProxiesView = new ClashProxiesView { DataContext = main.ClashProxiesViewModel };
+            _clashProxiesView.btnBack.Click += (_, _) => ShowSelectedPage();
+        }
+        return _clashProxiesView;
+    }
+
+    private Control GetConnectionsPage(MainWindowViewModel main)
+    {
+        if (_clashConnectionsView is null)
+        {
+            _clashConnectionsView = new ClashConnectionsView { DataContext = main.ClashConnectionsViewModel };
+            _clashConnectionsView.btnBack.Click += (_, _) => ShowSelectedPage();
+        }
+        return _clashConnectionsView;
     }
 
     #endregion UI

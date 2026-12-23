@@ -68,12 +68,15 @@ public partial class RulesView : ReactiveUserControl<RoutingSettingViewModel>
         }
     }
 
-    private async void BtnEdit_Click(object? sender, RoutedEventArgs e)
+    private void BtnMore_Click(object? sender, RoutedEventArgs e)
     {
-        if (ViewModel != null && sender is Button { DataContext: RoutingItemModel item })
+        RowMenu.Open(lstRoutings, sender);
+    }
+
+    private async void MenuEdit_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel != null)
         {
-            lstRoutings.SelectedItem = item;
-            ViewModel.SelectedSource = item;
             await ViewModel.RoutingAdvancedEditAsync(false);
         }
     }

@@ -2,52 +2,35 @@
     x:Class="v2rayN.Desktop.Views.MessageBoxDialog"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
-    Width="420"
-    MinWidth="350"
-    MaxWidth="600"
+    Width="440"
     CanResize="False"
     ShowInTaskbar="False"
     SizeToContent="Height"
     WindowDecorations="Full"
-    WindowStartupLocation="CenterOwner"
-    mc:Ignorable="d">
-
-    <Grid Margin="24" RowDefinitions="*,Auto">
-        <ScrollViewer
-            Grid.Row="0"
-            MinHeight="60"
-            MaxHeight="300"
-            Margin="0,0,0,24"
-            HorizontalScrollBarVisibility="Disabled"
-            VerticalScrollBarVisibility="Auto">
+    WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24" Spacing="24">
+        <ScrollViewer MaxHeight="320">
             <TextBlock
                 x:Name="txtMessage"
-                VerticalAlignment="Center"
                 LineHeight="22"
                 TextWrapping="Wrap" />
         </ScrollViewer>
-
         <StackPanel
-            Grid.Row="1"
             HorizontalAlignment="Right"
             Orientation="Horizontal"
-            Spacing="12">
-            <Button
-                x:Name="btnYes"
-                Classes="primary"
-                MinWidth="90"
-                HorizontalContentAlignment="Center"
-                Content="{x:Static resx:ResUI.TbConfirm}"
-                IsDefault="True" />
+            Spacing="8">
             <Button
                 x:Name="btnNo"
-                MinWidth="90"
-                HorizontalContentAlignment="Center"
+                MinWidth="104"
                 Content="{x:Static resx:ResUI.TbCancel}"
                 IsCancel="True" />
+            <Button
+                x:Name="btnYes"
+                MinWidth="104"
+                Classes="primary"
+                Content="{x:Static resx:ResUI.TbConfirm}"
+                IsDefault="True" />
         </StackPanel>
-    </Grid>
+    </StackPanel>
 </Window>

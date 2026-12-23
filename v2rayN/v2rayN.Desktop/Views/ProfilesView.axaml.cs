@@ -308,14 +308,9 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
         }
     }
 
-    private async void BtnEdit_Click(object? sender, RoutedEventArgs e)
+    private void BtnMore_Click(object? sender, RoutedEventArgs e)
     {
-        if (ViewModel != null && sender is Button { DataContext: ProfileItemModel item })
-        {
-            lstProfiles.SelectedItem = item;
-            ViewModel.SelectedProfile = item;
-            await ViewModel.EditServerAsync();
-        }
+        RowMenu.Open(lstProfiles, sender);
     }
 
     private async void MenuCopyIpInfo_Click(object? sender, RoutedEventArgs e)

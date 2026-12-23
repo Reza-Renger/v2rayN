@@ -17,7 +17,7 @@
     x:DataType="vms:ProfilesViewModel"
     Design.DataContext="{x:Static dd:DesignData.Profiles}"
     mc:Ignorable="d">
-    <DockPanel Margin="24">
+    <DockPanel MaxWidth="920" Margin="24,16,24,24">
         <Grid
             Margin="0,0,0,16"
             ColumnDefinitions="Auto,*,Auto"
@@ -26,17 +26,15 @@
             <TextBox
                 x:Name="txtServerFilter"
                 Grid.Column="1"
-                MaxWidth="360"
-                Margin="24,0,8,0"
+                MaxWidth="320"
+                Margin="24,0,16,0"
                 HorizontalAlignment="Stretch"
-                VerticalContentAlignment="Center"
                 PlaceholderText="{x:Static resx:ResUI.GbSearchServers}">
                 <TextBox.InnerLeftContent>
                     <controls:LineIcon
                         Width="16"
                         Height="16"
-                        Data="{StaticResource IconSearch}"
-                        Foreground="{DynamicResource DsTertiaryBrush}" />
+                        Data="{StaticResource IconSearch}" />
                 </TextBox.InnerLeftContent>
             </TextBox>
             <StackPanel
@@ -46,41 +44,14 @@
                 <Button
                     x:Name="btnFastRealPing"
                     Classes="icon"
-                    ToolTip.Tip="{x:Static resx:ResUI.GbSpeedAllDelay}">
+                    ToolTip.Tip="{x:Static resx:ResUI.GbSpeedAllDelay}"
+                    AutomationProperties.Name="{x:Static resx:ResUI.GbSpeedAllDelay}">
                     <controls:LineIcon Data="{StaticResource IconBolt}" />
                 </Button>
-                <Button Classes="icon" ToolTip.Tip="{x:Static resx:ResUI.GbSort}">
-                    <controls:LineIcon Data="{StaticResource IconSort}" />
-                    <Button.Flyout>
-                        <MenuFlyout Placement="BottomEdgeAlignedRight">
-                            <MenuItem
-                                Click="MenuSort_Click"
-                                Header="{x:Static resx:ResUI.GbName}"
-                                Tag="Remarks" />
-                            <MenuItem
-                                Click="MenuSort_Click"
-                                Header="{x:Static resx:ResUI.GbSortDelay}"
-                                Tag="DelayVal" />
-                            <MenuItem
-                                Click="MenuSort_Click"
-                                Header="{x:Static resx:ResUI.GbSortSpeed}"
-                                Tag="SpeedVal" />
-                            <MenuItem
-                                Click="MenuSort_Click"
-                                Header="{x:Static resx:ResUI.LvServiceType}"
-                                Tag="ConfigType" />
-                            <MenuItem
-                                Click="MenuSort_Click"
-                                Header="{x:Static resx:ResUI.LvAddress}"
-                                Tag="Address" />
-                            <MenuItem
-                                Click="MenuSort_Click"
-                                Header="{x:Static resx:ResUI.LvSubscription}"
-                                Tag="SubRemarks" />
-                        </MenuFlyout>
-                    </Button.Flyout>
-                </Button>
-                <Button Classes="icon" ToolTip.Tip="{x:Static resx:ResUI.GbMore}">
+                <Button
+                    Classes="icon"
+                    ToolTip.Tip="{x:Static resx:ResUI.GbMore}"
+                    AutomationProperties.Name="{x:Static resx:ResUI.GbMore}">
                     <controls:LineIcon Data="{StaticResource IconMore}" />
                     <Button.Flyout>
                         <MenuFlyout Placement="BottomEdgeAlignedRight">
@@ -89,6 +60,33 @@
                                 x:Name="menuStopTest"
                                 Header="{x:Static resx:ResUI.GbStopTests}"
                                 InputGesture="Escape" />
+                            <Separator />
+                            <MenuItem Header="{x:Static resx:ResUI.GbSort}">
+                                <MenuItem
+                                    Click="MenuSort_Click"
+                                    Tag="Remarks"
+                                    Header="{x:Static resx:ResUI.GbName}" />
+                                <MenuItem
+                                    Click="MenuSort_Click"
+                                    Tag="DelayVal"
+                                    Header="{x:Static resx:ResUI.GbSortDelay}" />
+                                <MenuItem
+                                    Click="MenuSort_Click"
+                                    Tag="SpeedVal"
+                                    Header="{x:Static resx:ResUI.GbSortSpeed}" />
+                                <MenuItem
+                                    Click="MenuSort_Click"
+                                    Tag="ConfigType"
+                                    Header="{x:Static resx:ResUI.LvServiceType}" />
+                                <MenuItem
+                                    Click="MenuSort_Click"
+                                    Tag="Address"
+                                    Header="{x:Static resx:ResUI.LvAddress}" />
+                                <MenuItem
+                                    Click="MenuSort_Click"
+                                    Tag="SubRemarks"
+                                    Header="{x:Static resx:ResUI.LvSubscription}" />
+                            </MenuItem>
                             <Separator />
                             <MenuItem x:Name="menuAllRemoveInvalid" Header="{x:Static resx:ResUI.menuRemoveInvalidServerResult}" />
                             <MenuItem x:Name="menuAllRemoveDuplicate" Header="{x:Static resx:ResUI.menuRemoveDuplicateServer}" />
@@ -105,7 +103,6 @@
                     Content="{x:Static resx:ResUI.GbImport}" />
             </StackPanel>
         </Grid>
-
         <ListBox
             x:Name="lstGroup"
             Margin="0,0,0,8"
@@ -126,15 +123,14 @@
                 </ContextMenu>
             </ListBox.ContextMenu>
         </ListBox>
-
         <Border Classes="card list">
             <Panel>
                 <StackPanel Classes="empty" IsVisible="{Binding !ProfileItems.Count}">
                     <controls:LineIcon Data="{StaticResource IconServers}" />
                     <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbNoServers}" />
                     <TextBlock
-                        MaxWidth="360"
                         Classes="muted"
+                        MaxWidth="360"
                         Text="{x:Static resx:ResUI.GbNoServersHint}" />
                 </StackPanel>
                 <ListBox
@@ -154,28 +150,30 @@
                                 InputGesture="Ctrl+D" />
                             <MenuItem x:Name="menuCopyServer" Header="{x:Static resx:ResUI.menuCopyServer}" />
                             <MenuItem
+                                x:Name="menuShareServer"
+                                Header="{x:Static resx:ResUI.menuShareServer}"
+                                InputGesture="Ctrl+F" />
+                            <MenuItem
                                 x:Name="menuRemoveServer"
                                 Header="{x:Static resx:ResUI.menuRemoveServer}"
                                 InputGesture="Back" />
-                            <MenuItem x:Name="menuRemoveDuplicateServer" Header="{x:Static resx:ResUI.menuRemoveDuplicateServer}" />
-                            <MenuItem x:Name="menuRemoveInsecureServer" Header="{x:Static resx:ResUI.menuRemoveInsecureServer}" />
-                            <MenuItem x:Name="menuRemoveInvalidServerResult" Header="{x:Static resx:ResUI.menuRemoveInvalidServerResult}" />
                             <Separator />
-                            <MenuItem
-                                x:Name="menuTcpingServer"
-                                Header="{x:Static resx:ResUI.menuTcpingServer}"
-                                InputGesture="Ctrl+O" />
-                            <MenuItem
-                                x:Name="menuRealPingServer"
-                                Header="{x:Static resx:ResUI.menuRealPingServer}"
-                                InputGesture="Ctrl+R" />
-                            <MenuItem
-                                x:Name="menuSpeedServer"
-                                Header="{x:Static resx:ResUI.menuSpeedServer}"
-                                InputGesture="Ctrl+T" />
-                            <MenuItem x:Name="menuUdpTestServer" Header="{x:Static resx:ResUI.menuUdpTestServer}" />
-                            <MenuItem x:Name="menuSortServerResult" Header="{x:Static resx:ResUI.menuSortServerResult}" />
-                            <Separator />
+                            <MenuItem Header="{x:Static resx:ResUI.GbTest}">
+                                <MenuItem
+                                    x:Name="menuRealPingServer"
+                                    Header="{x:Static resx:ResUI.menuRealPingServer}"
+                                    InputGesture="Ctrl+R" />
+                                <MenuItem
+                                    x:Name="menuTcpingServer"
+                                    Header="{x:Static resx:ResUI.menuTcpingServer}"
+                                    InputGesture="Ctrl+O" />
+                                <MenuItem
+                                    x:Name="menuSpeedServer"
+                                    Header="{x:Static resx:ResUI.menuSpeedServer}"
+                                    InputGesture="Ctrl+T" />
+                                <MenuItem x:Name="menuUdpTestServer" Header="{x:Static resx:ResUI.menuUdpTestServer}" />
+                                <MenuItem x:Name="menuSortServerResult" Header="{x:Static resx:ResUI.menuSortServerResult}" />
+                            </MenuItem>
                             <MenuItem
                                 x:Name="menuMoveToGroup"
                                 Header="{x:Static resx:ResUI.menuMoveToGroup}"
@@ -207,19 +205,11 @@
                                     Header="{x:Static resx:ResUI.menuMoveBottom}"
                                     InputGesture="B" />
                             </MenuItem>
-                            <MenuItem
-                                x:Name="menuSelectAll"
-                                Header="{x:Static resx:ResUI.menuSelectAll}"
-                                InputGesture="Ctrl+A" />
-                            <Separator />
-                            <MenuItem x:Name="menuCopyIpInfo" Header="{x:Static resx:ResUI.GbCopyIpInfo}" />
-                            <MenuItem
-                                x:Name="menuShareServer"
-                                Header="{x:Static resx:ResUI.menuShareServer}"
-                                InputGesture="Ctrl+F" />
                             <MenuItem Header="{x:Static resx:ResUI.menuExportConfig}">
                                 <MenuItem x:Name="menuExport2ClientConfig" Header="{x:Static resx:ResUI.menuExport2ClientConfig}" />
-                                <MenuItem x:Name="menuExport2ClientConfigClipboard" Header="{x:Static resx:ResUI.menuExport2ClientConfigClipboard}" />
+                                <MenuItem
+                                    x:Name="menuExport2ClientConfigClipboard"
+                                    Header="{x:Static resx:ResUI.menuExport2ClientConfigClipboard}" />
                                 <Separator />
                                 <MenuItem
                                     x:Name="menuExport2ShareUrl"
@@ -227,139 +217,143 @@
                                     InputGesture="Ctrl+C" />
                                 <MenuItem x:Name="menuExport2ShareUrlBase64" Header="{x:Static resx:ResUI.menuExport2ShareUrlBase64}" />
                                 <MenuItem x:Name="menuExport2InnerUri" Header="{x:Static resx:ResUI.menuExport2InnerUri}" />
+                                <MenuItem x:Name="menuCopyIpInfo" Header="{x:Static resx:ResUI.GbCopyIpInfo}" />
                             </MenuItem>
-                            <Separator />
+                            <MenuItem Header="{x:Static resx:ResUI.GbCleanUp}">
+                                <MenuItem x:Name="menuRemoveDuplicateServer" Header="{x:Static resx:ResUI.menuRemoveDuplicateServer}" />
+                                <MenuItem x:Name="menuRemoveInsecureServer" Header="{x:Static resx:ResUI.menuRemoveInsecureServer}" />
+                                <MenuItem
+                                    x:Name="menuRemoveInvalidServerResult"
+                                    Header="{x:Static resx:ResUI.menuRemoveInvalidServerResult}" />
+                            </MenuItem>
                             <MenuItem Header="{x:Static resx:ResUI.menuGenGroupServer}">
                                 <MenuItem x:Name="menuGenGroupAllServer" Header="{x:Static resx:ResUI.menuAllServers}" />
                                 <MenuItem x:Name="menuGenGroupRegionServer" Header="{x:Static resx:ResUI.menuGenRegionGroup}" />
                             </MenuItem>
+                            <Separator />
+                            <MenuItem
+                                x:Name="menuSelectAll"
+                                Header="{x:Static resx:ResUI.menuSelectAll}"
+                                InputGesture="Ctrl+A" />
                         </ContextMenu>
                     </ListBox.ContextMenu>
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="dto:ProfileItemModel">
-                            <Grid Background="Transparent" ColumnDefinitions="16,Auto,*,Auto,Auto,Auto,Auto">
-                                <ToolTip.Tip>
-                                    <Grid ColumnDefinitions="Auto,16,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
-                                        <TextBlock
-                                            Grid.Row="0"
-                                            Classes="caption"
-                                            Text="{x:Static resx:ResUI.LvTestIpInfo}" />
-                                        <TextBlock
-                                            Grid.Row="0"
-                                            Grid.Column="2"
-                                            Classes="caption"
-                                            Text="{Binding IpInfo}" />
-                                        <TextBlock
-                                            Grid.Row="1"
-                                            Classes="caption"
-                                            Text="{x:Static resx:ResUI.LvTodayDownloadDataAmount}" />
-                                        <TextBlock
-                                            Grid.Row="1"
-                                            Grid.Column="2"
-                                            Classes="caption"
-                                            Text="{Binding TodayDown}" />
-                                        <TextBlock
-                                            Grid.Row="2"
-                                            Classes="caption"
-                                            Text="{x:Static resx:ResUI.LvTodayUploadDataAmount}" />
-                                        <TextBlock
-                                            Grid.Row="2"
-                                            Grid.Column="2"
-                                            Classes="caption"
-                                            Text="{Binding TodayUp}" />
-                                        <TextBlock
-                                            Grid.Row="3"
-                                            Classes="caption"
-                                            Text="{x:Static resx:ResUI.LvTotalDownloadDataAmount}" />
-                                        <TextBlock
-                                            Grid.Row="3"
-                                            Grid.Column="2"
-                                            Classes="caption"
-                                            Text="{Binding TotalDown}" />
-                                        <TextBlock
-                                            Grid.Row="4"
-                                            Classes="caption"
-                                            Text="{x:Static resx:ResUI.LvTotalUploadDataAmount}" />
-                                        <TextBlock
-                                            Grid.Row="4"
-                                            Grid.Column="2"
-                                            Classes="caption"
-                                            Text="{Binding TotalUp}" />
-                                    </Grid>
-                                </ToolTip.Tip>
-                                <Ellipse
-                                    HorizontalAlignment="Left"
-                                    Classes="dot on"
-                                    IsVisible="{Binding IsActive}" />
-                                <Border Grid.Column="1" Classes="flag">
-                                    <Panel>
-                                        <controls:LineIcon Data="{StaticResource IconGlobe}" />
-                                        <Image>
-                                            <Image.Source>
-                                                <MultiBinding Converter="{x:Static conv:FlagConverter.ForServer}">
-                                                    <Binding Path="Remarks" />
-                                                    <Binding Path="IpInfo" />
-                                                </MultiBinding>
-                                            </Image.Source>
-                                        </Image>
-                                    </Panel>
-                                </Border>
-                                <StackPanel
-                                    Grid.Column="2"
-                                    Margin="14,0"
-                                    VerticalAlignment="Center"
-                                    Spacing="2">
-                                    <TextBlock
-                                        FontWeight="Medium"
-                                        Text="{Binding Remarks}"
-                                        TextTrimming="CharacterEllipsis" />
-                                    <TextBlock
-                                        Classes="caption"
-                                        Text="{Binding Converter={x:Static conv:RowText.Server}}"
-                                        TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
-                                <StackPanel
-                                    Grid.Column="3"
-                                    Margin="0,0,12,0"
-                                    VerticalAlignment="Center"
-                                    Classes="actions"
-                                    Orientation="Horizontal">
+                            <Grid Background="Transparent" ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
                                     <Button
                                         Classes="icon"
                                         Click="BtnUse_Click"
-                                        ToolTip.Tip="{x:Static resx:ResUI.GbUseServer}">
-                                        <controls:LineIcon Data="{StaticResource IconPower}" />
+                                        ToolTip.Tip="{x:Static resx:ResUI.GbUseServer}"
+                                        AutomationProperties.Name="{x:Static resx:ResUI.GbUseServer}">
+                                        <Ellipse Classes="radio" Classes.on="{Binding IsActive}" />
                                     </Button>
-                                    <Button
-                                        Classes="icon"
-                                        Click="BtnEdit_Click"
-                                        ToolTip.Tip="{x:Static resx:ResUI.menuSubEdit}">
-                                        <controls:LineIcon Data="{StaticResource IconEdit}" />
-                                    </Button>
+                                    <Border Classes="flag">
+                                        <Panel>
+                                            <controls:LineIcon Data="{StaticResource IconGlobe}" />
+                                            <Image>
+                                                <Image.Source>
+                                                    <MultiBinding Converter="{x:Static conv:FlagConverter.ForServer}">
+                                                        <Binding Path="Remarks" />
+                                                        <Binding Path="IpInfo" />
+                                                    </MultiBinding>
+                                                </Image.Source>
+                                            </Image>
+                                        </Panel>
+                                    </Border>
                                 </StackPanel>
-                                <TextBlock
-                                    Grid.Column="4"
-                                    Margin="0,0,12,0"
+                                <StackPanel
+                                    Grid.Column="1"
+                                    Margin="10,0,16,0"
                                     VerticalAlignment="Center"
-                                    Classes="muted"
-                                    Text="{Binding SpeedVal, Converter={x:Static conv:RowText.Speed}}" />
-                                <Border
-                                    Grid.Column="5"
-                                    Margin="0,0,12,0"
-                                    Classes="tag">
+                                    Spacing="2">
+                                    <TextBlock Text="{Binding Remarks}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock
+                                        Classes="caption"
+                                        Text="{Binding Converter={x:Static conv:RowText.Server}}"
+                                        TextTrimming="CharacterEllipsis"
+                                        TextWrapping="NoWrap" />
+                                </StackPanel>
+                                <Border Grid.Column="2" Classes="tag">
                                     <TextBlock Text="{Binding ConfigType}" />
                                 </Border>
-                                <Panel Grid.Column="6" MinWidth="72">
-                                    <Border
+                                <StackPanel
+                                    Grid.Column="3"
+                                    MinWidth="84"
+                                    Margin="12,0,8,0"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    Spacing="2">
+                                    <ToolTip.Tip>
+                                        <Grid ColumnDefinitions="Auto,16,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                                            <TextBlock
+                                                Grid.Row="0"
+                                                Classes="caption"
+                                                Text="{x:Static resx:ResUI.LvTestIpInfo}" />
+                                            <TextBlock
+                                                Grid.Row="0"
+                                                Grid.Column="2"
+                                                Classes="muted"
+                                                Text="{Binding IpInfo}" />
+                                            <TextBlock
+                                                Grid.Row="1"
+                                                Classes="caption"
+                                                Text="{x:Static resx:ResUI.LvTodayDownloadDataAmount}" />
+                                            <TextBlock
+                                                Grid.Row="1"
+                                                Grid.Column="2"
+                                                Classes="muted"
+                                                Text="{Binding TodayDown}" />
+                                            <TextBlock
+                                                Grid.Row="2"
+                                                Classes="caption"
+                                                Text="{x:Static resx:ResUI.LvTodayUploadDataAmount}" />
+                                            <TextBlock
+                                                Grid.Row="2"
+                                                Grid.Column="2"
+                                                Classes="muted"
+                                                Text="{Binding TodayUp}" />
+                                            <TextBlock
+                                                Grid.Row="3"
+                                                Classes="caption"
+                                                Text="{x:Static resx:ResUI.LvTotalDownloadDataAmount}" />
+                                            <TextBlock
+                                                Grid.Row="3"
+                                                Grid.Column="2"
+                                                Classes="muted"
+                                                Text="{Binding TotalDown}" />
+                                            <TextBlock
+                                                Grid.Row="4"
+                                                Classes="caption"
+                                                Text="{x:Static resx:ResUI.LvTotalUploadDataAmount}" />
+                                            <TextBlock
+                                                Grid.Row="4"
+                                                Grid.Column="2"
+                                                Classes="muted"
+                                                Text="{Binding TotalUp}" />
+                                        </Grid>
+                                    </ToolTip.Tip>
+                                    <TextBlock
                                         HorizontalAlignment="Right"
                                         Classes="ping"
                                         Classes.fair="{Binding DelayVal, Converter={x:Static conv:PingConverter.IsFair}}"
                                         Classes.good="{Binding DelayVal, Converter={x:Static conv:PingConverter.IsGood}}"
                                         Classes.poor="{Binding DelayVal, Converter={x:Static conv:PingConverter.IsPoor}}"
-                                        IsVisible="{Binding DelayVal, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-                                        <TextBlock Text="{Binding DelayVal, Converter={x:Static conv:PingConverter.ToText}}" />
-                                    </Border>
-                                </Panel>
+                                        Text="{Binding DelayVal, Converter={x:Static conv:PingConverter.ToText}}" />
+                                    <TextBlock
+                                        HorizontalAlignment="Right"
+                                        Classes="caption"
+                                        IsVisible="{Binding SpeedVal, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                        Text="{Binding SpeedVal, Converter={x:Static conv:RowText.Speed}}" />
+                                </StackPanel>
+                                <Button
+                                    Grid.Column="4"
+                                    Click="BtnMore_Click"
+                                    Classes="icon"
+                                    ToolTip.Tip="{x:Static resx:ResUI.GbMore}"
+                                    AutomationProperties.Name="{x:Static resx:ResUI.GbMore}">
+                                    <controls:LineIcon Data="{StaticResource IconMore}" />
+                                </Button>
                             </Grid>
                         </DataTemplate>
                     </ListBox.ItemTemplate>

@@ -4,15 +4,11 @@
     xmlns:avaloniaEdit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
     xmlns:controls="clr-namespace:v2rayN.Desktop.Controls"
     xmlns:dialogHost="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia">
-    <!--
-        gorbeNG design system. Spacing follows an 8 px grid; cards use radius 12, controls 8, tags 6.
-        Tokens.axaml holds colours and icons, Controls.axaml the control templates.
-    -->
+    <!--  gorbeNG design language: a quiet page, filled groups without outlines, one accent. Tokens.axaml holds colours and icons, Controls.axaml the control templates. States set here change colours only.  -->
     <Style Selector="Window">
         <Setter Property="Background" Value="{DynamicResource DsWindowBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
     </Style>
-
     <!--  Typography  -->
     <Style Selector="TextBlock.title">
         <Setter Property="FontSize" Value="{DynamicResource DsFontSizeTitle}" />
@@ -28,217 +24,208 @@
         <Setter Property="Foreground" Value="{DynamicResource DsSecondaryBrush}" />
     </Style>
     <Style Selector="TextBlock.caption">
-        <Setter Property="FontSize" Value="{DynamicResource SemiFontSizeSmall}" />
+        <Setter Property="FontSize" Value="{DynamicResource DsFontSizeMuted}" />
         <Setter Property="Foreground" Value="{DynamicResource DsTertiaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
-
+    <Style Selector="TextBlock.group">
+        <Setter Property="FontSize" Value="{DynamicResource DsFontSizeMuted}" />
+        <Setter Property="Foreground" Value="{DynamicResource DsSecondaryBrush}" />
+        <Setter Property="Margin" Value="14,16,0,0" />
+    </Style>
+    <Style Selector="TextBlock.warn">
+        <Setter Property="Foreground" Value="{DynamicResource DsWarnBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
     <!--  Surfaces  -->
     <Style Selector="Border.card">
         <Setter Property="Background" Value="{DynamicResource DsCardBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="CornerRadius" Value="16" />
         <Setter Property="Padding" Value="20" />
     </Style>
     <Style Selector="Border.card.list">
-        <Setter Property="Padding" Value="7" />
+        <Setter Property="Padding" Value="6" />
     </Style>
-    <Style Selector="Border.line">
-        <Setter Property="Background" Value="{DynamicResource DsBorderBrush}" />
-        <Setter Property="Height" Value="1" />
-        <Setter Property="Margin" Value="12,0" />
+    <Style Selector="Border.footer">
+        <Setter Property="DockPanel.Dock" Value="Bottom" />
+        <Setter Property="Padding" Value="0,16,0,0" />
     </Style>
-
-    <!--  Small elements  -->
-    <Style Selector="Ellipse.dot">
-        <Setter Property="Width" Value="8" />
-        <Setter Property="Height" Value="8" />
-        <Setter Property="Fill" Value="{DynamicResource DsTertiaryBrush}" />
+    <Style Selector="Border.footer &gt; StackPanel">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Spacing" Value="8" />
+    </Style>
+    <Style Selector="Border.footer Button">
+        <Setter Property="MinWidth" Value="104" />
+    </Style>
+    <!--  Forms: the label left, the control in a column of fixed width  -->
+    <Style Selector="StackPanel.fields">
+        <Setter Property="Spacing" Value="12" />
+    </Style>
+    <Style Selector="Grid.field">
+        <Setter Property="MinHeight" Value="36" />
+    </Style>
+    <Style Selector="Grid.field &gt; StackPanel.label">
+        <Setter Property="Spacing" Value="2" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
+    <Style Selector="StackPanel.label &gt; TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Grid.field ComboBox, Grid.field TextBox">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Grid.field &gt; ToggleSwitch">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+    <Style Selector="TextBox.TextArea">
+        <Setter Property="AcceptsReturn" Value="True" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="Padding" Value="12,8" />
+    </Style>
+    <!--  Small elements  -->
+    <Style Selector="Ellipse.dot">
+        <Setter Property="Fill" Value="{DynamicResource DsTertiaryBrush}" />
+        <Setter Property="Height" Value="8" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Width" Value="8" />
+    </Style>
+    <Style Selector="Ellipse.dot.busy">
+        <Setter Property="Fill" Value="{DynamicResource DsWarnBrush}" />
+    </Style>
     <Style Selector="Ellipse.dot.on">
+        <Setter Property="Fill" Value="{DynamicResource DsGoodBrush}" />
+    </Style>
+    <Style Selector="Ellipse.dot.current">
         <Setter Property="Fill" Value="{DynamicResource DsAccentBrush}" />
     </Style>
-
+    <!--  Marks the server or rule set in use  -->
+    <Style Selector="Ellipse.radio">
+        <Setter Property="Fill" Value="Transparent" />
+        <Setter Property="Height" Value="18" />
+        <Setter Property="Stroke" Value="{DynamicResource DsBorderStrongBrush}" />
+        <Setter Property="StrokeThickness" Value="1.5" />
+        <Setter Property="Width" Value="18" />
+    </Style>
+    <Style Selector="Ellipse.radio.on">
+        <Setter Property="Stroke" Value="{DynamicResource DsAccentBrush}" />
+        <Setter Property="StrokeThickness" Value="5.5" />
+    </Style>
     <Style Selector="Border.tag">
-        <Setter Property="Background" Value="{DynamicResource DsHoverBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="8,3" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="Border.tag TextBlock">
-        <Setter Property="FontSize" Value="{DynamicResource SemiFontSizeSmall}" />
+        <Setter Property="FontSize" Value="{DynamicResource DsFontSizeMuted}" />
         <Setter Property="Foreground" Value="{DynamicResource DsSecondaryBrush}" />
     </Style>
     <Style Selector="Border.tag.on">
-        <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DsGoodSoftBrush}" />
     </Style>
     <Style Selector="Border.tag.on TextBlock">
-        <Setter Property="Foreground" Value="{DynamicResource DsAccentBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource DsGoodBrush}" />
     </Style>
-
-    <Style Selector="Border.ping">
-        <Setter Property="Background" Value="{DynamicResource DsHoverBrush}" />
-        <Setter Property="CornerRadius" Value="11" />
-        <Setter Property="Padding" Value="10,3" />
+    <Style Selector="TextBlock.ping">
+        <Setter Property="Foreground" Value="{DynamicResource DsTertiaryBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource DsFontSizeMuted}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
-    <Style Selector="Border.ping TextBlock">
-        <Setter Property="FontSize" Value="{DynamicResource SemiFontSizeSmall}" />
-        <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="Foreground" Value="{DynamicResource DsSecondaryBrush}" />
+    <Style Selector="TextBlock.ping.good">
+        <Setter Property="Foreground" Value="{DynamicResource DsGoodBrush}" />
     </Style>
-    <Style Selector="Border.ping.good">
-        <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
-    </Style>
-    <Style Selector="Border.ping.good TextBlock">
-        <Setter Property="Foreground" Value="{DynamicResource DsAccentBrush}" />
-    </Style>
-    <Style Selector="Border.ping.fair">
-        <Setter Property="Background" Value="{DynamicResource DsWarnSoftBrush}" />
-    </Style>
-    <Style Selector="Border.ping.fair TextBlock">
+    <Style Selector="TextBlock.ping.fair">
         <Setter Property="Foreground" Value="{DynamicResource DsWarnBrush}" />
     </Style>
-    <Style Selector="Border.ping.poor">
-        <Setter Property="Background" Value="{DynamicResource DsBadSoftBrush}" />
-    </Style>
-    <Style Selector="Border.ping.poor TextBlock">
+    <Style Selector="TextBlock.ping.poor">
         <Setter Property="Foreground" Value="{DynamicResource DsBadBrush}" />
     </Style>
-
     <!--  A flag, with a globe behind it when the country is unknown  -->
     <Style Selector="Border.flag">
-        <Setter Property="Background" Value="{DynamicResource DsHoverBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
         <Setter Property="ClipToBounds" Value="True" />
-        <Setter Property="CornerRadius" Value="4" />
-        <Setter Property="Height" Value="18" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Height" Value="20" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="Width" Value="26" />
+        <Setter Property="Width" Value="28" />
     </Style>
     <Style Selector="Border.flag controls|LineIcon">
         <Setter Property="Foreground" Value="{DynamicResource DsTertiaryBrush}" />
-        <Setter Property="Height" Value="12" />
-        <Setter Property="Width" Value="12" />
+        <Setter Property="Height" Value="14" />
+        <Setter Property="Width" Value="14" />
     </Style>
     <Style Selector="Border.flag Image">
         <Setter Property="Stretch" Value="UniformToFill" />
     </Style>
-
     <Style Selector="Border.segments">
         <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="Padding" Value="2" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="3" />
     </Style>
-
     <Style Selector="Button.star.on">
-        <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource DsWarnBrush}" />
     </Style>
     <Style Selector="Button.star.on controls|LineIcon">
         <Setter Property="IsFilled" Value="True" />
     </Style>
-
-    <!--  Row actions stay hidden until the row is hovered or selected  -->
-    <Style Selector="ListBoxItem StackPanel.actions">
-        <Setter Property="Opacity" Value="0" />
-        <Setter Property="Transitions">
-            <Transitions>
-                <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
-            </Transitions>
-        </Setter>
-    </Style>
-    <Style Selector="ListBoxItem:pointerover StackPanel.actions">
-        <Setter Property="Opacity" Value="1" />
-    </Style>
-    <Style Selector="ListBoxItem:selected StackPanel.actions">
-        <Setter Property="Opacity" Value="1" />
-    </Style>
-    <Style Selector="ListBoxItem StackPanel.actions Button">
-        <Setter Property="Focusable" Value="False" />
-    </Style>
-    <Style Selector="ListBoxItem StackPanel.actions Button:pointerover">
-        <Setter Property="Background" Value="{DynamicResource DsHoverBrush}" />
-    </Style>
-
     <!--  Lists  -->
     <Style Selector="ListBox.rows ListBoxItem">
-        <Setter Property="MinHeight" Value="56" />
-        <Setter Property="Margin" Value="0,1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="MinHeight" Value="60" />
     </Style>
-    <Style Selector="ListBox.rows.compact ListBoxItem">
+    <Style Selector="ListBox.rows Button.icon:pointerover">
+        <Setter Property="Background" Value="{DynamicResource DsHoverBrush}" />
+    </Style>
+    <Style Selector="ListBox.rows Button">
+        <Setter Property="Focusable" Value="False" />
+    </Style>
+    <Style Selector="ListBox.compact ListBoxItem">
         <Setter Property="MinHeight" Value="44" />
-        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="Padding" Value="10,4" />
     </Style>
     <Style Selector="ListBoxItem.dropTarget">
-        <Setter Property="BorderBrush" Value="{DynamicResource DsTertiaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
     </Style>
-
     <Style Selector="ListBox.chips ListBoxItem">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
-        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="CornerRadius" Value="8" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Foreground" Value="{DynamicResource DsSecondaryBrush}" />
-        <Setter Property="Margin" Value="0,0,8,8" />
-        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="Margin" Value="0,0,4,4" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="12,6" />
     </Style>
     <Style Selector="ListBox.chips ListBoxItem:pointerover">
         <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
     </Style>
     <Style Selector="ListBox.chips ListBoxItem:selected">
-        <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource DsBorderStrongBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource DsAccentTextBrush}" />
     </Style>
-
     <Style Selector="ListBox.nav ListBoxItem">
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Foreground" Value="{DynamicResource DsSecondaryBrush}" />
-        <Setter Property="Height" Value="40" />
-        <Setter Property="Margin" Value="0,2" />
-        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Margin" Value="2,0" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="14,6" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem:pointerover">
         <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem:selected">
         <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
-        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
     </Style>
-    <Style Selector="ListBox.nav Border.mark">
-        <Setter Property="Background" Value="{DynamicResource DsAccentBrush}" />
-        <Setter Property="CornerRadius" Value="1.5" />
-        <Setter Property="Height" Value="16" />
-        <Setter Property="HorizontalAlignment" Value="Left" />
-        <Setter Property="IsVisible" Value="False" />
-        <Setter Property="Margin" Value="-12,0,0,0" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="Width" Value="3" />
-    </Style>
-    <Style Selector="ListBox.nav ListBoxItem:selected Border.mark">
-        <Setter Property="IsVisible" Value="True" />
-    </Style>
-    <Style Selector="Border.compact StackPanel &gt; TextBlock">
-        <Setter Property="IsVisible" Value="False" />
-    </Style>
-
-    <Style Selector="Border.compact Border.badge">
-        <Setter Property="Opacity" Value="0" />
-    </Style>
-
     <!--  Shown in place of an empty list  -->
     <Style Selector="StackPanel.empty">
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Margin" Value="24" />
         <Setter Property="Spacing" Value="8" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="StackPanel.empty controls|LineIcon">
         <Setter Property="Foreground" Value="{DynamicResource DsTertiaryBrush}" />
         <Setter Property="Height" Value="28" />
-        <Setter Property="Margin" Value="0,0,0,4" />
         <Setter Property="Width" Value="28" />
     </Style>
     <Style Selector="StackPanel.empty TextBlock">
@@ -246,27 +233,11 @@
         <Setter Property="TextAlignment" Value="Center" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
-
-    <!--  Shared behaviour of the remaining controls  -->
+    <!--  Remaining controls  -->
     <Style Selector="ScrollViewer">
         <Setter Property="AllowAutoHide" Value="False" />
     </Style>
     <Style Selector="TextBox">
-        <Setter Property="ScrollViewer.AllowAutoHide" Value="False" />
-    </Style>
-    <Style Selector="PathIcon">
-        <Setter Property="Width" Value="16" />
-        <Setter Property="Height" Value="16" />
-        <Setter Property="Foreground" Value="{DynamicResource DsSecondaryBrush}" />
-    </Style>
-    <Style Selector="TabControl">
-        <Setter Property="Theme" Value="{StaticResource LineTabControl}" />
-    </Style>
-    <Style Selector="TabStrip">
-        <Setter Property="Theme" Value="{StaticResource LineTabStrip}" />
-    </Style>
-    <Style Selector="DataGrid">
-        <Setter Property="RowHeight" Value="40" />
         <Setter Property="ScrollViewer.AllowAutoHide" Value="False" />
     </Style>
     <Style Selector="avaloniaEdit|TextEditor">
@@ -274,10 +245,9 @@
         <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, monospace" />
         <Setter Property="FontSize" Value="13" />
     </Style>
-
     <Style Selector="dialogHost|DialogHost">
         <Setter Property="Background" Value="{DynamicResource DsCardBrush}" />
         <Setter Property="OverlayBackground" Value="{DynamicResource DsOverlayBrush}" />
-        <Setter Property="dialogHost:DialogHostStyle.CornerRadius" Value="12" />
+        <Setter Property="dialogHost:DialogHostStyle.CornerRadius" Value="16" />
     </Style>
 </Styles>

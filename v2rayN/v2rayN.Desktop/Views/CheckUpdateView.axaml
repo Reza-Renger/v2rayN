@@ -7,108 +7,49 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
-    d:DesignHeight="600"
+    d:DesignHeight="450"
     d:DesignWidth="800"
+    mc:Ignorable="d"
+    Width="600"
     x:DataType="vms:CheckUpdateViewModel"
-    Design.DataContext="{x:Static dd:DesignData.CheckUpdate}"
-    mc:Ignorable="d">
-
-    <DockPanel Margin="{StaticResource Margin8}">
-        <Border
-            Margin="{StaticResource Margin4}"
-            VerticalAlignment="Center"
-            DockPanel.Dock="Bottom"
-            Theme="{DynamicResource CardBorder}">
-
-            <StackPanel
-                Margin="{StaticResource Margin4}"
-                HorizontalAlignment="Center"
-                Orientation="Horizontal">
-
-                <TextBlock
-                    Margin="{StaticResource Margin4}"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Center"
-                    Text="{x:Static resx:ResUI.TbSettingsEnableUpdateViaProxy}" />
-                <ToggleSwitch
-                    x:Name="togEnableUpdateViaProxy"
-                    Margin="{StaticResource Margin4}"
-                    HorizontalAlignment="Left" />
-
-                <Button
-                    x:Name="btnCheckOnly"
-                    MinWidth="100"
-                    Margin="{StaticResource Margin4}"
-                    Content="{x:Static resx:ResUI.menuCheckOnly}" />
-
-                <Button
-                    x:Name="btnCheckUpdate"
-                    MinWidth="100"
-                    Margin="{StaticResource Margin4}"
-                    Content="{x:Static resx:ResUI.menuCheckAndUpdate}" />
+    Design.DataContext="{x:Static dd:DesignData.CheckUpdate}">
+    <StackPanel Margin="28,24" Spacing="16">
+        <TextBlock Classes="heading" Text="{x:Static resx:ResUI.menuCheckUpdate}" />
+        <ItemsControl x:Name="lstCheckUpdates" ItemsSource="{Binding CheckUpdateModels}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid MinHeight="52" ColumnDefinitions="*,Auto">
+                        <CheckBox IsChecked="{Binding IsSelected}">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding CoreTypeForStorage}" />
+                                <TextBlock Classes="caption" Text="{Binding Remarks}" />
+                            </StackPanel>
+                        </CheckBox>
+                        <CheckBox
+                            Grid.Column="1"
+                            Margin="12,0,0,0"
+                            Content="{x:Static resx:ResUI.TbSettingsEnableCheckPreReleaseUpdate}"
+                            IsChecked="{Binding IsCheckPreRelease}"
+                            IsVisible="{Binding ShowCheckPreRelease}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Grid Classes="field" ColumnDefinitions="*,24,340">
+            <StackPanel Classes="label">
+                <TextBlock Text="{x:Static resx:ResUI.TbSettingsEnableUpdateViaProxy}" />
             </StackPanel>
-        </Border>
-
-        <Border
-            Margin="{StaticResource Margin4}"
-            VerticalAlignment="Center"
-            Theme="{DynamicResource CardBorder}">
-
-            <ListBox
-                x:Name="lstCheckUpdates"
-                BorderThickness="1"
-                ItemsSource="{Binding CheckUpdateModels}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Panel Width="680" VerticalAlignment="Center">
-                            <Grid ColumnDefinitions="1*,3*,1*,3*" RowDefinitions="Auto">
-                                <ToggleSwitch
-                                    x:Name="togAutoRefresh"
-                                    Grid.Column="0"
-                                    Margin="{StaticResource Margin4}"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Center"
-                                    IsChecked="{Binding IsSelected}" />
-
-                                <DockPanel
-                                    Grid.Column="1"
-                                    Margin="{StaticResource MarginLr4}"
-                                    IsVisible="{Binding ShowCheckPreRelease}">
-                                    <ToggleSwitch
-                                        Margin="{StaticResource Margin4}"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Center"
-                                        IsChecked="{Binding IsCheckPreRelease}"
-                                        OffContent=""
-                                        OnContent="" />
-                                    <TextBlock
-                                        Margin="{StaticResource Margin4}"
-                                        VerticalAlignment="Center"
-                                        Text="{x:Static resx:ResUI.TbSettingsEnableCheckPreReleaseUpdate}"
-                                        TextWrapping="Wrap" />
-                                </DockPanel>
-
-                                <TextBlock
-                                    Grid.Column="2"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Center"
-                                    Text="{Binding CoreTypeForStorage}" />
-                                <TextBlock
-                                    Grid.Column="3"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Center"
-                                    Text="{Binding Remarks}"
-                                    TextWrapping="WrapWithOverflow" />
-                            </Grid>
-                        </Panel>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ListBox>
-        </Border>
-    </DockPanel>
+            <ToggleSwitch Grid.Column="2" x:Name="togEnableUpdateViaProxy" />
+        </Grid>
+        <StackPanel
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="8">
+            <Button x:Name="btnCheckOnly" Content="{x:Static resx:ResUI.menuCheckOnly}" />
+            <Button
+                x:Name="btnCheckUpdate"
+                Classes="primary"
+                Content="{x:Static resx:ResUI.menuCheckAndUpdate}" />
+        </StackPanel>
+    </StackPanel>
 </UserControl>

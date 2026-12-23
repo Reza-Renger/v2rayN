@@ -44,6 +44,7 @@ public partial class AddGroupServerWindow : WindowBase<AddGroupServerViewModel>
             this.Bind(ViewModel, vm => vm.SelectedChild, v => v.lstChild.SelectedItem).DisposeWith(disposables);
 
             this.BindCommand(ViewModel, vm => vm.AddCmd, v => v.menuAddChildServer).DisposeWith(disposables);
+            this.BindCommand(ViewModel, vm => vm.AddCmd, v => v.btnAddChild).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.RemoveCmd, v => v.menuRemoveChildServer).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.MoveTopCmd, v => v.menuMoveTop).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.MoveUpCmd, v => v.menuMoveUp).DisposeWith(disposables);
@@ -54,7 +55,11 @@ public partial class AddGroupServerWindow : WindowBase<AddGroupServerViewModel>
 
             if (ConfigTextHandler.Config.UiItem.EnableDragDropSort && !_isDndRegistered)
             {
-                DataGridDragSort.Attach(lstChild, new DataGridRowReorderHandler());
+                ListBoxReorder.Attach(lstChild, (from, to) =>
+                {
+                    ViewModel?.ChildItemsObs.Move(from, to);
+                    return Task.CompletedTask;
+                });
                 _isDndRegistered = true;
             }
         });

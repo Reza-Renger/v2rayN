@@ -9,239 +9,271 @@
     xmlns:views="clr-namespace:v2rayN.Desktop.Views"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:HomeViewModel">
-    <ScrollViewer x:Name="scroller">
-        <Panel x:Name="viewport">
-            <Grid
-                MaxWidth="1040"
-                Margin="24"
-                RowDefinitions="5*,16,4*">
-                <Border Classes="card">
-                    <StackPanel
+    <ScrollViewer>
+        <StackPanel
+            MaxWidth="520"
+            Margin="24,28,24,32"
+            Spacing="16">
+            <StackPanel Margin="0,0,0,8" Spacing="6">
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="12">
+                    <Ellipse
+                        Classes="dot"
+                        Classes.busy="{Binding IsConnecting}"
+                        Classes.on="{Binding IsConnected}" />
+                    <TextBlock
+                        FontSize="{DynamicResource DsFontSizeState}"
+                        FontWeight="SemiBold"
+                        Text="{Binding StateText}" />
+                </StackPanel>
+                <Panel MinHeight="20">
+                    <TextBlock
                         HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Spacing="8">
-                        <Button
-                            x:Name="btnConnect"
-                            Margin="0,0,0,8"
-                            AutomationProperties.Name="{Binding ActionText}"
-                            Classes.connected="{Binding IsConnected}"
-                            Classes.connecting="{Binding IsConnecting}"
-                            Theme="{StaticResource DsPowerButton}"
-                            ToolTip.Tip="{Binding ActionText}" />
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            FontSize="{DynamicResource DsFontSizeState}"
-                            FontWeight="SemiBold"
-                            Text="{Binding StateText}" />
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            Classes="muted"
-                            Text="{Binding DurationText}" />
-
+                        Classes="muted"
+                        IsVisible="{Binding IsConnected}"
+                        Text="{Binding DetailLine}"
+                        TextTrimming="CharacterEllipsis" />
+                </Panel>
+            </StackPanel>
+            <Button
+                x:Name="btnConnect"
+                Classes="big"
+                Classes.primary="{Binding !IsConnected}"
+                Content="{Binding ActionText}"
+                IsVisible="{Binding StatusBar.RunningServerType, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <Button
+                x:Name="btnImport"
+                Classes="big primary"
+                Content="{x:Static resx:ResUI.GbImport}"
+                IsVisible="{Binding StatusBar.RunningServerType, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+            <Border Classes="card list">
+                <StackPanel>
+                    <Panel IsVisible="{Binding !ChainEnabled}">
                         <Button
                             x:Name="btnServer"
-                            Margin="0,4"
-                            Classes="pill"
-                            IsVisible="{Binding StatusBar.RunningServerType, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                            ToolTip.Tip="{x:Static resx:ResUI.GbActiveServer}">
-                            <StackPanel Orientation="Horizontal" Spacing="10">
+                            Classes="row"
+                            IsVisible="{Binding StatusBar.RunningServerType, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
                                 <Border Classes="flag">
                                     <Panel>
                                         <controls:LineIcon Data="{StaticResource IconGlobe}" />
                                         <Image Source="{Binding CountryCode, Converter={x:Static conv:FlagConverter.ToImage}}" />
                                     </Panel>
                                 </Border>
-                                <TextBlock
-                                    MaxWidth="280"
+                                <StackPanel
+                                    Grid.Column="1"
+                                    Margin="14,0"
                                     VerticalAlignment="Center"
-                                    FontWeight="Medium"
-                                    Text="{Binding StatusBar.RunningServerName}"
-                                    TextTrimming="CharacterEllipsis" />
+                                    Spacing="2">
+                                    <TextBlock Text="{Binding StatusBar.RunningServerName}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Classes="caption" Text="{Binding StatusBar.RunningServerType}" />
+                                </StackPanel>
                                 <TextBlock
-                                    VerticalAlignment="Center"
-                                    Classes="muted"
-                                    Text="{Binding StatusBar.RunningServerType}" />
-                                <Border
+                                    Grid.Column="2"
+                                    Margin="0,0,10,0"
+                                    IsVisible="{Binding HasDelay}"
                                     Classes="ping"
                                     Classes.fair="{Binding DelayText, Converter={x:Static conv:PingConverter.IsFair}}"
                                     Classes.good="{Binding DelayText, Converter={x:Static conv:PingConverter.IsGood}}"
                                     Classes.poor="{Binding DelayText, Converter={x:Static conv:PingConverter.IsPoor}}"
-                                    IsVisible="{Binding HasDelay}">
-                                    <TextBlock Text="{Binding DelayText}" />
-                                </Border>
-                            </StackPanel>
-                        </Button>
-
-                        <Button
-                            x:Name="btnImport"
-                            Margin="0,4"
-                            Classes="primary"
-                            Content="{x:Static resx:ResUI.GbImport}"
-                            IsVisible="{Binding StatusBar.RunningServerType, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
-
-                        <views:ModeSelector Margin="0,0,0,4" DataContext="{Binding StatusBar}" />
-
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            Classes="caption"
-                            Text="{Binding RoutingLine, Converter={x:Static conv:RowText.ReadableName}}"
-                            TextAlignment="Center"
-                            TextWrapping="Wrap" />
-                    </StackPanel>
-                </Border>
-
-                <Grid Grid.Row="2" ColumnDefinitions="*,16,*">
-                    <Border Classes="card">
-                        <DockPanel>
-                            <TextBlock
-                                Margin="0,0,0,16"
-                                Classes="heading"
-                                DockPanel.Dock="Top"
-                                Text="{x:Static resx:ResUI.GbNetworkTraffic}" />
-                            <Grid ColumnDefinitions="*,32,*">
-                                <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*,Auto">
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <controls:LineIcon
-                                            Width="14"
-                                            Height="14"
-                                            VerticalAlignment="Center"
-                                            Data="{StaticResource IconDown}"
-                                            Foreground="{DynamicResource DsTertiaryBrush}" />
-                                        <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbDownload}" />
-                                    </StackPanel>
-                                    <TextBlock
-                                        Grid.Row="1"
-                                        Margin="0,4,0,0"
-                                        FontSize="{DynamicResource DsFontSizeTitle}"
-                                        FontWeight="SemiBold"
-                                        Text="{Binding DownSpeedText}"
-                                        TextTrimming="CharacterEllipsis" />
-                                    <controls:Sparkline
-                                        Grid.Row="2"
-                                        MinHeight="32"
-                                        Margin="0,12"
-                                        Opacity="0.75"
-                                        Stroke="{DynamicResource DsAccentBrush}"
-                                        Values="{Binding DownHistory}" />
-                                    <TextBlock
-                                        Grid.Row="3"
-                                        Classes="caption"
-                                        Text="{Binding DownTotalText}" />
-                                </Grid>
-                                <Grid Grid.Column="2" RowDefinitions="Auto,Auto,*,Auto">
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <controls:LineIcon
-                                            Width="14"
-                                            Height="14"
-                                            VerticalAlignment="Center"
-                                            Data="{StaticResource IconUp}"
-                                            Foreground="{DynamicResource DsTertiaryBrush}" />
-                                        <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbUpload}" />
-                                    </StackPanel>
-                                    <TextBlock
-                                        Grid.Row="1"
-                                        Margin="0,4,0,0"
-                                        FontSize="{DynamicResource DsFontSizeTitle}"
-                                        FontWeight="SemiBold"
-                                        Text="{Binding UpSpeedText}"
-                                        TextTrimming="CharacterEllipsis" />
-                                    <controls:Sparkline
-                                        Grid.Row="2"
-                                        MinHeight="32"
-                                        Margin="0,12"
-                                        Opacity="0.75"
-                                        Stroke="{DynamicResource DsTertiaryBrush}"
-                                        Values="{Binding UpHistory}" />
-                                    <TextBlock
-                                        Grid.Row="3"
-                                        Classes="caption"
-                                        Text="{Binding UpTotalText}" />
-                                </Grid>
+                                    Text="{Binding DelayText}" />
+                                <Panel Grid.Column="3">
+                                    <controls:LineIcon
+                                        Width="16"
+                                        Height="16"
+                                        Foreground="{DynamicResource DsTertiaryBrush}"
+                                        Data="{StaticResource IconChevronRight}" />
+                                </Panel>
                             </Grid>
-                        </DockPanel>
-                    </Border>
-
-                    <Border
-                        Grid.Column="2"
-                        Padding="12"
-                        Classes="card">
-                        <DockPanel>
-                            <DockPanel Margin="8,4,0,8" DockPanel.Dock="Top">
-                                <Button
-                                    x:Name="btnAllServers"
-                                    Classes="ghost"
-                                    Content="{x:Static resx:ResUI.GbAllServers}"
-                                    DockPanel.Dock="Right" />
-                                <TextBlock
-                                    Classes="heading"
-                                    Text="{x:Static resx:ResUI.GbFavorites}"
-                                    TextTrimming="CharacterEllipsis"
-                                    ToolTip.Tip="{x:Static resx:ResUI.GbQuickSwitchHint}" />
-                            </DockPanel>
-                            <Panel>
-                                <StackPanel Classes="empty" IsVisible="{Binding !QuickServers.Count}">
-                                    <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbNoServers}" />
-                                </StackPanel>
-                                <ListBox
-                                    x:Name="lstQuick"
-                                    Classes="rows compact"
-                                    ItemsSource="{Binding QuickServers}">
-                                    <ListBox.ItemTemplate>
-                                        <DataTemplate x:DataType="dto:HomeServerItem">
-                                            <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto">
-                                                <Button
-                                                    Classes="icon star"
-                                                    Classes.on="{Binding IsFavorite}"
-                                                    Click="BtnFavorite_Click"
-                                                    ToolTip.Tip="{x:Static resx:ResUI.GbFavorite}">
-                                                    <controls:LineIcon
-                                                        Width="16"
-                                                        Height="16"
-                                                        Data="{StaticResource IconStar}" />
-                                                </Button>
-                                                <Border
-                                                    Grid.Column="1"
-                                                    Margin="8,0,12,0"
-                                                    Classes="flag">
-                                                    <Panel>
-                                                        <controls:LineIcon Data="{StaticResource IconGlobe}" />
-                                                        <Image Source="{Binding CountryCode, Converter={x:Static conv:FlagConverter.ToImage}}" />
-                                                    </Panel>
-                                                </Border>
-                                                <TextBlock
-                                                    Grid.Column="2"
-                                                    VerticalAlignment="Center"
-                                                    Text="{Binding Profile.Remarks}"
-                                                    TextTrimming="CharacterEllipsis" />
-                                                <Ellipse
-                                                    Grid.Column="3"
-                                                    Margin="8,0,0,0"
-                                                    Classes="dot on"
-                                                    IsVisible="{Binding Profile.IsActive}" />
-                                                <TextBlock
-                                                    Grid.Column="4"
-                                                    Margin="8,0"
-                                                    VerticalAlignment="Center"
-                                                    Classes="caption"
-                                                    Text="{Binding Profile.ConfigType}" />
-                                                <Border
-                                                    Grid.Column="5"
-                                                    Classes="ping"
-                                                    Classes.fair="{Binding Profile.DelayVal, Converter={x:Static conv:PingConverter.IsFair}}"
-                                                    Classes.good="{Binding Profile.DelayVal, Converter={x:Static conv:PingConverter.IsGood}}"
-                                                    Classes.poor="{Binding Profile.DelayVal, Converter={x:Static conv:PingConverter.IsPoor}}"
-                                                    IsVisible="{Binding Profile.DelayVal, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-                                                    <TextBlock Text="{Binding Profile.DelayVal, Converter={x:Static conv:PingConverter.ToText}}" />
-                                                </Border>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ListBox.ItemTemplate>
-                                </ListBox>
+                        </Button>
+                    </Panel>
+                    <Button
+                        x:Name="btnChainEntry"
+                        Classes="row"
+                        IsVisible="{Binding ChainEnabled}">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Border Classes="flag">
+                                <Panel>
+                                    <controls:LineIcon Data="{StaticResource IconGlobe}" />
+                                    <Image Source="{Binding ChainEntryCountry, Converter={x:Static conv:FlagConverter.ToImage}}" />
+                                </Panel>
+                            </Border>
+                            <StackPanel
+                                Grid.Column="1"
+                                Margin="14,0"
+                                VerticalAlignment="Center"
+                                Spacing="2">
+                                <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbChainStage1}" />
+                                <TextBlock Text="{Binding ChainEntryText}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Panel Grid.Column="2">
+                                <controls:LineIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="{DynamicResource DsTertiaryBrush}"
+                                    Data="{StaticResource IconChevronRight}" />
                             </Panel>
-                        </DockPanel>
-                    </Border>
-                </Grid>
+                        </Grid>
+                    </Button>
+                    <Button
+                        x:Name="btnChainExit"
+                        Classes="row"
+                        IsVisible="{Binding ChainEnabled}">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Border Classes="flag">
+                                <Panel>
+                                    <controls:LineIcon Data="{StaticResource IconGlobe}" />
+                                    <Image Source="{Binding CountryCode, Converter={x:Static conv:FlagConverter.ToImage}}" />
+                                </Panel>
+                            </Border>
+                            <StackPanel
+                                Grid.Column="1"
+                                Margin="14,0"
+                                VerticalAlignment="Center"
+                                Spacing="2">
+                                <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbChainStage2}" />
+                                <TextBlock Text="{Binding ChainExitText}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Panel Grid.Column="2">
+                                <controls:LineIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="{DynamicResource DsTertiaryBrush}"
+                                    Data="{StaticResource IconChevronRight}" />
+                            </Panel>
+                        </Grid>
+                    </Button>
+                    <Grid
+                        MinHeight="60"
+                        Margin="14,4"
+                        ColumnDefinitions="*,16,Auto">
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbChainTitle}" />
+                            <Panel>
+                                <TextBlock
+                                    Classes="caption"
+                                    IsVisible="{Binding !ChainEnabled}"
+                                    Text="{x:Static resx:ResUI.GbChainDesc}" />
+                                <StackPanel
+                                    IsVisible="{Binding ChainEnabled}"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                                    <TextBlock
+                                        MaxWidth="160"
+                                        Classes="muted"
+                                        Text="{Binding ChainEntryText}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <controls:LineIcon
+                                        Width="14"
+                                        Height="14"
+                                        VerticalAlignment="Center"
+                                        Foreground="{DynamicResource DsAccentTextBrush}"
+                                        Data="{StaticResource IconArrow}" />
+                                    <TextBlock
+                                        MaxWidth="160"
+                                        Classes="muted"
+                                        Text="{Binding ChainExitText}"
+                                        TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Panel>
+                        </StackPanel>
+                        <ToggleSwitch
+                            x:Name="togChain"
+                            Grid.Column="2"
+                            AutomationProperties.Name="{x:Static resx:ResUI.GbChainTitle}"
+                            IsChecked="{Binding ChainEnabled}" />
+                    </Grid>
+                    <views:ModeSelector Margin="8,8,8,8" DataContext="{Binding StatusBar}" />
+                </StackPanel>
+            </Border>
+            <Grid Margin="14,0" ColumnDefinitions="*,*,*">
+                <StackPanel
+                    Grid.Column="0"
+                    HorizontalAlignment="Left"
+                    Spacing="2">
+                    <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbDownload}" />
+                    <TextBlock Text="{Binding DownSpeedText}" />
+                </StackPanel>
+                <StackPanel
+                    Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    Spacing="2">
+                    <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbUpload}" />
+                    <TextBlock Text="{Binding UpSpeedText}" />
+                </StackPanel>
+                <StackPanel
+                    Grid.Column="2"
+                    HorizontalAlignment="Right"
+                    Spacing="2">
+                    <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbSessionTotal}" />
+                    <TextBlock Text="{Binding SessionTotalText}" />
+                </StackPanel>
             </Grid>
-        </Panel>
+            <StackPanel IsVisible="{Binding QuickServers.Count}" Spacing="4">
+                <Grid Margin="14,4,0,0" ColumnDefinitions="*,Auto">
+                    <TextBlock
+                        Classes="heading"
+                        ToolTip.Tip="{x:Static resx:ResUI.GbQuickSwitchHint}"
+                        Text="{x:Static resx:ResUI.GbFavorites}" />
+                    <Button
+                        x:Name="btnAllServers"
+                        Grid.Column="1"
+                        Classes="ghost"
+                        Content="{x:Static resx:ResUI.GbAllServers}" />
+                </Grid>
+                <Border Classes="card list">
+                    <ListBox
+                        x:Name="lstQuick"
+                        MaxHeight="228"
+                        Classes="rows compact"
+                        ItemsSource="{Binding QuickServers}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="dto:HomeServerItem">
+                                <Grid Background="Transparent" ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                                    <Border Classes="flag">
+                                        <Panel>
+                                            <controls:LineIcon Data="{StaticResource IconGlobe}" />
+                                            <Image Source="{Binding CountryCode, Converter={x:Static conv:FlagConverter.ToImage}}" />
+                                        </Panel>
+                                    </Border>
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Margin="14,0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Profile.Remarks}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <Ellipse
+                                        Grid.Column="2"
+                                        Margin="0,0,12,0"
+                                        Classes="dot current"
+                                        IsVisible="{Binding Profile.IsActive}" />
+                                    <TextBlock
+                                        Grid.Column="3"
+                                        Margin="0,0,8,0"
+                                        Classes="ping"
+                                        Classes.fair="{Binding Profile.DelayVal, Converter={x:Static conv:PingConverter.IsFair}}"
+                                        Classes.good="{Binding Profile.DelayVal, Converter={x:Static conv:PingConverter.IsGood}}"
+                                        Classes.poor="{Binding Profile.DelayVal, Converter={x:Static conv:PingConverter.IsPoor}}"
+                                        Text="{Binding Profile.DelayVal, Converter={x:Static conv:PingConverter.ToText}}" />
+                                    <Button
+                                        Grid.Column="4"
+                                        Classes="icon star"
+                                        Classes.on="{Binding IsFavorite}"
+                                        Click="BtnFavorite_Click"
+                                        ToolTip.Tip="{x:Static resx:ResUI.GbFavorite}">
+                                        <controls:LineIcon
+                                            Width="16"
+                                            Height="16"
+                                            Data="{StaticResource IconStar}" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+            </StackPanel>
+        </StackPanel>
     </ScrollViewer>
 </UserControl>

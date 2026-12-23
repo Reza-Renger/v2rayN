@@ -89,13 +89,8 @@ public partial class SubscriptionsView : ReactiveUserControl<SubSettingViewModel
         }
     }
 
-    private async void BtnEdit_Click(object? sender, RoutedEventArgs e)
+    private void BtnMore_Click(object? sender, RoutedEventArgs e)
     {
-        if (ViewModel != null && sender is Button { DataContext: SubItem item })
-        {
-            lstSubscription.SelectedItem = item;
-            ViewModel.SelectedSource = item;
-            await ViewModel.EditSubAsync(false);
-        }
+        RowMenu.Open(lstSubscription, sender);
     }
 }

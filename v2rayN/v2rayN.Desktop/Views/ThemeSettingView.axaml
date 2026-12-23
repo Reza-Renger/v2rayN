@@ -4,43 +4,38 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:dto="clr-namespace:ServiceLib.Models.Dto;assembly=ServiceLib"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
-    xmlns:vms="clr-namespace:v2rayN.Desktop.ViewModels"
-    x:DataType="vms:ThemeSettingViewModel">
+    xmlns:dvms="clr-namespace:v2rayN.Desktop.ViewModels"
+    x:DataType="dvms:ThemeSettingViewModel">
     <StackPanel>
         <Grid
-            MinHeight="56"
-            Margin="12,0"
+            MinHeight="52"
+            Margin="14,0"
             ColumnDefinitions="*,Auto">
             <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbSettingsTheme}" />
             <ComboBox
                 x:Name="cmbCurrentTheme"
                 Grid.Column="1"
-                Width="240"
-                VerticalAlignment="Center" />
+                Width="240" />
         </Grid>
-        <Border Classes="line" />
         <Grid
-            MinHeight="56"
-            Margin="12,0"
+            MinHeight="52"
+            Margin="14,0"
             ColumnDefinitions="*,Auto">
             <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbSettingsFontSize}" />
             <ComboBox
                 x:Name="cmbCurrentFontSize"
                 Grid.Column="1"
-                Width="240"
-                VerticalAlignment="Center" />
+                Width="240" />
         </Grid>
-        <Border Classes="line" />
         <Grid
-            MinHeight="56"
-            Margin="12,0"
+            MinHeight="52"
+            Margin="14,0"
             ColumnDefinitions="*,Auto">
             <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbSettingsLanguage}" />
             <ComboBox
                 x:Name="cmbCurrentLanguage"
                 Grid.Column="1"
                 Width="240"
-                VerticalAlignment="Center"
                 DisplayMemberBinding="{CompiledBinding Display, x:DataType=dto:LanguageOption}"
                 SelectedValueBinding="{CompiledBinding Value, x:DataType=dto:LanguageOption}" />
         </Grid>

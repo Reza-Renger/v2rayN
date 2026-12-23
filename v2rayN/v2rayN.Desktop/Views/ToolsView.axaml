@@ -9,29 +9,33 @@
     x:DataType="vms:ToolsViewModel">
     <ScrollViewer>
         <StackPanel
-            MaxWidth="760"
-            Margin="24"
+            MaxWidth="640"
+            Margin="24,16,24,32"
             Spacing="16">
-            <StackPanel Orientation="Horizontal" Spacing="8">
+            <StackPanel
+                Orientation="Horizontal"
+                Spacing="8"
+                DockPanel.Dock="Top">
                 <Button
                     x:Name="btnBack"
                     Classes="icon"
-                    ToolTip.Tip="{x:Static resx:ResUI.GbNavSettings}">
+                    ToolTip.Tip="{x:Static resx:ResUI.GbNavSettings}"
+                    AutomationProperties.Name="{x:Static resx:ResUI.GbNavSettings}">
                     <controls:LineIcon Data="{StaticResource IconChevronLeft}" />
                 </Button>
                 <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbTools}" />
             </StackPanel>
             <Border Classes="card">
                 <StackPanel Spacing="12">
-                    <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbSpeedTitle}" />
-                    <TextBlock
-                        Classes="muted"
-                        Text="{x:Static resx:ResUI.GbSpeedDesc}"
-                        TextWrapping="Wrap" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbSpeedTitle}" />
+                    </Grid>
+                    <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbSpeedDesc}" />
                     <WrapPanel>
                         <Button
                             x:Name="btnSpeedActive"
                             Margin="0,0,8,8"
+                            Classes="primary"
                             Content="{x:Static resx:ResUI.GbSpeedActive}" />
                         <Button
                             x:Name="btnAllDelay"
@@ -44,93 +48,96 @@
                         <Button
                             x:Name="btnStopTests"
                             Margin="0,0,8,8"
+                            Classes="ghost"
                             Content="{x:Static resx:ResUI.GbSpeedStop}" />
                     </WrapPanel>
-                    <TextBlock
-                        FontWeight="SemiBold"
-                        Text="{Binding SpeedStatus}" />
+                    <TextBlock Text="{Binding SpeedStatus}" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
-
             <Border Classes="card">
                 <StackPanel Spacing="12">
-                    <DockPanel>
-                        <ToggleSwitch
-                            DockPanel.Dock="Right"
-                            IsChecked="{Binding FailoverEnabled}" />
+                    <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbFailoverTitle}" />
-                    </DockPanel>
-                    <TextBlock
-                        Classes="muted"
-                        Text="{x:Static resx:ResUI.GbFailoverDesc}"
-                        TextWrapping="Wrap" />
-                    <WrapPanel>
-                        <StackPanel Margin="0,0,16,8" Spacing="4">
-                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbFailoverInterval}" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding FailoverEnabled}" />
+                    </Grid>
+                    <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbFailoverDesc}" />
+                    <StackPanel>
+                        <Grid MinHeight="44" ColumnDefinitions="*,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbFailoverInterval}" />
                             <NumericUpDown
+                                Grid.Column="1"
                                 Width="160"
                                 FormatString="0"
                                 Increment="5"
                                 Maximum="600"
                                 Minimum="10"
                                 Value="{Binding FailoverInterval}" />
-                        </StackPanel>
-                        <StackPanel Margin="0,0,16,8" Spacing="4">
-                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbFailoverThreshold}" />
+                        </Grid>
+                        <Grid MinHeight="44" ColumnDefinitions="*,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbFailoverThreshold}" />
                             <NumericUpDown
+                                Grid.Column="1"
                                 Width="160"
                                 FormatString="0"
+                                Increment="1"
                                 Maximum="10"
                                 Minimum="1"
                                 Value="{Binding FailoverThreshold}" />
-                        </StackPanel>
-                        <Button
-                            x:Name="btnSaveFailover"
-                            Margin="0,0,0,8"
-                            VerticalAlignment="Bottom"
-                            Content="{x:Static resx:ResUI.GbFailoverSave}" />
-                    </WrapPanel>
+                        </Grid>
+                    </StackPanel>
+                    <Button
+                        x:Name="btnSaveFailover"
+                        HorizontalAlignment="Right"
+                        Content="{x:Static resx:ResUI.GbFailoverSave}" />
                 </StackPanel>
             </Border>
-
             <Border Classes="card">
                 <StackPanel Spacing="12">
-                    <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbScanTitle}" />
-                    <TextBlock
-                        Classes="muted"
-                        Text="{x:Static resx:ResUI.GbScanDesc}"
-                        TextWrapping="Wrap" />
-                    <Grid ColumnDefinitions="*,16,220">
-                        <StackPanel Grid.Column="0" Spacing="4">
-                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbScanRanges}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbScanTitle}" />
+                    </Grid>
+                    <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbScanDesc}" />
+                    <TextBlock Text="{x:Static resx:ResUI.GbScanRanges}" />
+                    <TextBox
+                        Height="140"
+                        Classes="TextArea"
+                        Text="{Binding ScanRanges}" />
+                    <StackPanel>
+                        <Grid MinHeight="44" ColumnDefinitions="*,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbScanHost}" />
                             <TextBox
-                                Height="190"
-                                AcceptsReturn="True"
-                                Text="{Binding ScanRanges}" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="2" Spacing="4">
-                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbScanHost}" />
-                            <TextBox Text="{Binding ScanHost}" />
-                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbScanCount}" />
+                                Grid.Column="1"
+                                Width="260"
+                                Text="{Binding ScanHost}" />
+                        </Grid>
+                        <Grid MinHeight="44" ColumnDefinitions="*,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbScanCount}" />
                             <NumericUpDown
+                                Grid.Column="1"
+                                Width="160"
                                 FormatString="0"
                                 Increment="50"
                                 Maximum="2000"
                                 Minimum="10"
                                 Value="{Binding ScanCount}" />
-                            <TextBlock Classes="muted" Text="{x:Static resx:ResUI.GbScanConcurrency}" />
+                        </Grid>
+                        <Grid MinHeight="44" ColumnDefinitions="*,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbScanConcurrency}" />
                             <NumericUpDown
+                                Grid.Column="1"
+                                Width="160"
                                 FormatString="0"
                                 Increment="8"
                                 Maximum="64"
                                 Minimum="1"
                                 Value="{Binding ScanConcurrency}" />
-                        </StackPanel>
-                    </Grid>
+                        </Grid>
+                    </StackPanel>
                     <WrapPanel>
                         <Button
                             x:Name="btnScan"
                             Margin="0,0,8,8"
+                            Classes="primary"
                             Content="{x:Static resx:ResUI.GbScanStart}" />
                         <Button
                             x:Name="btnCopyIp"
@@ -141,25 +148,28 @@
                             Margin="0,0,8,8"
                             Content="{x:Static resx:ResUI.GbScanApply}" />
                     </WrapPanel>
-                    <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsScanning}" />
-                    <TextBlock Text="{Binding ScanStatus}" TextWrapping="Wrap" />
+                    <TextBlock
+                        Classes="muted"
+                        Text="{Binding ScanStatus}"
+                        TextWrapping="Wrap" />
                     <ListBox
-                        Height="260"
+                        MaxHeight="260"
+                        Classes="rows compact"
                         ItemsSource="{Binding ScanResults}"
                         SelectedItem="{Binding SelectedResult}">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="dto:CdnScanResult">
-                                <Grid Background="Transparent" ColumnDefinitions="*,80,110,110">
+                                <Grid Background="Transparent" ColumnDefinitions="*,70,90,90">
                                     <TextBlock Text="{Binding Ip}" />
-                                    <TextBlock Grid.Column="1" Text="{Binding Colo}" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Classes="muted"
+                                        Text="{Binding Colo}" />
                                     <TextBlock
                                         Grid.Column="2"
                                         Classes="muted"
                                         Text="{Binding TcpText}" />
-                                    <TextBlock
-                                        Grid.Column="3"
-                                        FontWeight="SemiBold"
-                                        Text="{Binding TotalText}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding TotalText}" />
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>

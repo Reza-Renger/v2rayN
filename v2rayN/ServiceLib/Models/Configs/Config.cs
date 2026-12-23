@@ -12,6 +12,7 @@ public class Config
 
     #region other entities
 
+    public ChainItem? ChainItem { get; set; }
     public CheckUpdateItem CheckUpdateItem { get; set; }
     public ClashUIItem ClashUIItem { get; set; }
     public ConstItem ConstItem { get; set; }

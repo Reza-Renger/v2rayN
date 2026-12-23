@@ -8,13 +8,20 @@
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:SubSettingViewModel">
-    <DockPanel Margin="24">
-        <DockPanel Margin="0,0,0,16" DockPanel.Dock="Top">
+    <DockPanel MaxWidth="920" Margin="24,16,24,24">
+        <Grid
+            Margin="0,0,0,16"
+            ColumnDefinitions="Auto,*,Auto"
+            DockPanel.Dock="Top">
+            <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbNavSubscriptions}" />
             <StackPanel
-                DockPanel.Dock="Right"
+                Grid.Column="2"
                 Orientation="Horizontal"
                 Spacing="4">
-                <Button Classes="icon" ToolTip.Tip="{x:Static resx:ResUI.GbMore}">
+                <Button
+                    Classes="icon"
+                    ToolTip.Tip="{x:Static resx:ResUI.GbMore}"
+                    AutomationProperties.Name="{x:Static resx:ResUI.GbMore}">
                     <controls:LineIcon Data="{StaticResource IconMore}" />
                     <Button.Flyout>
                         <MenuFlyout Placement="BottomEdgeAlignedRight">
@@ -28,22 +35,24 @@
                     </Button.Flyout>
                 </Button>
                 <Button
+                    x:Name="btnUpdate"
+                    Margin="4,0"
+                    Content="{x:Static resx:ResUI.GbUpdate}"
+                    ToolTip.Tip="{x:Static resx:ResUI.GbUpdateTip}" />
+                <Button
                     x:Name="btnAdd"
-                    Margin="8,0,0,0"
                     Classes="primary"
                     Content="{x:Static resx:ResUI.GbAddSubscription}" />
             </StackPanel>
-            <TextBlock Classes="title" Text="{x:Static resx:ResUI.GbNavSubscriptions}" />
-        </DockPanel>
-
+        </Grid>
         <Border Classes="card list">
             <Panel>
                 <StackPanel Classes="empty" IsVisible="{Binding !SubItems.Count}">
                     <controls:LineIcon Data="{StaticResource IconSubscriptions}" />
                     <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbNoSubscriptions}" />
                     <TextBlock
-                        MaxWidth="360"
                         Classes="muted"
+                        MaxWidth="360"
                         Text="{x:Static resx:ResUI.GbNoSubscriptionsHint}" />
                 </StackPanel>
                 <ListBox
@@ -74,41 +83,37 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="entities:SubItem">
                             <Grid Background="Transparent" ColumnDefinitions="Auto,*,Auto,Auto">
-                                <controls:LineIcon Data="{StaticResource IconSubscriptions}" Foreground="{DynamicResource DsTertiaryBrush}" />
+                                <controls:LineIcon
+                                    Margin="4,0"
+                                    Foreground="{DynamicResource DsTertiaryBrush}"
+                                    Data="{StaticResource IconSubscriptions}" />
                                 <StackPanel
                                     Grid.Column="1"
-                                    Margin="14,0"
+                                    Margin="10,0,16,0"
                                     VerticalAlignment="Center"
                                     Spacing="2">
-                                    <TextBlock
-                                        FontWeight="Medium"
-                                        Text="{Binding Remarks}"
-                                        TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Remarks}" TextTrimming="CharacterEllipsis" />
                                     <TextBlock
                                         Classes="caption"
                                         Text="{Binding Converter={x:Static conv:RowText.Subscription}}"
-                                        TextTrimming="CharacterEllipsis" />
+                                        TextTrimming="CharacterEllipsis"
+                                        TextWrapping="NoWrap" />
                                 </StackPanel>
-                                <StackPanel
+                                <Border
                                     Grid.Column="2"
-                                    Margin="0,0,12,0"
-                                    Classes="actions"
-                                    Orientation="Horizontal">
-                                    <Button
-                                        Classes="icon"
-                                        Click="BtnEdit_Click"
-                                        ToolTip.Tip="{x:Static resx:ResUI.menuSubEdit}">
-                                        <controls:LineIcon Data="{StaticResource IconEdit}" />
-                                    </Button>
-                                </StackPanel>
-                                <Panel Grid.Column="3" VerticalAlignment="Center">
-                                    <Border Classes="tag on" IsVisible="{Binding Enabled}">
-                                        <TextBlock Text="{x:Static resx:ResUI.GbEnabled}" />
-                                    </Border>
-                                    <Border Classes="tag" IsVisible="{Binding !Enabled}">
-                                        <TextBlock Text="{x:Static resx:ResUI.GbDisabled}" />
-                                    </Border>
-                                </Panel>
+                                    Margin="0,0,8,0"
+                                    Classes="tag"
+                                    IsVisible="{Binding !Enabled}">
+                                    <TextBlock Text="{x:Static resx:ResUI.GbDisabled}" />
+                                </Border>
+                                <Button
+                                    Grid.Column="3"
+                                    Click="BtnMore_Click"
+                                    Classes="icon"
+                                    ToolTip.Tip="{x:Static resx:ResUI.GbMore}"
+                                    AutomationProperties.Name="{x:Static resx:ResUI.GbMore}">
+                                    <controls:LineIcon Data="{StaticResource IconMore}" />
+                                </Button>
                             </Grid>
                         </DataTemplate>
                     </ListBox.ItemTemplate>

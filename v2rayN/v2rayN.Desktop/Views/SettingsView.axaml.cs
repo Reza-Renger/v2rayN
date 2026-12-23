@@ -37,7 +37,7 @@ public partial class SettingsView : ReactiveUserControl<MainWindowViewModel>
     private void AddProjectLinks()
     {
         foreach (var it in CoreInfoManager.Instance.GetCoreInfo()
-            .Where(t => t.CoreType is not ECoreType.v2fly and not ECoreType.hysteria))
+            .Where(t => t.CoreType is not ECoreType.v2fly and not ECoreType.hysteria and not ECoreType.v2rayN))
         {
             var url = it.Url?.Replace("/releases", "");
             var link = new Button { Content = it.CoreType.ToString().Replace("_", "-") };

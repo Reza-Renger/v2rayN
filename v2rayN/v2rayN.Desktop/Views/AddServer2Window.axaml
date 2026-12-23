@@ -2,204 +2,116 @@
     x:Class="v2rayN.Desktop.Views.AddServer2Window"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     Title="{x:Static resx:ResUI.menuAddCustomServer}"
     Width="700"
-    Height="500"
+    Height="560"
+    MinWidth="620"
+    MinHeight="400"
     x:DataType="vms:AddServer2ViewModel"
     Design.DataContext="{x:Static dd:DesignData.AddServer2}"
     ShowInTaskbar="False"
-    WindowStartupLocation="CenterScreen"
-    mc:Ignorable="d">
-    <DockPanel Margin="{StaticResource Margin8}">
-        <StackPanel
-            Margin="{StaticResource Margin4}"
-            HorizontalAlignment="Center"
-            DockPanel.Dock="Bottom"
-            Orientation="Horizontal">
-            <Button
-                x:Name="btnSave"
-                MinWidth="100"
-                Content="{x:Static resx:ResUI.TbConfirm}"
-                IsDefault="True" />
-            <Button
-                x:Name="btnCancel"
-                MinWidth="100"
-                Margin="{StaticResource MarginLr8}"
-                Content="{x:Static resx:ResUI.TbCancel}"
-                IsCancel="True" />
-        </StackPanel>
-        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-            <Grid ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
-
-                <TextBlock
-                    Grid.Row="0"
-                    Grid.Column="0"
-                    Margin="{StaticResource Margin4}"
-                    Text="{x:Static resx:ResUI.menuServers}" />
-
-                <TextBlock
-                    Grid.Row="1"
-                    Grid.Column="0"
-                    Margin="{StaticResource Margin4}"
-                    VerticalAlignment="Center"
-                    Text="{x:Static resx:ResUI.TbRemarks}" />
-
-                <TextBox
-                    x:Name="txtRemarks"
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    Width="400"
-                    Margin="{StaticResource Margin4}"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Center" />
-
-                <TextBlock
-                    Grid.Row="2"
-                    Grid.Column="0"
-                    Margin="{StaticResource Margin4}"
-                    VerticalAlignment="Center"
-                    Text="{x:Static resx:ResUI.TbAddress}" />
-                <TextBox
-                    x:Name="txtAddress"
-                    Grid.Row="2"
-                    Grid.Column="1"
-                    Width="400"
-                    Margin="{StaticResource Margin4}"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Center"
-                    IsReadOnly="True" />
+    WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="24,20">
+        <Border Classes="footer" DockPanel.Dock="Bottom">
+            <Grid ColumnDefinitions="*,Auto">
                 <StackPanel
-                    Grid.Row="2"
-                    Grid.Column="2"
-                    VerticalAlignment="Center"
-                    Orientation="Horizontal">
-                    <Button
-                        x:Name="btnBrowse"
-                        Margin="{StaticResource MarginLr4}"
-                        Content="{x:Static resx:ResUI.TbBrowse}" />
-                    <Button
-                        x:Name="btnEdit"
-                        Margin="{StaticResource MarginLr4}"
-                        Content="{x:Static resx:ResUI.TbEdit}" />
-                </StackPanel>
-
-                <TextBlock
-                    Grid.Row="3"
-                    Grid.Column="0"
-                    Margin="{StaticResource Margin4}"
-                    VerticalAlignment="Center"
-                    Text="{x:Static resx:ResUI.TbCoreType}" />
-                <ComboBox
-                    x:Name="cmbCoreType"
-                    Grid.Row="3"
                     Grid.Column="1"
-                    Width="200"
-                    Margin="{StaticResource Margin4}"
-                    HorizontalAlignment="Left"
-                    MaxDropDownHeight="1000" />
-
-                <Separator
-                    Grid.Row="4"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="3"
-                    Margin="{StaticResource Margin4}" />
-
-                <Grid
-                    x:Name="gridCustomServer"
-                    Grid.Row="5"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="3"
-                    ColumnDefinitions="Auto,Auto,Auto"
-                    RowDefinitions="Auto,Auto,Auto">
-
-                    <TextBlock
-                        Grid.Row="0"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Text="{x:Static resx:ResUI.TbDisplayLog}" />
-                    <StackPanel
-                        Grid.Row="0"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin4}"
-                        Orientation="Horizontal">
-                        <ToggleSwitch
-                            x:Name="togDisplayLog"
-                            Margin="{StaticResource Margin4}"
-                            HorizontalAlignment="Left" />
-                        <TextBlock
-                            Margin="{StaticResource MarginLr8}"
-                            VerticalAlignment="Center"
-                            Text="{x:Static resx:ResUI.TipDisplayLog}" />
-                    </StackPanel>
-
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Text="{x:Static resx:ResUI.TbPreSocksPort}" />
-                    <TextBox
-                        x:Name="txtPreSocksPort"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left" />
-                    <StackPanel
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Grid.ColumnSpan="2"
-                        Margin="{StaticResource Margin4}">
-                        <TextBlock
-                            Width="500"
-                            VerticalAlignment="Center"
-                            Text="{x:Static resx:ResUI.TipPreSocksPort}"
-                            TextWrapping="Wrap" />
-                        <TextBlock
-                            Width="500"
-                            Margin="{StaticResource MarginLr8}"
-                            VerticalAlignment="Center"
-                            Text="{x:Static resx:ResUI.CustomServerTips}"
-                            TextWrapping="Wrap" />
-                    </StackPanel>
-                </Grid>
-
-                <Grid
-                    x:Name="gridCustomOutbound"
-                    Grid.Row="5"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="3"
-                    ColumnDefinitions="Auto,Auto,Auto"
-                    IsVisible="False"
-                    RowDefinitions="Auto,Auto,Auto">
-                    <TextBlock
-                        Grid.Row="0"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Text="Sing-Box Endpoint" />
-                    <ToggleSwitch
-                        x:Name="togSingBoxEndpoint"
-                        Grid.Row="0"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left" />
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Grid.ColumnSpan="2"
-                        Width="500"
-                        VerticalAlignment="Center"
-                        Text="{x:Static resx:ResUI.TbCustomOutboundTip}"
-                        TextWrapping="Wrap" />
-                </Grid>
+                    Orientation="Horizontal"
+                    Spacing="8">
+                    <Button
+                        x:Name="btnCancel"
+                        Content="{x:Static resx:ResUI.TbCancel}"
+                        IsCancel="True" />
+                    <Button
+                        x:Name="btnSave"
+                        Classes="primary"
+                        Content="{x:Static resx:ResUI.TbConfirm}"
+                        IsDefault="True" />
+                </StackPanel>
             </Grid>
+        </Border>
+        <ScrollViewer>
+            <StackPanel Margin="0,0,14,0" Spacing="16">
+                <Border Classes="card">
+                    <StackPanel Classes="fields">
+                        <Grid Classes="field" ColumnDefinitions="*,24,340">
+                            <StackPanel Classes="label">
+                                <TextBlock Text="{x:Static resx:ResUI.TbRemarks}" />
+                            </StackPanel>
+                            <TextBox Grid.Column="2" x:Name="txtRemarks" />
+                        </Grid>
+                        <Grid Classes="field" ColumnDefinitions="*,24,340">
+                            <StackPanel Classes="label">
+                                <TextBlock Text="{x:Static resx:ResUI.TbAddress}" />
+                            </StackPanel>
+                            <Grid Grid.Column="2" ColumnDefinitions="*,Auto,Auto">
+                                <TextBox x:Name="txtAddress" IsReadOnly="True" />
+                                <Button
+                                    Grid.Column="1"
+                                    Margin="8,0,0,0"
+                                    x:Name="btnBrowse"
+                                    Content="{x:Static resx:ResUI.TbBrowse}" />
+                                <Button
+                                    Grid.Column="2"
+                                    Margin="8,0,0,0"
+                                    x:Name="btnEdit"
+                                    Content="{x:Static resx:ResUI.TbEdit}" />
+                            </Grid>
+                        </Grid>
+                        <Grid Classes="field" ColumnDefinitions="*,24,340">
+                            <StackPanel Classes="label">
+                                <TextBlock Text="{x:Static resx:ResUI.TbCoreType}" />
+                            </StackPanel>
+                            <ComboBox Grid.Column="2" x:Name="cmbCoreType" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Classes="card">
+                    <StackPanel Classes="fields">
+                        <StackPanel x:Name="gridCustomServer" Classes="fields">
+                            <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                <StackPanel Classes="label">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbDisplayLog}" />
+                                    <TextBlock Text="{x:Static resx:ResUI.TipDisplayLog}" Classes="caption" />
+                                </StackPanel>
+                                <ToggleSwitch Grid.Column="2" x:Name="togDisplayLog" />
+                            </Grid>
+                            <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                <StackPanel Classes="label">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbPreSocksPort}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="2" x:Name="txtPreSocksPort" />
+                            </Grid>
+                            <TextBlock
+                                Text="{x:Static resx:ResUI.TipPreSocksPort}"
+                                TextWrapping="Wrap"
+                                Classes="caption" />
+                            <TextBlock
+                                Text="{x:Static resx:ResUI.CustomServerTips}"
+                                TextWrapping="Wrap"
+                                Classes="caption" />
+                        </StackPanel>
+                        <StackPanel
+                            x:Name="gridCustomOutbound"
+                            IsVisible="False"
+                            Classes="fields">
+                            <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                <StackPanel Classes="label">
+                                    <TextBlock Text="Sing-Box Endpoint" />
+                                </StackPanel>
+                                <ToggleSwitch Grid.Column="2" x:Name="togSingBoxEndpoint" />
+                            </Grid>
+                            <TextBlock
+                                Text="{x:Static resx:ResUI.TbCustomOutboundTip}"
+                                TextWrapping="Wrap"
+                                Classes="caption" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
         </ScrollViewer>
     </DockPanel>
 </Window>

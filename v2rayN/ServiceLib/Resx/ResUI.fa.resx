@@ -1777,7 +1777,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>PreSharedKey</value>
   </data>
   <data name="menuExport2InnerUri" xml:space="preserve">
-    <value>خروجی گرفتن لینک اشتراک داخلی v2rayN در کلیپ‌بورد</value>
+    <value>کپی لینک اشتراک gorbeNG</value>
   </data>
   <data name="MsgCheckUpdateHasNewVersion" xml:space="preserve">
     <value>نسخه‌ی جدیدی از {0} در دسترس است: {1}</value>
@@ -1795,7 +1795,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>بروزرسانی جدید</value>
   </data>
   <data name="MsgAllowInsecureDeprecated" xml:space="preserve">
-    <value>نود فعلی از اتصال رمزنگاری‌نشده استفاده می‌کند؛ یعنی ارتباطات شما ممکن است مستقیماً توسط واسطه‌های شبکه‌ای که در کنترل دولت‌های اقتدارگرا هستند شنود شود. به دلایل امنیتی، نودهای این نوع نمی‌توانند با Xray-core نسخه 26.2.6 یا بالاتر متصل شوند. اگر این نود را خودتان راه‌اندازی کرده‌اید، لطفاً TLS یا رمزنگاری امن دیگری را فعال کنید، یا گواهی را با pinSHA256 پین کنید. اگر نود متعلق به یک ارائه‌دهنده (airport) است، لطفاً برای ارتقای فنی با ارائه‌دهنده‌ی سرویس تماس بگیرید. اگر ارائه‌دهنده همکاری نکرد، توصیه می‌شود به ارائه‌دهنده‌ای که امنیت کاربران را در اولویت قرار می‌دهد مهاجرت کنید. برای اطلاعات بیشتر به https://github.com/2dust/v2rayN/discussions/9460 مراجعه کنید.</value>
+    <value>نود فعلی از اتصال رمزنگاری‌نشده استفاده می‌کند؛ یعنی ارتباطات شما ممکن است مستقیماً توسط واسطه‌های شبکه‌ای که در کنترل دولت‌های اقتدارگرا هستند شنود شود. به دلایل امنیتی، نودهای این نوع نمی‌توانند با Xray-core نسخه 26.2.6 یا بالاتر متصل شوند. اگر این نود را خودتان راه‌اندازی کرده‌اید، لطفاً TLS یا رمزنگاری امن دیگری را فعال کنید، یا گواهی را با pinSHA256 پین کنید. اگر نود متعلق به یک ارائه‌دهنده (airport) است، لطفاً برای ارتقای فنی با ارائه‌دهنده‌ی سرویس تماس بگیرید. اگر ارائه‌دهنده همکاری نکرد، توصیه می‌شود به ارائه‌دهنده‌ای که امنیت کاربران را در اولویت قرار می‌دهد مهاجرت کنید.</value>
   </data>
   <data name="TbRouteExcludeAddress" xml:space="preserve">
     <value>آدرس‌های مستثنا از مسیریابی</value>
@@ -2244,9 +2244,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbConnection" xml:space="preserve">
     <value>اتصال</value>
   </data>
-  <data name="GbNetworkTraffic" xml:space="preserve">
-    <value>ترافیک شبکه</value>
-  </data>
   <data name="GbDownload" xml:space="preserve">
     <value>دانلود</value>
   </data>
@@ -2258,9 +2255,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="GbSent" xml:space="preserve">
     <value>ارسال‌شده {0}</value>
-  </data>
-  <data name="GbActiveServer" xml:space="preserve">
-    <value>سرور فعال</value>
   </data>
   <data name="GbFavorites" xml:space="preserve">
     <value>علاقه‌مندی‌ها و تعویض سریع</value>
@@ -2346,9 +2340,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbAddRuleSet" xml:space="preserve">
     <value>+ افزودن مجموعه قوانین</value>
   </data>
-  <data name="GbActive" xml:space="preserve">
-    <value>فعال</value>
-  </data>
   <data name="GbFilterLogs" xml:space="preserve">
     <value>فیلتر لاگ‌ها</value>
   </data>
@@ -2393,5 +2384,41 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="GbSysProxyFailed" xml:space="preserve">
     <value>ویندوز تنظیمات پروکسی سیستم را نپذیرفت.</value>
+  </data>
+  <data name="GbChainTitle" xml:space="preserve">
+    <value>اتصال دو مرحله‌ای</value>
+  </data>
+  <data name="GbChainDesc" xml:space="preserve">
+    <value>رسیدن به سرور خروجی از راه یک سرور پل</value>
+  </data>
+  <data name="GbChainStage1" xml:space="preserve">
+    <value>مرحله ۱ · پل ورودی</value>
+  </data>
+  <data name="GbChainStage2" xml:space="preserve">
+    <value>مرحله ۲ · خروجی</value>
+  </data>
+  <data name="GbChainChoose" xml:space="preserve">
+    <value>انتخاب سرور</value>
+  </data>
+  <data name="GbChainNoEntry" xml:space="preserve">
+    <value>برای اتصال دو مرحله‌ای یک سرور پل انتخاب کنید یا آن را خاموش کنید.</value>
+  </data>
+  <data name="GbChainSameServer" xml:space="preserve">
+    <value>سرور پل و سرور خروجی باید متفاوت باشند.</value>
+  </data>
+  <data name="GbChainUnsupported" xml:space="preserve">
+    <value>این دو سرور را نمی‌توان با هم در اتصال دو مرحله‌ای استفاده کرد.</value>
+  </data>
+  <data name="GbSessionTotal" xml:space="preserve">
+    <value>این نشست</value>
+  </data>
+  <data name="GbMoreOptions" xml:space="preserve">
+    <value>گزینه‌های بیشتر</value>
+  </data>
+  <data name="GbTest" xml:space="preserve">
+    <value>تست</value>
+  </data>
+  <data name="GbCleanUp" xml:space="preserve">
+    <value>پاک‌سازی</value>
   </data>
 </root>

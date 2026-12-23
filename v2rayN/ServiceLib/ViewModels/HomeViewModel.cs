@@ -36,11 +36,16 @@ public partial class HomeViewModel : MyReactiveObject
     [Reactive] public partial string RoutingLine { get; set; }
     [Reactive] public partial string FooterLine { get; set; }
     [Reactive] public partial string CoreText { get; set; }
+    [Reactive] public partial bool ChainEnabled { get; set; }
+    [Reactive] public partial string ChainEntryText { get; set; }
+    [Reactive] public partial string ChainExitText { get; set; }
+    [Reactive] public partial string? ChainEntryCountry { get; set; }
     [Reactive] public partial string? CountryCode { get; set; }
     [Reactive] public partial string DownSpeedText { get; set; }
     [Reactive] public partial string UpSpeedText { get; set; }
     [Reactive] public partial string DownTotalText { get; set; }
     [Reactive] public partial string UpTotalText { get; set; }
+    [Reactive] public partial string SessionTotalText { get; set; }
     [Reactive] public partial IReadOnlyList<double>? DownHistory { get; set; }
     [Reactive] public partial IReadOnlyList<double>? UpHistory { get; set; }
 
@@ -49,10 +54,120 @@ public partial class HomeViewModel : MyReactiveObject
         _config = ConfigTextHandler.Config;
         _main = main;
         CoreText = string.Empty;
+        ChainEntryText = ResUI.GbChainChoose;
+        ChainExitText = ResUI.GbChainChoose;
+        ChainEnabled = ProxyChainHandler.IsEnabled(_config);
         ApplyState(EConnectionState.Disconnected);
         Tick();
 
-        _main.ProfilesViewModel.ProfileItems.CollectionChanged += (_, _) => _ = RefreshQuickServersAsync();
+        _main.ProfilesViewModel.ProfileItems.CollectionChanged += (_, _) =>
+        {
+            _ = RefreshQuickServersAsync();
+            _ = RefreshChainAsync();
+        };
+
+        this.WhenAnyValue(x => x.ChainEnabled)
+            .Skip(1)
+            .SubscribeAsync(async enabled => await SetChainEnabledAsync(enabled));
+    }
+
+    public async Task PickChainEntryAsync()
+    {
+        if (await SelectServerAsync() is { } entry && await SetChainEntryAsync(entry))
+        {
+            await ApplyChainAsync();
+        }
+    }
+
+    public async Task PickChainExitAsync()
+    {
+        if (await SelectServerAsync() is not { } exit)
+        {
+            return;
+        }
+        if (exit.IndexId == _config?.ChainItem?.EntryId)
+        {
+            NoticeManager.Instance.Enqueue(ResUI.GbChainSameServer);
+            return;
+        }
+        await SwitchServerAsync(exit.IndexId);
+        await RefreshChainAsync();
+    }
+
+    private async Task SetChainEnabledAsync(bool enabled)
+    {
+        try
+        {
+            if (_config is null || ProxyChainHandler.IsEnabled(_config) == enabled)
+            {
+                return;
+            }
+            var chain = _config.ChainItem ??= new();
+            if (enabled && (await ConfigDbQuery.GetProfileItem(chain.EntryId ?? string.Empty) is not { } entry || entry.IndexId == _config.IndexId))
+            {
+                // A chain needs an entry server, so ask for it right away.
+                if (await SelectServerAsync() is not { } selected || !await SetChainEntryAsync(selected))
+                {
+                    ChainEnabled = false;
+                    return;
+                }
+            }
+            chain.Enabled = enabled;
+            await ApplyChainAsync();
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("HomeViewModel", ex);
+        }
+    }
+
+    private async Task<bool> SetChainEntryAsync(ProfileItem entry)
+    {
+        if (_config is null)
+        {
+            return false;
+        }
+        if (entry.IndexId == _config.IndexId)
+        {
+            NoticeManager.Instance.Enqueue(ResUI.GbChainSameServer);
+            return false;
+        }
+        (_config.ChainItem ??= new()).EntryId = entry.IndexId;
+        await ConfigTextHandler.SaveConfig();
+        return true;
+    }
+
+    private async Task ApplyChainAsync()
+    {
+        await ConfigTextHandler.SaveConfig();
+        await RefreshChainAsync();
+        await _main.Reload();
+    }
+
+    private async Task RefreshChainAsync()
+    {
+        try
+        {
+            var entry = await ConfigDbQuery.GetProfileItem(_config?.ChainItem?.EntryId ?? string.Empty);
+            var exit = await ConfigDbQuery.GetProfileItem(_config?.IndexId ?? string.Empty);
+            ChainEntryText = entry?.Remarks ?? ResUI.GbChainChoose;
+            ChainExitText = exit?.Remarks ?? ResUI.GbChainChoose;
+            ChainEntryCountry = CountryDetector.Detect(entry?.Remarks);
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("HomeViewModel", ex);
+        }
+    }
+
+    private static async Task<ProfileItem?> SelectServerAsync()
+    {
+        var picker = new ProfilesSelectViewModel();
+        // A complete configuration file cannot be one stage of a chain.
+        picker.SetConfigTypeFilter([EConfigType.Custom], exclude: true);
+        return await AppManager.Instance.WindowDialog.ShowDialogAsync(picker)
+            ? await picker.GetProfileItem()
+            : null;
     }
 
     public async Task ToggleConnectionAsync()
@@ -160,6 +275,7 @@ public partial class HomeViewModel : MyReactiveObject
         DownSpeedText = $"{Utils.HumanFy(down)}/s";
         UpSpeedText = $"{Utils.HumanFy(up)}/s";
         DownTotalText = string.Format(ResUI.GbReceived, Utils.HumanFy(_sessionDown));
+        SessionTotalText = Utils.HumanFy(_sessionUp + _sessionDown);
         UpTotalText = string.Format(ResUI.GbSent, Utils.HumanFy(_sessionUp));
         DownHistory = AddSample(_downHistory, down);
         UpHistory = AddSample(_upHistory, up);

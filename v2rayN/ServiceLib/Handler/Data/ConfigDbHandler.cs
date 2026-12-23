@@ -1978,6 +1978,18 @@ public static class ConfigDbHandler
             }
         }
 
+        //Keep the entry server of the two-stage connection
+        var chainEntry = lstOriSub?.FirstOrDefault(t => t.IndexId == CurrentConfig.ChainItem?.EntryId);
+        if (chainEntry != null)
+        {
+            var existItem = FindMatchedProfileItem(await ConfigDbQuery.ProfileItems(subid), chainEntry);
+            if (existItem != null)
+            {
+                CurrentConfig.ChainItem!.EntryId = existItem.IndexId;
+                await ConfigTextHandler.SaveConfig();
+            }
+        }
+
         //Keep the last traffic statistics
         if (lstOriSub != null)
         {

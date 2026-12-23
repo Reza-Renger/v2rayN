@@ -35,9 +35,6 @@ public partial class ThemeSettingViewModel : MyReactiveObject
         CurrentFontSize = _config.UiItem.CurrentFontSize > 0 ? _config.UiItem.CurrentFontSize : (int)DefaultFontSize;
         CurrentLanguage = _config.UiItem.CurrentLanguage;
 
-        // Set Default Value
-        ModifyFontSizeEx(DefaultFontSize);
-
         this.WhenAnyValue(x => x.CurrentTheme)
             .Where(y => y.IsNotEmpty())
             .SubscribeAsync(async _ =>
@@ -112,14 +109,6 @@ public partial class ThemeSettingViewModel : MyReactiveObject
             Logging.SaveLog("ApplyFontScaleFromRegular", ex);
             return;
         }
-        ModifyFontSizeEx(size);
-    }
-
-    private void ModifyFontSizeEx(double size)
-    {
-        //DataGrid
-        var rowHeight = 20 + (size / 2);
-        Application.Current!.Resources["DataGridRowHeight"] = rowHeight;
     }
 
     private void ModifyFontFamily()
@@ -150,7 +139,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
             [["SemiFontSizeSmall", "LabelTagFontSize", "TextBlockCodeFontSize", "RadioButtonButtonSmallFontSize", "CommandBarButtonLabelFontSize", "ToggleSwitchDefaultFontSize"]] = 12.0,
             [["DsFontSizeMuted"]] = 13.0,
             [["DsFontSizeTitle"]] = 22.0,
-            [["DsFontSizeState"]] = 26.0,
+            [["DsFontSizeState"]] = 30.0,
             [["SemiFontSizeRegular", "DefaultFontSize", "MenuFlyoutFontSize", "RadioButtonFontSize", "TextBlockFontSize", "NotificationCardMessageFontSize", "ButtonDefaultFontSize", "ToggleSwitchLargeFontSize", "CheckBoxFontSize", "ToggleButtonDefaultFontSize", "HyperlinkButtonFontSize"]] = 14.0,
             [["SemiFontSizeHeader6", "DrawerPageTitleFontSize", "NotificationCardTitleFontSize"]] = 16.0,
             [["SemiFontSizeHeader5"]] = 18.0,

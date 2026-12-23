@@ -6606,16 +6606,7 @@ namespace ServiceLib.Resx {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Active.
-        /// </summary>
-        public static string GbActive {
-            get {
-                return ResourceManager.GetString("GbActive", resourceCulture);
-            }
-        }
-        
-        /// <summary>
+/// <summary>
         ///   Looks up a localized string similar to Filter logs.
         /// </summary>
         public static string GbFilterLogs {
@@ -6858,16 +6849,7 @@ namespace ServiceLib.Resx {
             }
         }
 
-        /// <summary>
-        ///   Network Traffic
-        /// </summary>
-        public static string GbNetworkTraffic {
-            get {
-                return ResourceManager.GetString("GbNetworkTraffic", resourceCulture);
-            }
-        }
-
-        /// <summary>
+/// <summary>
         ///   Download
         /// </summary>
         public static string GbDownload {
@@ -6903,16 +6885,7 @@ namespace ServiceLib.Resx {
             }
         }
 
-        /// <summary>
-        ///   Active Server
-        /// </summary>
-        public static string GbActiveServer {
-            get {
-                return ResourceManager.GetString("GbActiveServer", resourceCulture);
-            }
-        }
-
-        /// <summary>
+/// <summary>
         ///   Favorites &amp; Quick Switch
         /// </summary>
         public static string GbFavorites {
@@ -6999,6 +6972,114 @@ namespace ServiceLib.Resx {
         public static string GbDnsCustom {
             get {
                 return ResourceManager.GetString("GbDnsCustom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two-stage connection.
+        /// </summary>
+        public static string GbChainTitle {
+            get {
+                return ResourceManager.GetString("GbChainTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reach your exit server through a bridge server.
+        /// </summary>
+        public static string GbChainDesc {
+            get {
+                return ResourceManager.GetString("GbChainDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stage 1 · Bridge.
+        /// </summary>
+        public static string GbChainStage1 {
+            get {
+                return ResourceManager.GetString("GbChainStage1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stage 2 · Exit.
+        /// </summary>
+        public static string GbChainStage2 {
+            get {
+                return ResourceManager.GetString("GbChainStage2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a server.
+        /// </summary>
+        public static string GbChainChoose {
+            get {
+                return ResourceManager.GetString("GbChainChoose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a bridge server for the two-stage connection, or turn it off..
+        /// </summary>
+        public static string GbChainNoEntry {
+            get {
+                return ResourceManager.GetString("GbChainNoEntry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The bridge and the exit must be two different servers..
+        /// </summary>
+        public static string GbChainSameServer {
+            get {
+                return ResourceManager.GetString("GbChainSameServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These two servers cannot be used together in a two-stage connection..
+        /// </summary>
+        public static string GbChainUnsupported {
+            get {
+                return ResourceManager.GetString("GbChainUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This session.
+        /// </summary>
+        public static string GbSessionTotal {
+            get {
+                return ResourceManager.GetString("GbSessionTotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to More options.
+        /// </summary>
+        public static string GbMoreOptions {
+            get {
+                return ResourceManager.GetString("GbMoreOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Test.
+        /// </summary>
+        public static string GbTest {
+            get {
+                return ResourceManager.GetString("GbTest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clean up.
+        /// </summary>
+        public static string GbCleanUp {
+            get {
+                return ResourceManager.GetString("GbCleanUp", resourceCulture);
             }
         }
     }

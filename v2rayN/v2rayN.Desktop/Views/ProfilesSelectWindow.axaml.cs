@@ -10,11 +10,10 @@ public partial class ProfilesSelectWindow : WindowBase<ProfilesSelectViewModel>
         InitializeComponent();
 
         btnCancel.Click += (_, _) => Close();
-        btnAutofitColumnWidth.Click += BtnAutofitColumnWidth_Click;
         txtServerFilter.KeyDown += TxtServerFilter_KeyDown;
-        lstProfiles.KeyDown += LstProfiles_KeyDown;
+        // Before the default button of the window reacts to Enter
+        lstProfiles.AddHandler(KeyDownEvent, LstProfiles_KeyDown, RoutingStrategies.Tunnel);
         lstProfiles.SelectionChanged += LstProfiles_SelectionChanged;
-        lstProfiles.Sorting += LstProfiles_Sorting;
         lstProfiles.DoubleTapped += LstProfiles_DoubleTapped;
 
         this.WhenActivated(disposables =>
@@ -43,12 +42,12 @@ public partial class ProfilesSelectWindow : WindowBase<ProfilesSelectViewModel>
     {
         if (allow)
         {
-            lstProfiles.SelectionMode = DataGridSelectionMode.Extended;
-            lstProfiles.SelectedItems.Clear();
+            lstProfiles.SelectionMode = SelectionMode.Multiple;
+            lstProfiles.SelectedItems?.Clear();
         }
         else
         {
-            lstProfiles.SelectionMode = DataGridSelectionMode.Single;
+            lstProfiles.SelectionMode = SelectionMode.Single;
         }
     }
 
@@ -62,31 +61,10 @@ public partial class ProfilesSelectWindow : WindowBase<ProfilesSelectViewModel>
 
     private void LstProfiles_DoubleTapped(object? sender, TappedEventArgs e)
     {
-        // Ignore double-taps on the column header area
-        if (e.Source is Control src)
+        if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>(true) != null)
         {
-            if (src.FindAncestorOfType<DataGridColumnHeader>() != null)
-            {
-                e.Handled = true;
-                return;
-            }
-
-            // Only trigger selection when double-tapped on a data row or its child element
-            if (src.FindAncestorOfType<DataGridRow>() != null)
-            {
-                ViewModel?.SelectFinish();
-                e.Handled = true;
-            }
-        }
-    }
-
-    private void LstProfiles_Sorting(object? sender, DataGridColumnEventArgs e)
-    {
-        // Custom sort to prevent unintended default behavior
-        e.Handled = true;
-        if (ViewModel != null && e.Column?.Tag?.ToString() != null)
-        {
-            ViewModel.SortServer(e.Column.Tag.ToString());
+            ViewModel?.SelectFinish();
+            e.Handled = true;
         }
     }
 
@@ -110,25 +88,6 @@ public partial class ProfilesSelectWindow : WindowBase<ProfilesSelectViewModel>
                 ViewModel?.SelectFinish();
                 e.Handled = true;
             }
-        }
-    }
-
-    private void BtnAutofitColumnWidth_Click(object? sender, RoutedEventArgs e)
-    {
-        AutofitColumnWidth();
-    }
-
-    private void AutofitColumnWidth()
-    {
-        try
-        {
-            foreach (var col in lstProfiles.Columns)
-            {
-                col.Width = new DataGridLength(1, DataGridLengthUnitType.Auto);
-            }
-        }
-        catch
-        {
         }
     }
 

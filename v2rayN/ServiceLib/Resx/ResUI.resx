@@ -1783,7 +1783,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>PreSharedKey</value>
   </data>
   <data name="menuExport2InnerUri" xml:space="preserve">
-    <value>Export v2rayN Internal Share Link to Clipboard</value>
+    <value>Copy gorbeNG share link</value>
   </data>
   <data name="MsgCheckUpdateHasNewVersion" xml:space="preserve">
     <value>{0} has a new version available: {1}</value>
@@ -1801,7 +1801,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>New Update</value>
   </data>
   <data name="MsgAllowInsecureDeprecated" xml:space="preserve">
-    <value>The current node uses an unencrypted connection, meaning your communications could be directly monitored by network intermediaries controlled by authoritarian governments. For security reasons, nodes of this type cannot connect via Xray-core versions 26.2.6 or higher. If this is a self-built node, please enable TLS or other secure encryption, or pin the certificate using pinSHA256. If this is an airport/provider node, please contact your service provider for a technical upgrade. If the provider refuses to cooperate, it is recommended to switch to a service provider that prioritizes user security. For more information, please visit https://github.com/2dust/v2rayN/discussions/9460.</value>
+    <value>The current node uses an unencrypted connection, meaning your communications could be directly monitored by network intermediaries controlled by authoritarian governments. For security reasons, nodes of this type cannot connect via Xray-core versions 26.2.6 or higher. If this is a self-built node, please enable TLS or other secure encryption, or pin the certificate using pinSHA256. If this is an airport/provider node, please contact your service provider for a technical upgrade. If the provider refuses to cooperate, it is recommended to switch to a service provider that prioritizes user security.</value>
   </data>
   <data name="TbRouteExcludeAddress" xml:space="preserve">
     <value>Route Exclude Address</value>
@@ -2283,9 +2283,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbConnection" xml:space="preserve">
     <value>Connection</value>
   </data>
-  <data name="GbNetworkTraffic" xml:space="preserve">
-    <value>Network Traffic</value>
-  </data>
   <data name="GbDownload" xml:space="preserve">
     <value>Download</value>
   </data>
@@ -2297,9 +2294,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="GbSent" xml:space="preserve">
     <value>Sent {0}</value>
-  </data>
-  <data name="GbActiveServer" xml:space="preserve">
-    <value>Active Server</value>
   </data>
   <data name="GbFavorites" xml:space="preserve">
     <value>Favorites &amp; Quick Switch</value>
@@ -2385,9 +2379,6 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbAddRuleSet" xml:space="preserve">
     <value>+ Add rule set</value>
   </data>
-  <data name="GbActive" xml:space="preserve">
-    <value>Active</value>
-  </data>
   <data name="GbFilterLogs" xml:space="preserve">
     <value>Filter logs</value>
   </data>
@@ -2432,5 +2423,41 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="GbSysProxyFailed" xml:space="preserve">
     <value>Windows did not accept the system proxy settings.</value>
+  </data>
+  <data name="GbChainTitle" xml:space="preserve">
+    <value>Two-stage connection</value>
+  </data>
+  <data name="GbChainDesc" xml:space="preserve">
+    <value>Reach your exit server through a bridge server</value>
+  </data>
+  <data name="GbChainStage1" xml:space="preserve">
+    <value>Stage 1 · Bridge</value>
+  </data>
+  <data name="GbChainStage2" xml:space="preserve">
+    <value>Stage 2 · Exit</value>
+  </data>
+  <data name="GbChainChoose" xml:space="preserve">
+    <value>Choose a server</value>
+  </data>
+  <data name="GbChainNoEntry" xml:space="preserve">
+    <value>Choose a bridge server for the two-stage connection, or turn it off.</value>
+  </data>
+  <data name="GbChainSameServer" xml:space="preserve">
+    <value>The bridge and the exit must be two different servers.</value>
+  </data>
+  <data name="GbChainUnsupported" xml:space="preserve">
+    <value>These two servers cannot be used together in a two-stage connection.</value>
+  </data>
+  <data name="GbSessionTotal" xml:space="preserve">
+    <value>This session</value>
+  </data>
+  <data name="GbMoreOptions" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="GbTest" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="GbCleanUp" xml:space="preserve">
+    <value>Clean up</value>
   </data>
 </root>

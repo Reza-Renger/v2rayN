@@ -836,7 +836,24 @@ public partial class MainWindowViewModel : MyReactiveObject
                 return;
             }
             HomeViewModel.SetState(EConnectionState.Connecting);
-            var allResult = await CoreConfigContextBuilder.BuildAll(_config, profileItem);
+            var node = profileItem;
+            var useChain = ProxyChainHandler.IsEnabled(_config);
+            if (useChain)
+            {
+                var (chainNode, error) = await ProxyChainHandler.ResolveAsync(_config, profileItem);
+                if (chainNode is null)
+                {
+                    await RefuseChainAsync(error);
+                    return;
+                }
+                node = chainNode;
+            }
+            var allResult = await CoreConfigContextBuilder.BuildAll(_config, node);
+            if (useChain && allResult.Success && !ProxyChainHandler.IsComplete(allResult.MainResult.Context.Node))
+            {
+                await RefuseChainAsync(ResUI.GbChainUnsupported);
+                return;
+            }
             if (NoticeManager.Instance.NotifyValidatorResult(allResult.CombinedValidatorResult) && !allResult.Success)
             {
                 SyncConnectionState();
@@ -876,7 +893,8 @@ public partial class MainWindowViewModel : MyReactiveObject
                 {
                     IndexId = profileItem.IndexId,
                     IpInfo = result.Ip,
-                    Delay = result.Time > 0 ? result.Time.ToString() : null
+                    // Through a chain this is the latency of both servers together.
+                    Delay = result.Time > 0 && !useChain ? result.Time.ToString() : null
                 });
             });
 
@@ -906,6 +924,16 @@ public partial class MainWindowViewModel : MyReactiveObject
             }
             SyncConnectionState();
         }
+    }
+
+    /// <summary>
+    /// Without a usable chain nothing may stay connected, because the traffic would skip the entry server.
+    /// </summary>
+    private async Task RefuseChainAsync(string? reason)
+    {
+        await Task.Run(StopConnectionAsync);
+        SyncConnectionState();
+        NoticeManager.Instance.SendMessageAndEnqueue(reason);
     }
 
     private void SyncConnectionState()

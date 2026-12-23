@@ -4,15 +4,13 @@ namespace v2rayN.Desktop.Views;
 
 public partial class HomeView : ReactiveUserControl<HomeViewModel>
 {
-    private const double MinContentHeight = 740;
-
     public HomeView()
     {
         InitializeComponent();
 
         btnConnect.Click += async (_, _) => await RunAsync(vm => vm.ToggleConnectionAsync());
-        // The cards share the height of the window and only scroll when it is too small for them.
-        scroller.SizeChanged += (_, e) => viewport.Height = Math.Max(e.NewSize.Height, MinContentHeight);
+        btnChainEntry.Click += async (_, _) => await RunAsync(vm => vm.PickChainEntryAsync());
+        btnChainExit.Click += async (_, _) => await RunAsync(vm => vm.PickChainExitAsync());
         lstQuick.DoubleTapped += LstQuick_DoubleTapped;
     }
 

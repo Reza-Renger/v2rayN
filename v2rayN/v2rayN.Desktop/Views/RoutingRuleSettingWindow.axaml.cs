@@ -1,3 +1,4 @@
+using Avalonia.VisualTree;
 using v2rayN.Desktop.Base;
 using v2rayN.Desktop.Common;
 
@@ -17,7 +18,6 @@ public partial class RoutingRuleSettingWindow : WindowBase<RoutingRuleSettingVie
         lstRules.SelectionChanged += lstRules_SelectionChanged;
         lstRules.DoubleTapped += LstRules_DoubleTapped;
         menuRuleSelectAll.Click += menuRuleSelectAll_Click;
-        //btnBrowseCustomIcon.Click += btnBrowseCustomIcon_Click;
         btnBrowseCustomRulesetPath4Singbox.Click += btnBrowseCustomRulesetPath4Singbox_ClickAsync;
 
         cmbdomainStrategy.ItemsSource = Global.DomainStrategies.AppendEmpty();
@@ -35,7 +35,6 @@ public partial class RoutingRuleSettingWindow : WindowBase<RoutingRuleSettingVie
             this.Bind(ViewModel, vm => vm.FinalOutboundTag, v => v.cmbFinalOutboundTag.Text).DisposeWith(disposables);
 
             this.Bind(ViewModel, vm => vm.SelectedRouting.Url, v => v.txtUrl.Text).DisposeWith(disposables);
-            //this.Bind(ViewModel, vm => vm.SelectedRouting.CustomIcon, v => v.txtCustomIcon.Text).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.SelectedRouting.CustomRulesetPath4Singbox, v => v.txtCustomRulesetPath4Singbox.Text).DisposeWith(disposables);
 
             this.BindCommand(ViewModel, vm => vm.RuleAddCmd, v => v.menuRuleAdd).DisposeWith(disposables);
@@ -55,7 +54,12 @@ public partial class RoutingRuleSettingWindow : WindowBase<RoutingRuleSettingVie
 
             if (ConfigTextHandler.Config.UiItem.EnableDragDropSort && !_isDndRegistered)
             {
-                DataGridDragSort.Attach(lstRules, new RuleRowDropHandler(ViewModel));
+                ListBoxReorder.Attach(lstRules, (from, to) =>
+                {
+                    ViewModel?.RulesItems.Move(from, to);
+                    ViewModel?.ApplyRulesOrder();
+                    return Task.CompletedTask;
+                });
                 _isDndRegistered = true;
             }
 
@@ -94,6 +98,12 @@ public partial class RoutingRuleSettingWindow : WindowBase<RoutingRuleSettingVie
 
     private void RoutingRuleSettingWindow_KeyDown(object? sender, KeyEventArgs e)
     {
+        // The single-letter keys must not act while a name is typed.
+        if (!lstRules.IsKeyboardFocusWithin)
+        {
+            return;
+        }
+
         if (e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Meta)
         {
             if (e.Key == Key.A)
@@ -143,24 +153,16 @@ public partial class RoutingRuleSettingWindow : WindowBase<RoutingRuleSettingVie
 
     private void LstRules_DoubleTapped(object? sender, Avalonia.Input.TappedEventArgs e)
     {
-        ViewModel?.RuleEditAsync(false);
+        if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>(true) != null)
+        {
+            ViewModel?.RuleEditAsync(false);
+        }
     }
 
     private void menuRuleSelectAll_Click(object? sender, RoutedEventArgs e)
     {
         lstRules.SelectAll();
     }
-
-    //private async void btnBrowseCustomIcon_Click(object? sender, RoutedEventArgs e)
-    //{
-    //    var fileName = await UI.OpenFileDialog(this, FilePickerFileTypes.ImagePng);
-    //    if (fileName.IsNullOrEmpty())
-    //    {
-    //        return;
-    //    }
-
-    //    txtCustomIcon.Text = fileName;
-    //}
 
     private async void btnBrowseCustomRulesetPath4Singbox_ClickAsync(object? sender, RoutedEventArgs e)
     {
@@ -176,29 +178,5 @@ public partial class RoutingRuleSettingWindow : WindowBase<RoutingRuleSettingVie
     private void linkCustomRulesetPath4Singbox(object? sender, RoutedEventArgs e)
     {
         ProcUtils.ProcessStart("https://github.com/2dust/v2rayCustomRoutingList/blob/master/singbox_custom_ruleset_example.json");
-    }
-
-    private sealed class RuleRowDropHandler(RoutingRuleSettingViewModel viewModel) : IDataGridRowDropHandler
-    {
-        private readonly DataGridRowReorderHandler _reorderHandler = new();
-
-        public bool Validate(DataGridRowDropEventArgs args)
-        {
-            ArgumentNullException.ThrowIfNull(args);
-            return _reorderHandler.Validate(args);
-        }
-
-        public bool Execute(DataGridRowDropEventArgs args)
-        {
-            ArgumentNullException.ThrowIfNull(args);
-
-            if (!_reorderHandler.Execute(args))
-            {
-                return false;
-            }
-
-            viewModel.ApplyRulesOrder();
-            return true;
-        }
     }
 }

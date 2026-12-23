@@ -332,7 +332,7 @@ public partial class StatusBarViewModel : MyReactiveObject
         {
             ProfileExManager.Instance.SetTestIpInfo(item.IndexId, ip);
         }
-        if (result.Time > 0)
+        if (result.Time > 0 && !ProxyChainHandler.IsEnabled(_config))
         {
             ProfileExManager.Instance.SetTestDelay(item.IndexId, result.Time);
         }

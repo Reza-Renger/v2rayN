@@ -80,9 +80,12 @@ public class FailoverService(Config config, Func<bool> isActive, Func<string, Ta
             knownDelays[ex.IndexId] = ex.Delay;
         }
 
+        // The entry of a two-stage connection cannot be its exit as well.
+        var chainEntryId = ProxyChainHandler.IsEnabled(config) ? config.ChainItem?.EntryId : null;
+
         // Servers that worked before come first, fastest first; untested ones follow, known failures last.
         var candidates = (await ConfigDbQuery.ProfileItems(config.SubIndexId) ?? [])
-            .Where(t => t.IndexId != currentId && !t.IsComplex() && t.Port > 0)
+            .Where(t => t.IndexId != currentId && t.IndexId != chainEntryId && !t.IsComplex() && t.Port > 0)
             .OrderBy(t => knownDelays.GetValueOrDefault(t.IndexId) switch
             {
                 > 0 => 0,

@@ -121,6 +121,7 @@ public static class ConfigTextHandler
         config.UiItem ??= new();
         config.UiItem.CurrentTheme ??= nameof(ETheme.Dark);
         config.FailoverItem ??= new();
+        config.ChainItem ??= new();
         config.UiItem.MainColumnItem ??= [];
         config.UiItem.WindowSizeItem ??= [];
         if (config.UiItem.FrozenColumnCount == null)

@@ -106,6 +106,55 @@ jobs:
               [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
               $image.Save("$PWD/smoke/screenshot-$page.png")
             }
+
+            # Open the dialogs as well: a mistake in their markup only shows when they are created.
+            Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+            function Find-Control($id) {
+              $scope = [System.Windows.Automation.TreeScope]
+              $byApp = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty, $app.Id)
+              $byId = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, $id)
+              foreach ($window in [System.Windows.Automation.AutomationElement]::RootElement.FindAll($scope::Children, $byApp)) {
+                $found = $window.FindFirst($scope::Descendants, $byId)
+                if ($found) { return $found }
+              }
+            }
+            function Save-Dialog($name) {
+              Start-Sleep -Seconds 3
+              $image = [System.Drawing.Bitmap]::new($area.Width, $area.Height)
+              [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
+              $image.Save("$PWD/smoke/screenshot-dialog-$name.png")
+              if (Find-Control 'btnSave') { Write-Host "Dialog ${name}: open" } else { Write-Host "::warning::Dialog $name did not open" }
+              [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+              Start-Sleep -Seconds 1
+            }
+            $dialogs = @(
+              @(6, 'btnOptions'), @(6, 'btnDns'), @(6, 'btnTemplates'), @(6, 'btnHotkeys'),
+              @(4, 'btnAdd'), @(3, 'btnAdd'), @(1, 'togChain'), @(2, 'lstProfiles')
+            )
+            foreach ($dialog in $dialogs) {
+              $page, $id = $dialog
+              try {
+                [void]$shell.AppActivate($app.Id)
+                [System.Windows.Forms.SendKeys]::SendWait("^$page")
+                Start-Sleep -Seconds 1
+                $control = Find-Control $id
+                if (-not $control) { throw 'control not found' }
+                switch ($id) {
+                  'togChain' { $control.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle() }
+                  'lstProfiles' {
+                    $isRow = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+                    $row = $control.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $isRow)
+                    $row.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+                    $row.SetFocus()
+                    [System.Windows.Forms.SendKeys]::SendWait("^d")
+                  }
+                  default { $control.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+                }
+                Save-Dialog "$page-$id"
+              } catch {
+                Write-Host "::warning::Dialog $page-${id}: $_"
+              }
+            }
           } catch {
             Write-Host "::warning::No screenshot: $_"
           }

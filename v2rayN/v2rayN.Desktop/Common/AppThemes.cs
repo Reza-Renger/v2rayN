@@ -2,9 +2,9 @@ namespace v2rayN.Desktop.Common;
 
 public static class AppThemes
 {
-    private const string Accent = "#10B981";
-    private const string AccentHover = "#34D399";
-    private const string AccentPressed = "#059669";
+    private const string Accent = "#3D70E6";
+    private const string AccentHover = "#4C7DEE";
+    private const string AccentPressed = "#3464D3";
 
     public static readonly ThemeVariant Amoled = new(nameof(Amoled), ThemeVariant.Dark);
 
@@ -31,11 +31,11 @@ public static class AppThemes
             Recolor("SemiColorLinkActive", variant, AccentPressed);
         }
 
-        Recolor("SemiColorBackground0", ThemeVariant.Dark, "#0D0F12");
-        Recolor("SemiColorBackground1", ThemeVariant.Dark, "#14171C");
-        Recolor("SemiColorBackground2", ThemeVariant.Dark, "#14171C");
-        Recolor("SemiColorBackground3", ThemeVariant.Dark, "#1C2028");
-        Recolor("SemiColorBackground4", ThemeVariant.Dark, "#262B35");
+        Recolor("SemiColorBackground0", ThemeVariant.Dark, "#17181B");
+        Recolor("SemiColorBackground1", ThemeVariant.Dark, "#1F2124");
+        Recolor("SemiColorBackground2", ThemeVariant.Dark, "#1F2124");
+        Recolor("SemiColorBackground3", ThemeVariant.Dark, "#2A2C31");
+        Recolor("SemiColorBackground4", ThemeVariant.Dark, "#33363C");
     }
 
     private static void Recolor(string key, ThemeVariant variant, string color)

@@ -281,7 +281,6 @@ public partial class AddServerWindow : WindowBase<AddServerViewModel>
 
             case EConfigType.Hysteria2:
                 gridHysteria2.IsVisible = true;
-                sepa2.IsVisible = false;
                 gridTransport.IsVisible = false;
                 cmbFingerprint.IsEnabled = false;
                 cmbAlpn.IsEnabled = false;
@@ -289,7 +288,6 @@ public partial class AddServerWindow : WindowBase<AddServerViewModel>
 
             case EConfigType.TUIC:
                 gridTuic.IsVisible = true;
-                sepa2.IsVisible = false;
                 gridTransport.IsVisible = false;
                 cmbCoreType.IsEnabled = false;
                 cmbFingerprint.IsEnabled = false;
@@ -301,7 +299,6 @@ public partial class AddServerWindow : WindowBase<AddServerViewModel>
             case EConfigType.WireGuard:
                 gridWireguard.IsVisible = true;
 
-                sepa2.IsVisible = false;
                 gridTransport.IsVisible = false;
                 gridTls.IsVisible = false;
 
@@ -309,7 +306,6 @@ public partial class AddServerWindow : WindowBase<AddServerViewModel>
 
             case EConfigType.Anytls:
                 gridAnytls.IsVisible = true;
-                sepa2.IsVisible = false;
                 gridTransport.IsVisible = false;
                 lstStreamSecurity.Add(Global.StreamSecurityReality);
                 cmbCoreType.IsEnabled = false;
@@ -318,7 +314,6 @@ public partial class AddServerWindow : WindowBase<AddServerViewModel>
 
             case EConfigType.Naive:
                 gridNaive.IsVisible = true;
-                sepa2.IsVisible = false;
                 gridTransport.IsVisible = false;
                 cmbCoreType.IsEnabled = false;
                 gridFinalmask.IsVisible = false;
@@ -331,7 +326,6 @@ public partial class AddServerWindow : WindowBase<AddServerViewModel>
 
             case EConfigType.MASQUE:
                 gridMasque.IsVisible = true;
-                sepa2.IsVisible = false;
                 gridTransport.IsVisible = false;
                 lstStreamSecurity.Remove(string.Empty);
                 if (string.IsNullOrEmpty(profileItem.StreamSecurity))

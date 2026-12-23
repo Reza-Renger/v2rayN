@@ -3,217 +3,107 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="clr-namespace:v2rayN.Desktop.Controls"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
     xmlns:dialogHost="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     Title="gorbeNG"
-    Width="1100"
-    Height="760"
-    MinWidth="920"
+    Width="980"
+    Height="780"
+    MinWidth="860"
     MinHeight="600"
     Padding="{Binding $self.OffScreenMargin}"
     x:DataType="vms:MainWindowViewModel"
     Design.DataContext="{x:Static dd:DesignData.MainWindow}"
-    ExtendClientAreaTitleBarHeightHint="48"
+    ExtendClientAreaTitleBarHeightHint="56"
     ExtendClientAreaToDecorationsHint="True"
     Icon="/Assets/NotifyIcon1.ico"
     ShowInTaskbar="True"
     WindowDrawnDecorations.TitleBarDecorations="MinimizeButton,MaximizeButton,CloseButton"
-    WindowStartupLocation="CenterScreen"
-    mc:Ignorable="d">
+    WindowStartupLocation="CenterScreen">
     <dialogHost:DialogHost CloseOnClickAway="True" DisableOpeningAnimation="True">
         <DockPanel>
-            <Border
-                x:Name="sidebar"
-                Width="208"
-                Padding="12,0,12,16"
-                BorderBrush="{DynamicResource DsBorderBrush}"
-                BorderThickness="0,0,1,0"
-                DockPanel.Dock="Left">
-                <DockPanel>
-                    <StackPanel
-                        Height="48"
-                        Margin="12,0,0,16"
-                        DockPanel.Dock="Top"
-                        Orientation="Horizontal"
-                        Spacing="12">
-                        <controls:LineIcon
-                            Width="20"
-                            Height="20"
-                            VerticalAlignment="Center"
-                            Data="{StaticResource IconCat}" />
-                        <TextBlock
-                            VerticalAlignment="Center"
-                            FontSize="15"
-                            FontWeight="SemiBold"
-                            Text="gorbeNG" />
-                    </StackPanel>
-                    <Border
-                        Margin="12,12,0,0"
-                        HorizontalAlignment="Left"
-                        Classes="tag badge"
-                        DockPanel.Dock="Bottom"
-                        IsVisible="{Binding HomeViewModel.CoreText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-                        <TextBlock Text="{Binding HomeViewModel.CoreText}" TextTrimming="CharacterEllipsis" />
-                    </Border>
-                    <ListBox
-                        x:Name="navBottom"
-                        Classes="nav"
-                        DockPanel.Dock="Bottom">
-                        <ListBoxItem x:Name="navSettings" ToolTip.Tip="{x:Static resx:ResUI.GbNavSettings}">
-                            <Panel>
-                                <Border Classes="mark" />
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <controls:LineIcon Data="{StaticResource IconSettings}" />
-                                    <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbNavSettings}" />
-                                </StackPanel>
-                            </Panel>
-                        </ListBoxItem>
-                    </ListBox>
-                    <ListBox
-                        x:Name="navList"
-                        Classes="nav"
-                        SelectedIndex="0">
-                        <ListBoxItem x:Name="navHome" ToolTip.Tip="{x:Static resx:ResUI.GbNavHome}">
-                            <Panel>
-                                <Border Classes="mark" />
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <controls:LineIcon Data="{StaticResource IconHome}" />
-                                    <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbNavHome}" />
-                                </StackPanel>
-                            </Panel>
-                        </ListBoxItem>
-                        <ListBoxItem x:Name="navServers" ToolTip.Tip="{x:Static resx:ResUI.GbNavServers}">
-                            <Panel>
-                                <Border Classes="mark" />
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <controls:LineIcon Data="{StaticResource IconServers}" />
-                                    <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbNavServers}" />
-                                </StackPanel>
-                            </Panel>
-                        </ListBoxItem>
-                        <ListBoxItem x:Name="navSubscriptions" ToolTip.Tip="{x:Static resx:ResUI.GbNavSubscriptions}">
-                            <Panel>
-                                <Border Classes="mark" />
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <controls:LineIcon Data="{StaticResource IconSubscriptions}" />
-                                    <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbNavSubscriptions}" />
-                                </StackPanel>
-                            </Panel>
-                        </ListBoxItem>
-                        <ListBoxItem x:Name="navRules" ToolTip.Tip="{x:Static resx:ResUI.GbNavRules}">
-                            <Panel>
-                                <Border Classes="mark" />
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <controls:LineIcon Data="{StaticResource IconRules}" />
-                                    <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbNavRules}" />
-                                </StackPanel>
-                            </Panel>
-                        </ListBoxItem>
-                        <ListBoxItem x:Name="navLogs" ToolTip.Tip="{x:Static resx:ResUI.GbNavLogs}">
-                            <Panel>
-                                <Border Classes="mark" />
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <controls:LineIcon Data="{StaticResource IconLogs}" />
-                                    <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbNavLogs}" />
-                                </StackPanel>
-                            </Panel>
-                        </ListBoxItem>
-                    </ListBox>
-                </DockPanel>
-            </Border>
-
-            <!--  Doubles as the title bar: empty areas drag the window, the right end is kept free for its buttons  -->
-            <Border
-                Height="48"
-                Padding="24,0,120,0"
-                BorderBrush="{DynamicResource DsBorderBrush}"
-                BorderThickness="0,0,0,1"
-                DockPanel.Dock="Top">
-                <Grid ColumnDefinitions="Auto,Auto,*,Auto">
-                    <Ellipse Classes="dot" Classes.on="{Binding HomeViewModel.IsConnected}" />
-                    <TextBlock
-                        Grid.Column="1"
-                        Margin="10,0,16,0"
+            <!--  Navigation and title bar in one: empty areas drag the window, the right end is kept free for its buttons  -->
+            <Grid
+                Height="56"
+                DockPanel.Dock="Top"
+                ColumnDefinitions="190,*,190">
+                <StackPanel
+                    Margin="20,0,0,0"
+                    Orientation="Horizontal"
+                    Spacing="10">
+                    <controls:LineIcon
+                        Width="20"
+                        Height="20"
                         VerticalAlignment="Center"
-                        FontWeight="Medium"
-                        Text="{Binding HomeViewModel.StatusLine}" />
-                    <TextBlock
-                        Grid.Column="2"
-                        VerticalAlignment="Center"
-                        Classes="caption"
-                        IsVisible="{Binding HomeViewModel.IsConnected}"
-                        Text="{Binding HomeViewModel.DetailLine}"
-                        TextTrimming="CharacterEllipsis" />
-                    <StackPanel
-                        Grid.Column="3"
-                        Margin="8,0"
-                        Orientation="Horizontal"
-                        WindowDecorationProperties.ElementRole="User">
-                        <Button
-                            x:Name="btnAddConfig"
-                            Classes="ghost"
-                            Content="{x:Static resx:ResUI.GbAddConfig}">
-                            <Button.Flyout>
-                                <MenuFlyout Placement="BottomEdgeAlignedRight">
-                                    <MenuItem
-                                        x:Name="menuAddServerViaClipboard"
-                                        Header="{x:Static resx:ResUI.menuAddServerViaClipboard}"
-                                        InputGesture="Ctrl+V" />
-                                    <MenuItem
-                                        x:Name="menuAddServerViaScan"
-                                        Header="{x:Static resx:ResUI.menuAddServerViaScan}"
-                                        InputGesture="Ctrl+S" />
-                                    <MenuItem x:Name="menuAddServerViaImage" Header="{x:Static resx:ResUI.menuAddServerViaImage}" />
-                                    <Separator />
-                                    <MenuItem Header="{x:Static resx:ResUI.GbManual}">
-                                        <MenuItem x:Name="menuAddCustomServer" Header="{x:Static resx:ResUI.menuAddCustomServer}" />
-                                        <MenuItem x:Name="menuAddPolicyGroupServer" Header="{x:Static resx:ResUI.menuAddPolicyGroupServer}" />
-                                        <MenuItem x:Name="menuAddProxyChainServer" Header="{x:Static resx:ResUI.menuAddProxyChainServer}" />
-                                        <MenuItem x:Name="menuAddCustomOutboundServer" Header="{x:Static resx:ResUI.menuAddCustomOutboundServer}" />
-                                        <Separator />
-                                        <MenuItem x:Name="menuAddVmessServer" Header="{x:Static resx:ResUI.menuAddVmessServer}" />
-                                        <MenuItem x:Name="menuAddVlessServer" Header="{x:Static resx:ResUI.menuAddVlessServer}" />
-                                        <MenuItem x:Name="menuAddShadowsocksServer" Header="{x:Static resx:ResUI.menuAddShadowsocksServer}" />
-                                        <MenuItem x:Name="menuAddTrojanServer" Header="{x:Static resx:ResUI.menuAddTrojanServer}" />
-                                        <MenuItem x:Name="menuAddHysteria2Server" Header="{x:Static resx:ResUI.menuAddHysteria2Server}" />
-                                        <MenuItem x:Name="menuAddWireguardServer" Header="{x:Static resx:ResUI.menuAddWireguardServer}" />
-                                        <MenuItem x:Name="menuAddMasqueServer" Header="{x:Static resx:ResUI.menuAddMasqueServer}" />
-                                        <MenuItem x:Name="menuAddSocksServer" Header="{x:Static resx:ResUI.menuAddSocksServer}" />
-                                        <MenuItem x:Name="menuAddHttpServer" Header="{x:Static resx:ResUI.menuAddHttpServer}" />
-                                        <Separator />
-                                        <MenuItem x:Name="menuAddTuicServer" Header="{x:Static resx:ResUI.menuAddTuicServer}" />
-                                        <MenuItem x:Name="menuAddAnytlsServer" Header="{x:Static resx:ResUI.menuAddAnytlsServer}" />
-                                        <MenuItem x:Name="menuAddNaiveServer" Header="{x:Static resx:ResUI.menuAddNaiveServer}" />
-                                    </MenuItem>
-                                </MenuFlyout>
-                            </Button.Flyout>
-                        </Button>
-                        <Button
-                            x:Name="btnUpdate"
-                            Classes="ghost"
-                            Content="{x:Static resx:ResUI.GbUpdate}"
-                            ToolTip.Tip="{x:Static resx:ResUI.GbUpdateTip}" />
-                    </StackPanel>
-                </Grid>
-            </Border>
-
-            <Border
-                Height="32"
-                Padding="24,0"
-                BorderBrush="{DynamicResource DsBorderBrush}"
-                BorderThickness="0,1,0,0"
-                DockPanel.Dock="Bottom">
-                <TextBlock
+                        Data="{StaticResource IconCat}" />
+                    <TextBlock Classes="heading" Text="gorbeNG" />
+                </StackPanel>
+                <ListBox
+                    x:Name="navList"
+                    Grid.Column="1"
+                    HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Classes="caption"
-                    Text="{Binding HomeViewModel.FooterLine}"
-                    TextTrimming="CharacterEllipsis" />
-            </Border>
-
+                    Classes="nav"
+                    SelectedIndex="0"
+                    WindowDecorationProperties.ElementRole="User">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBoxItem x:Name="navHome" Content="{x:Static resx:ResUI.GbNavHome}" />
+                    <ListBoxItem x:Name="navServers" Content="{x:Static resx:ResUI.GbNavServers}" />
+                    <ListBoxItem x:Name="navSubscriptions" Content="{x:Static resx:ResUI.GbNavSubscriptions}" />
+                    <ListBoxItem x:Name="navRules" Content="{x:Static resx:ResUI.GbNavRules}" />
+                    <ListBoxItem x:Name="navLogs" Content="{x:Static resx:ResUI.GbNavLogs}" />
+                    <ListBoxItem x:Name="navSettings" Content="{x:Static resx:ResUI.GbNavSettings}" />
+                </ListBox>
+                <Button
+                    x:Name="btnAddConfig"
+                    Grid.Column="2"
+                    HorizontalAlignment="Left"
+                    Classes="icon"
+                    WindowDecorationProperties.ElementRole="User"
+                    AutomationProperties.Name="{x:Static resx:ResUI.GbAddConfig}"
+                    ToolTip.Tip="{x:Static resx:ResUI.GbAddConfig}">
+                    <controls:LineIcon Data="{StaticResource IconPlus}" />
+                    <Button.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedRight">
+                            <MenuItem
+                                x:Name="menuAddServerViaClipboard"
+                                Header="{x:Static resx:ResUI.menuAddServerViaClipboard}"
+                                InputGesture="Ctrl+V" />
+                            <MenuItem
+                                x:Name="menuAddServerViaScan"
+                                Header="{x:Static resx:ResUI.menuAddServerViaScan}"
+                                InputGesture="Ctrl+S" />
+                            <MenuItem x:Name="menuAddServerViaImage" Header="{x:Static resx:ResUI.menuAddServerViaImage}" />
+                            <Separator />
+                            <MenuItem Header="{x:Static resx:ResUI.GbManual}">
+                                <MenuItem x:Name="menuAddCustomServer" Header="{x:Static resx:ResUI.menuAddCustomServer}" />
+                                <MenuItem x:Name="menuAddPolicyGroupServer" Header="{x:Static resx:ResUI.menuAddPolicyGroupServer}" />
+                                <MenuItem x:Name="menuAddProxyChainServer" Header="{x:Static resx:ResUI.menuAddProxyChainServer}" />
+                                <MenuItem x:Name="menuAddCustomOutboundServer" Header="{x:Static resx:ResUI.menuAddCustomOutboundServer}" />
+                                <Separator />
+                                <MenuItem x:Name="menuAddVmessServer" Header="{x:Static resx:ResUI.menuAddVmessServer}" />
+                                <MenuItem x:Name="menuAddVlessServer" Header="{x:Static resx:ResUI.menuAddVlessServer}" />
+                                <MenuItem x:Name="menuAddShadowsocksServer" Header="{x:Static resx:ResUI.menuAddShadowsocksServer}" />
+                                <MenuItem x:Name="menuAddTrojanServer" Header="{x:Static resx:ResUI.menuAddTrojanServer}" />
+                                <MenuItem x:Name="menuAddHysteria2Server" Header="{x:Static resx:ResUI.menuAddHysteria2Server}" />
+                                <MenuItem x:Name="menuAddWireguardServer" Header="{x:Static resx:ResUI.menuAddWireguardServer}" />
+                                <MenuItem x:Name="menuAddMasqueServer" Header="{x:Static resx:ResUI.menuAddMasqueServer}" />
+                                <MenuItem x:Name="menuAddSocksServer" Header="{x:Static resx:ResUI.menuAddSocksServer}" />
+                                <MenuItem x:Name="menuAddHttpServer" Header="{x:Static resx:ResUI.menuAddHttpServer}" />
+                                <Separator />
+                                <MenuItem x:Name="menuAddTuicServer" Header="{x:Static resx:ResUI.menuAddTuicServer}" />
+                                <MenuItem x:Name="menuAddAnytlsServer" Header="{x:Static resx:ResUI.menuAddAnytlsServer}" />
+                                <MenuItem x:Name="menuAddNaiveServer" Header="{x:Static resx:ResUI.menuAddNaiveServer}" />
+                            </MenuItem>
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+            </Grid>
             <ContentControl
                 x:Name="pageContent"
                 HorizontalContentAlignment="Stretch"
