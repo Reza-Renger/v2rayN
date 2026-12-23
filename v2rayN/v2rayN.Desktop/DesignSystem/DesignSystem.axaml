@@ -125,6 +125,13 @@
         <Setter Property="Stretch" Value="UniformToFill" />
     </Style>
 
+    <Style Selector="Border.segments">
+        <Setter Property="Background" Value="{DynamicResource DsElevatedBrush}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Padding" Value="2" />
+    </Style>
+
     <Style Selector="Button.star.on">
         <Setter Property="Foreground" Value="{DynamicResource DsTextBrush}" />
     </Style>

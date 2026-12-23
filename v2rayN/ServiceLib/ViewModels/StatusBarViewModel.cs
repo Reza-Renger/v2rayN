@@ -4,6 +4,8 @@ public partial class StatusBarViewModel : MyReactiveObject
 {
     public Interaction<string, RxVoid> SetClipboardDataInteraction { get; } = new();
     public Interaction<RxVoid, string?> PasswordInputInteraction { get; } = new();
+    /// <summary>Asks whether the app may restart as administrator for TUN mode.</summary>
+    public Interaction<RxVoid, bool> ConfirmElevationInteraction { get; } = new();
     public Interaction<RxVoid, RxVoid> DispatcherRefreshIconInteraction { get; } = new();
     public EventChannel<bool> SubscriptionsUpdateRequested { get; } = new();
     public EventChannel<bool?> ShowHideWindowRequested { get; } = new();
@@ -60,6 +62,27 @@ public partial class StatusBarViewModel : MyReactiveObject
 
     #endregion System Proxy
 
+    #region Connection mode
+
+    private readonly SemaphoreSlim _modeGate = new(1, 1);
+    private bool _tunWaitsForAdmin;
+
+    public ReactiveCommand<EConnectionMode, RxVoid> SetModeCmd { get; }
+
+    [Reactive]
+    public partial bool BlModeSystemProxy { get; set; }
+
+    [Reactive]
+    public partial bool BlModeTun { get; set; }
+
+    [Reactive]
+    public partial bool BlModeLocalOnly { get; set; }
+
+    [Reactive]
+    public partial bool UsePac { get; set; }
+
+    #endregion Connection mode
+
     #region UI
 
     [Reactive]
@@ -111,8 +134,11 @@ public partial class StatusBarViewModel : MyReactiveObject
         }
         else
         {
+            // Without administrator rights TUN cannot start; the window asks once it is ready.
+            _tunWaitsForAdmin = _config.TunModeItem.EnableTun && Utils.IsWindows();
             _config.TunModeItem.EnableTun = EnableTun = false;
         }
+        UsePac = _config.SystemProxyItem.UsePac |= _config.SystemProxyItem.SysProxyType == ESysProxyType.Pac;
 
         #region WhenAnyValue && ReactiveCommand
 
@@ -166,7 +192,6 @@ public partial class StatusBarViewModel : MyReactiveObject
             await UpdateSubscriptionProcess(true);
         });
 
-        //System proxy
         SystemProxyClearCmd = ReactiveCommand.CreateFromTask(async () =>
         {
             await SetListenerType(ESysProxyType.ForcedClear);
@@ -183,6 +208,13 @@ public partial class StatusBarViewModel : MyReactiveObject
         {
             await SetListenerType(ESysProxyType.Pac);
         });
+        SetModeCmd = ReactiveCommand.CreateFromTask<EConnectionMode>(async mode =>
+        {
+            await SetModeAsync(mode);
+        });
+
+        this.WhenAnyValue(x => x.UsePac)
+            .SubscribeAsync(async _ => await DoUsePac());
 
         #endregion WhenAnyValue && ReactiveCommand
 
@@ -327,29 +359,139 @@ public partial class StatusBarViewModel : MyReactiveObject
 
     #region System proxy and Routings
 
+    /// <summary>
+    /// Maps the older proxy choices (hotkeys) to a mode.
+    /// </summary>
     private async Task SetListenerType(ESysProxyType type)
     {
-        if (_config.SystemProxyItem.SysProxyType == type)
+        if (type is ESysProxyType.ForcedChange or ESysProxyType.Pac)
+        {
+            await SetModeAsync(EConnectionMode.SystemProxy, type);
+        }
+        else if (!_config.TunModeItem.EnableTun)
+        {
+            await SetModeAsync(EConnectionMode.LocalOnly, type);
+        }
+        else
+        {
+            // TUN mode has no system proxy that could be cleared.
+            RefreshMode();
+        }
+    }
+
+    /// <summary>
+    /// The only place that changes how traffic reaches the core. Requests run one after another.
+    /// </summary>
+    public async Task SetModeAsync(EConnectionMode mode, ESysProxyType? proxyType = null)
+    {
+        if (!await _modeGate.WaitAsync(TimeSpan.FromSeconds(2)))
+        {
+            RefreshMode();
+            return;
+        }
+        try
+        {
+            if (mode == EConnectionMode.Tun && !AllowEnableTun() && !await RequestTunRightsAsync())
+            {
+                return;
+            }
+
+            var type = mode switch
+            {
+                EConnectionMode.SystemProxy => proxyType ?? (_config.SystemProxyItem.UsePac && Utils.IsWindows() ? ESysProxyType.Pac : ESysProxyType.ForcedChange),
+                EConnectionMode.Tun => ESysProxyType.ForcedClear,
+                _ => proxyType ?? ESysProxyType.ForcedClear
+            };
+            var enableTun = mode == EConnectionMode.Tun;
+            var tunChanged = _config.TunModeItem.EnableTun != enableTun;
+            var typeChanged = _config.SystemProxyItem.SysProxyType != type;
+            _config.TunModeItem.EnableTun = enableTun;
+            _config.SystemProxyItem.SysProxyType = type;
+
+            // When TUN changes the core restarts, and the proxy is set again only after it runs.
+            await SysProxyHandler.UpdateSysProxy(_config,
+                tunChanged || CoreManager.Instance.UserStopped || !CoreManager.Instance.IsRunning,
+                mode == EConnectionMode.LocalOnly);
+            if (tunChanged || typeChanged)
+            {
+                await ConfigTextHandler.SaveConfig();
+                NoticeManager.Instance.SendMessageEx($"{ResUI.GbConnectionMode}: {mode}");
+            }
+            if (tunChanged)
+            {
+                ReloadRequested.Publish();
+            }
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("StatusBarViewModel", ex);
+        }
+        finally
+        {
+            // Also puts the controls back when the change was declined.
+            RefreshMode();
+            _modeGate.Release();
+        }
+        await DispatcherRefreshIconInteraction.HandleSafe(RxVoid.Default);
+    }
+
+    /// <returns>True when TUN can start in this process.</returns>
+    private async Task<bool> RequestTunRightsAsync()
+    {
+        if (Utils.IsWindows())
+        {
+            if (await ConfirmElevationInteraction.HandleSafe(RxVoid.Default))
+            {
+                // The elevated copy turns TUN on; this one keeps its mode in case Windows says no.
+                await AppManager.Instance.RebootAsAdmin(true);
+            }
+            return false;
+        }
+        var password = await PasswordInputInteraction.HandleSafe(RxVoid.Default);
+        return password.IsNotEmpty();
+    }
+
+    /// <summary>
+    /// TUN was on when the app closed, but this time it started without administrator rights.
+    /// </summary>
+    public async Task ResumeTunAsync()
+    {
+        if (!_tunWaitsForAdmin)
         {
             return;
         }
-        _config.SystemProxyItem.SysProxyType = type;
-        await ChangeSystemProxyAsync(type, true);
-        NoticeManager.Instance.SendMessageEx($"{ResUI.TipChangeSystemProxy} - {_config.SystemProxyItem.SysProxyType}");
-
-        SystemProxySelected = (int)_config.SystemProxyItem.SysProxyType;
-        await ConfigTextHandler.SaveConfig();
+        _tunWaitsForAdmin = false;
+        await Task.Delay(1000);
+        if (await ConfirmElevationInteraction.HandleSafe(RxVoid.Default)
+            && await AppManager.Instance.RebootAsAdmin(true))
+        {
+            return;
+        }
+        await SetModeAsync(EConnectionMode.SystemProxy);
+        NoticeManager.Instance.SendMessageAndEnqueue(ResUI.GbTunFallback);
     }
 
-    public async Task ChangeSystemProxyAsync(ESysProxyType type, bool blChange)
+    private void RefreshMode()
     {
-        await SysProxyHandler.UpdateSysProxy(_config, CoreManager.Instance.UserStopped);
+        var type = _config.SystemProxyItem.SysProxyType;
+        var tun = _config.TunModeItem.EnableTun;
+        var proxy = type is ESysProxyType.ForcedChange or ESysProxyType.Pac;
+        BlModeTun = tun;
+        BlModeSystemProxy = !tun && proxy;
+        BlModeLocalOnly = !tun && !proxy;
 
         BlSystemProxyClear = type == ESysProxyType.ForcedClear;
         BlSystemProxySet = type == ESysProxyType.ForcedChange;
         BlSystemProxyNothing = type == ESysProxyType.Unchanged;
         BlSystemProxyPac = type == ESysProxyType.Pac;
+        SystemProxySelected = (int)type;
+        EnableTun = tun;
+    }
 
+    public async Task ChangeSystemProxyAsync(ESysProxyType type, bool blChange)
+    {
+        await SysProxyHandler.UpdateSysProxy(_config, CoreManager.Instance.UserStopped || !CoreManager.Instance.IsRunning);
+        RefreshMode();
         if (blChange)
         {
             await DispatcherRefreshIconInteraction.HandleSafe(RxVoid.Default);
@@ -402,30 +544,21 @@ public partial class StatusBarViewModel : MyReactiveObject
             return;
         }
 
-        _config.TunModeItem.EnableTun = EnableTun;
+        await SetModeAsync(EnableTun ? EConnectionMode.Tun : EConnectionMode.LocalOnly);
+    }
 
-        if (EnableTun && AllowEnableTun() == false)
+    private async Task DoUsePac()
+    {
+        if (_config.SystemProxyItem.UsePac == UsePac)
         {
-            // When running as a non-administrator, reboot to administrator mode
-            if (Utils.IsWindows())
-            {
-                _config.TunModeItem.EnableTun = false;
-                await AppManager.Instance.RebootAsAdmin();
-                return;
-            }
-            else
-            {
-                var password = await PasswordInputInteraction.HandleSafe(RxVoid.Default);
-                if (password.IsNullOrEmpty())
-                {
-                    _config.TunModeItem.EnableTun = false;
-                    return;
-                }
-            }
+            return;
         }
-
+        _config.SystemProxyItem.UsePac = UsePac;
         await ConfigTextHandler.SaveConfig();
-        ReloadRequested.Publish();
+        if (BlModeSystemProxy)
+        {
+            await SetModeAsync(EConnectionMode.SystemProxy);
+        }
     }
 
     private bool AllowEnableTun()

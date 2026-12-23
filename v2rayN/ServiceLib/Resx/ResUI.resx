@@ -2403,4 +2403,34 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbRuleCount" xml:space="preserve">
     <value>{0} rules</value>
   </data>
+  <data name="GbConnectionMode" xml:space="preserve">
+    <value>Connection mode</value>
+  </data>
+  <data name="GbModeOff" xml:space="preserve">
+    <value>Off (Local Only)</value>
+  </data>
+  <data name="GbUsePac" xml:space="preserve">
+    <value>Use a PAC script for the system proxy</value>
+  </data>
+  <data name="GbTunElevationAsk" xml:space="preserve">
+    <value>TUN mode needs administrator rights to create its network adapter. Restart gorbeNG as administrator now?</value>
+  </data>
+  <data name="GbElevationDeclined" xml:space="preserve">
+    <value>Administrator rights were not granted. Nothing was changed.</value>
+  </data>
+  <data name="GbTunFallback" xml:space="preserve">
+    <value>TUN mode is off because administrator rights are missing. System Proxy is used instead.</value>
+  </data>
+  <data name="GbTunRetry" xml:space="preserve">
+    <value>TUN did not start. Removing the old adapter and trying once more.</value>
+  </data>
+  <data name="GbTunFailed" xml:space="preserve">
+    <value>TUN mode could not start. Your normal network is unchanged; see Logs for details.</value>
+  </data>
+  <data name="GbConnectionLost" xml:space="preserve">
+    <value>The core stopped unexpectedly. The system proxy and TUN were switched off.</value>
+  </data>
+  <data name="GbSysProxyFailed" xml:space="preserve">
+    <value>Windows did not accept the system proxy settings.</value>
+  </data>
 </root>

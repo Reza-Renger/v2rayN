@@ -108,6 +108,16 @@ public class ProcessService : IDisposable
             }
             catch { }
 
+            // The next core needs the ports and the TUN adapter of this one.
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+            try
+            {
+                await _process.WaitForExitAsync(cts.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                Logging.SaveLog($"Process {_process.Id} did not end in time");
+            }
             await Task.Delay(100);
         }
         catch (Exception ex)

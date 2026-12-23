@@ -53,14 +53,43 @@ public static class ProcUtils
         return null;
     }
 
-    public static bool RebootAsAdmin(bool blAdmin = true)
+    /// <summary>
+    /// Waits until the process has ended; returns at once when there is no such process.
+    /// </summary>
+    public static bool WaitForExit(int pid, int milliseconds)
+    {
+        try
+        {
+            if (pid <= 0)
+            {
+                return true;
+            }
+            using var process = Process.GetProcessById(pid);
+            return process.WaitForExit(milliseconds);
+        }
+        catch (ArgumentException)
+        {
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog(_tag, ex);
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Starts a new copy that waits for this one to end.
+    /// </summary>
+    /// <returns>False when it did not start, for example because the user declined the Windows prompt.</returns>
+    public static bool RebootAsAdmin(bool blAdmin = true, bool enableTun = false)
     {
         try
         {
             ProcessStartInfo startInfo = new()
             {
                 UseShellExecute = true,
-                Arguments = Global.RebootAs,
+                Arguments = $"{Global.RebootAs} {Environment.ProcessId}{(enableTun ? $" {Global.RebootTun}" : string.Empty)}",
                 WorkingDirectory = Utils.StartupPath(),
                 FileName = Utils.GetExePath().AppendQuotes(),
                 Verb = blAdmin ? "runas" : null,

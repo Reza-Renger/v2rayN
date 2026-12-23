@@ -125,6 +125,10 @@ public partial class App : Application
 
     private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
     {
+        if (e.IsTerminating)
+        {
+            SysProxyHandler.Close();
+        }
         if (e.ExceptionObject != null)
         {
             Logging.SaveLog("CurrentDomain_UnhandledException", (Exception)e.ExceptionObject);

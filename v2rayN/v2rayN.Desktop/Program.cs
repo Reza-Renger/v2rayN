@@ -14,6 +14,13 @@ internal class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        if (args.Length > 0 && args[0] == Global.ProxyGuard)
+        {
+            // A helper copy without a window that only watches over the system proxy.
+            SysProxyHandler.RunGuard(args.Length > 1 && int.TryParse(args[1], out var ownerPid) ? ownerPid : 0);
+            return;
+        }
+
         try
         {
             if (OnStartup(args) == false)
@@ -53,6 +60,15 @@ internal class Program
                 ProgramStarted.Set();
                 return false;
             }
+            if (rebootas)
+            {
+                // The previous copy still saves its settings and releases the proxy, ports and adapter.
+                var index = Array.IndexOf(Args!, Global.RebootAs);
+                if (index + 1 < Args!.Length && int.TryParse(Args[index + 1], out var previousPid))
+                {
+                    ProcUtils.WaitForExit(previousPid, 20000);
+                }
+            }
         }
         else
         {
@@ -68,6 +84,18 @@ internal class Program
         if (!AppManager.Instance.InitApp())
         {
             return false;
+        }
+
+        if (Utils.IsWindows())
+        {
+            var config = ConfigTextHandler.Config;
+            if ((Args ?? []).Contains(Global.RebootTun) && Utils.IsAdministrator())
+            {
+                config.TunModeItem.EnableTun = true;
+                config.SystemProxyItem.SysProxyType = ESysProxyType.ForcedClear;
+            }
+            SysProxyHandler.Recover(config);
+            AppDomain.CurrentDomain.ProcessExit += (_, _) => SysProxyHandler.Close();
         }
 
         AppManager.Instance.WindowDialog = new WindowDialog();

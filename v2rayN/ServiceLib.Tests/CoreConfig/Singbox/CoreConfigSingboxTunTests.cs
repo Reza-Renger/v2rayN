@@ -208,4 +208,31 @@ public class CoreConfigSingboxTunTests : CoreConfigSingboxServiceTestsBase
                 $"'{address}' must leave room for the peer address the system stack derives");
         }
     }
+
+    [Test]
+    public async Task GenerateClientConfigContent_Tun_BypassesLanAndIranAndHijacksDns()
+    {
+        var config = CoreConfigTestFactory.CreateConfig(ECoreType.sing_box);
+        config.TunModeItem.EnableTun = true;
+        CoreConfigTestFactory.BindAppManagerConfig(config);
+        var node = CoreConfigTestFactory.CreateVmessNode(ECoreType.sing_box);
+        var context = CoreConfigTestFactory.CreateContext(config, node, ECoreType.sing_box);
+        context.RoutingItem!.RuleSet = JsonUtils.Serialize(new List<RulesItem>
+        {
+            new() { Id = "1", Enabled = true, OutboundTag = Global.DirectTag, Ip = ["geoip:private"] },
+            new() { Id = "2", Enabled = true, OutboundTag = Global.DirectTag, Domain = ["domain:ir"] },
+        });
+
+        var result = new CoreConfigSingboxService(context).GenerateClientConfigContent();
+
+        await result.Success.Should().BeTrue().Because($"ret msg: {result.Msg}");
+        var cfg = JsonUtils.Deserialize<SingboxConfig>(result.Data!.ToString())!;
+        var tun = cfg.inbounds.First(i => i.type == "tun");
+        await (tun.auto_route == true).Should().BeTrue();
+        await (tun.strict_route == true).Should().BeTrue();
+        await (cfg.route.auto_detect_interface == true).Should().BeTrue();
+        await cfg.route.rules.Any(r => r.action == "hijack-dns").Should().BeTrue();
+        await cfg.route.rules.Any(r => r.ip_is_private == true && r.outbound == Global.DirectTag).Should().BeTrue();
+        await cfg.route.rules.Any(r => r.domain_suffix?.Any(d => d.EndsWith("ir")) == true && r.outbound == Global.DirectTag).Should().BeTrue();
+    }
 }

@@ -29,6 +29,20 @@ internal static class WindowsUtils
         return def;
     }
 
+    public static int RegReadInt(string path, string name, int def)
+    {
+        try
+        {
+            using var regKey = Registry.CurrentUser.OpenSubKey(path, false);
+            return regKey?.GetValue(name) is int value ? value : def;
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog(_tag, ex);
+            return def;
+        }
+    }
+
     public static void RegWriteValue(string path, string name, object value)
     {
         RegistryKey? regKey = null;

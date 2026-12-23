@@ -64,6 +64,13 @@ jobs:
           if (-not (Test-Path out/gorbeNG/gorbeNG.exe)) { throw 'gorbeNG.exe was not produced' }
           Copy-Item LICENSE out/gorbeNG/LICENSE.txt
 
+      - name: Add Xray and sing-box
+        run: |
+          Invoke-WebRequest 'https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-windows-64.zip' -OutFile cores.zip
+          Expand-Archive cores.zip cores
+          if (-not (Test-Path cores/v2rayN-windows-64/bin)) { throw 'Unexpected layout of the core package' }
+          Copy-Item cores/v2rayN-windows-64/bin out/gorbeNG -Recurse -Force
+
       - name: Start the app and take screenshots
         run: |
           try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Host "Resolution unchanged: $_" }
@@ -87,6 +94,9 @@ jobs:
             Start-Sleep -Seconds 1
             [System.Windows.Forms.SendKeys]::SendWait("^v")
             Start-Sleep -Seconds 6
+            [void]$shell.AppActivate($app.Id)
+            [System.Windows.Forms.SendKeys]::SendWait("{F5}")
+            Start-Sleep -Seconds 12
             foreach ($page in 1..6) {
               [void]$shell.AppActivate($app.Id)
               Start-Sleep -Milliseconds 500
@@ -103,7 +113,20 @@ jobs:
             Get-ChildItem smoke/guiLogs -File -ErrorAction SilentlyContinue | Get-Content
             throw "gorbeNG exited during startup with code $($app.ExitCode)"
           }
+          # The proxy must be set while connected and gone after the app was killed.
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'
+          $before = Get-ItemProperty $key
+          Write-Host "While running: ProxyEnable=$($before.ProxyEnable) ProxyServer=$($before.ProxyServer)"
           Stop-Process -Id $app.Id -Force
+          Start-Sleep -Seconds 8
+          $after = Get-ItemProperty $key
+          Write-Host "After the kill: ProxyEnable=$($after.ProxyEnable) ProxyServer=$($after.ProxyServer)"
+          if ($before.ProxyEnable -ne 1 -or $before.ProxyServer -notlike '127.0.0.1:*') {
+            Get-ChildItem smoke/guiLogs -File -ErrorAction SilentlyContinue | Get-Content -Tail 80
+            throw 'The system proxy was not set while connected'
+          }
+          if ($after.ProxyEnable -ne 0) { throw 'The system proxy was left on after the app was killed' }
+          if (Get-Process gorbeNG -ErrorAction SilentlyContinue) { throw 'A gorbeNG process is still running' }
 
       - name: Upload screenshots and logs
         if: always()
@@ -114,13 +137,6 @@ jobs:
             smoke/screenshot-*.png
             smoke/guiLogs
           if-no-files-found: warn
-
-      - name: Add Xray and sing-box
-        run: |
-          Invoke-WebRequest 'https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-windows-64.zip' -OutFile cores.zip
-          Expand-Archive cores.zip cores
-          if (-not (Test-Path cores/v2rayN-windows-64/bin)) { throw 'Unexpected layout of the core package' }
-          Copy-Item cores/v2rayN-windows-64/bin out/gorbeNG -Recurse -Force
 
       - name: Upload gorbeNG
         uses: actions/upload-artifact@v7

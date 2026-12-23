@@ -6661,6 +6661,96 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Connection mode.
+        /// </summary>
+        public static string GbConnectionMode {
+            get {
+                return ResourceManager.GetString("GbConnectionMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Off (Local Only).
+        /// </summary>
+        public static string GbModeOff {
+            get {
+                return ResourceManager.GetString("GbModeOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use a PAC script for the system proxy.
+        /// </summary>
+        public static string GbUsePac {
+            get {
+                return ResourceManager.GetString("GbUsePac", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TUN mode needs administrator rights to create its network adapter. Restart gorbeNG as administrator now?.
+        /// </summary>
+        public static string GbTunElevationAsk {
+            get {
+                return ResourceManager.GetString("GbTunElevationAsk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Administrator rights were not granted. Nothing was changed..
+        /// </summary>
+        public static string GbElevationDeclined {
+            get {
+                return ResourceManager.GetString("GbElevationDeclined", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TUN mode is off because administrator rights are missing. System Proxy is used instead..
+        /// </summary>
+        public static string GbTunFallback {
+            get {
+                return ResourceManager.GetString("GbTunFallback", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TUN did not start. Removing the old adapter and trying once more..
+        /// </summary>
+        public static string GbTunRetry {
+            get {
+                return ResourceManager.GetString("GbTunRetry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TUN mode could not start. Your normal network is unchanged; see Logs for details..
+        /// </summary>
+        public static string GbTunFailed {
+            get {
+                return ResourceManager.GetString("GbTunFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The core stopped unexpectedly. The system proxy and TUN were switched off..
+        /// </summary>
+        public static string GbConnectionLost {
+            get {
+                return ResourceManager.GetString("GbConnectionLost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows did not accept the system proxy settings..
+        /// </summary>
+        public static string GbSysProxyFailed {
+            get {
+                return ResourceManager.GetString("GbSysProxyFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   + Add Config
         /// </summary>
         public static string GbAddConfig {

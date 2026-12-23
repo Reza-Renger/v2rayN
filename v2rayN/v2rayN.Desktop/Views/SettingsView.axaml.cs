@@ -12,12 +12,6 @@ public partial class SettingsView : ReactiveUserControl<MainWindowViewModel>
     {
         InitializeComponent();
 
-        if (Utils.IsNonWindows())
-        {
-            // PAC mode exists only on Windows
-            cmbSystemProxy.Items.RemoveAt(cmbSystemProxy.Items.Count - 1);
-        }
-
         btnUwp.Click += (_, _) => ProcUtils.StartUwpLoopbackTool();
         btnCheckUpdate.Click += BtnCheckUpdate_Click;
         btnBackup.Click += BtnBackup_Click;

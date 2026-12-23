@@ -91,6 +91,9 @@ public class Global
     public const int MinFontSize = 8;
     public const int MinFontSizeCount = 13;
     public const string RebootAs = "rebootas";
+    public const string RebootTun = "tun";
+    public const string ProxyGuard = "proxyguard";
+    public const string RunOnceRegPath = @"Software\Microsoft\Windows\CurrentVersion\RunOnce";
     public const string AvaAssets = "avares://gorbeNG/Assets/";
     public const string LocalAppData = "GORBENG_LOCAL_APPLICATION_DATA";
     public const string V2RayLocalAsset = "V2RAY_LOCATION_ASSET";

@@ -4,7 +4,7 @@ namespace v2rayN.Desktop.Views;
 
 public partial class HomeView : ReactiveUserControl<HomeViewModel>
 {
-    private const double MinContentHeight = 660;
+    private const double MinContentHeight = 740;
 
     public HomeView()
     {

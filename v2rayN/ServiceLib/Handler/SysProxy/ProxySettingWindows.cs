@@ -7,6 +7,17 @@ public static class ProxySettingWindows
 {
     private const string _regPath = @"Software\Microsoft\Windows\CurrentVersion\Internet Settings";
 
+    public static SysProxyState GetCurrent()
+    {
+        var enabled = WindowsUtils.RegReadInt(_regPath, "ProxyEnable", 0) != 0;
+        return new SysProxyState
+        {
+            Server = enabled ? WindowsUtils.RegReadValue(_regPath, "ProxyServer", string.Empty) : null,
+            Exceptions = enabled ? WindowsUtils.RegReadValue(_regPath, "ProxyOverride", string.Empty) : null,
+            PacUrl = WindowsUtils.RegReadValue(_regPath, "AutoConfigURL", string.Empty),
+        };
+    }
+
     private static bool SetProxyFallback(string? strProxy, string? exceptions, int type)
     {
         if (type == 1)

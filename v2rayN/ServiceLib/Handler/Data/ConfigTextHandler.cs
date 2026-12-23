@@ -193,7 +193,7 @@ public static class ConfigTextHandler
         };
         config.ClashUIItem ??= new();
         config.ClashUIItem.ConnectionsColumnItem ??= [];
-        config.SystemProxyItem ??= new();
+        config.SystemProxyItem ??= new() { SysProxyType = ESysProxyType.ForcedChange };
         config.WebDavItem ??= new();
         config.CheckUpdateItem ??= new();
         config.Fragment4RayItem ??= new()

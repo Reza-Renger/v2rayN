@@ -144,9 +144,10 @@ public partial class HomeViewModel : MyReactiveObject
             _pendingDown = 0;
         }
 
-        if (State == EConnectionState.Connected && !CoreManager.Instance.IsRunning)
+        if (State == EConnectionState.Connected && !CoreManager.Instance.IsRunning && !CoreManager.Instance.UserStopped)
         {
             ApplyState(EConnectionState.Failed);
+            _ = _main.HandleConnectionLostAsync();
         }
         if (State != EConnectionState.Connected)
         {
@@ -305,18 +306,23 @@ public partial class HomeViewModel : MyReactiveObject
         }
     }
 
-    private static string GetModeText()
+    /// <summary>
+    /// While connected this is what really happens on the system, otherwise the chosen mode.
+    /// </summary>
+    private string GetModeText()
     {
         if (_config is null)
         {
             return string.Empty;
         }
-        if (_config.TunModeItem.EnableTun)
+        var useTun = IsConnected ? CoreManager.Instance.IsTunActive : _config.TunModeItem.EnableTun;
+        if (useTun)
         {
             return ResUI.GbModeTun;
         }
-        return _config.SystemProxyItem.SysProxyType is ESysProxyType.ForcedChange or ESysProxyType.Pac
-            ? ResUI.GbModeSystemProxy
-            : ResUI.GbModeLocalOnly;
+        var useProxy = IsConnected
+            ? SysProxyHandler.IsActive
+            : _config.SystemProxyItem.SysProxyType is ESysProxyType.ForcedChange or ESysProxyType.Pac;
+        return useProxy ? ResUI.GbModeSystemProxy : ResUI.GbModeLocalOnly;
     }
 }

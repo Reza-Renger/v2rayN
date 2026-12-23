@@ -5,6 +5,7 @@
     xmlns:controls="clr-namespace:v2rayN.Desktop.Controls"
     xmlns:conv="using:v2rayN.Desktop.Converters"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:views="clr-namespace:v2rayN.Desktop.Views"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     x:DataType="vms:MainWindowViewModel">
     <ScrollViewer>
@@ -23,26 +24,20 @@
                         MinHeight="56"
                         Margin="12,0"
                         ColumnDefinitions="*,Auto">
-                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbEnableTunAs}" />
-                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding StatusBarViewModel.EnableTun}" />
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbConnectionMode}" />
+                        <views:ModeSelector
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            DataContext="{Binding StatusBarViewModel}" />
                     </Grid>
-                    <Border Classes="line" />
+                    <Border Classes="line" IsVisible="{Binding StatusBarViewModel.BlSystemProxyPacVisible}" />
                     <Grid
                         MinHeight="56"
                         Margin="12,0"
-                        ColumnDefinitions="*,Auto">
-                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.menuSystemproxy}" />
-                        <ComboBox
-                            x:Name="cmbSystemProxy"
-                            Grid.Column="1"
-                            Width="240"
-                            VerticalAlignment="Center"
-                            SelectedIndex="{Binding StatusBarViewModel.SystemProxySelected}">
-                            <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyClear}" />
-                            <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxySet}" />
-                            <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyNothing}" />
-                            <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyPac}" />
-                        </ComboBox>
+                        ColumnDefinitions="*,Auto"
+                        IsVisible="{Binding StatusBarViewModel.BlSystemProxyPacVisible}">
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbUsePac}" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding StatusBarViewModel.UsePac}" />
                     </Grid>
                     <Border Classes="line" />
                     <Grid

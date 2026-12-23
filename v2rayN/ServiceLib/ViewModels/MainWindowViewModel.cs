@@ -690,7 +690,7 @@ public partial class MainWindowViewModel : MyReactiveObject
 
     #region core job
 
-    private bool _hasNextReloadJob = false;
+    private int _reloadPending;
     private readonly SemaphoreSlim _reloadSemaphore = new(1, 1);
 
     private bool IsConnectionActive()
@@ -703,14 +703,6 @@ public partial class MainWindowViewModel : MyReactiveObject
     {
         CoreManager.Instance.UserStopped = false;
         await Reload();
-
-        // Without TUN or a system proxy nothing would use the connection.
-        if (CoreManager.Instance.IsRunning
-            && !_config.TunModeItem.EnableTun
-            && _config.SystemProxyItem.SysProxyType == ESysProxyType.ForcedClear)
-        {
-            AppEvents.SysProxyChangeRequested.Publish(ESysProxyType.ForcedChange);
-        }
     }
 
     public async Task DisconnectAsync()
@@ -719,16 +711,64 @@ public partial class MainWindowViewModel : MyReactiveObject
         await _reloadSemaphore.WaitAsync();
         try
         {
-            await Task.Run(async () =>
+            // The user may have pressed connect again while a running attempt ended.
+            if (CoreManager.Instance.UserStopped)
             {
-                await SysProxyHandler.UpdateSysProxy(_config, true);
-                await CoreManager.Instance.CoreStop();
-            });
-            HomeViewModel.SetState(EConnectionState.Disconnected);
+                await Task.Run(StopConnectionAsync);
+                HomeViewModel.SetState(EConnectionState.Disconnected);
+            }
         }
         finally
         {
             _reloadSemaphore.Release();
+        }
+        await RunPendingReloadAsync();
+    }
+
+    /// <summary>
+    /// The core ended by itself: nothing may keep pointing at it.
+    /// </summary>
+    public async Task HandleConnectionLostAsync()
+    {
+        if (!await _reloadSemaphore.WaitAsync(0))
+        {
+            return;
+        }
+        try
+        {
+            if (CoreManager.Instance.IsRunning || CoreManager.Instance.UserStopped)
+            {
+                return;
+            }
+            var crashed = CoreManager.Instance.HasCrashed;
+            await Task.Run(StopConnectionAsync);
+            if (crashed)
+            {
+                NoticeManager.Instance.SendMessageAndEnqueue(ResUI.GbConnectionLost);
+            }
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("MainWindowViewModel", ex);
+        }
+        finally
+        {
+            _reloadSemaphore.Release();
+        }
+        await RunPendingReloadAsync();
+    }
+
+    private async Task StopConnectionAsync()
+    {
+        await SysProxyHandler.UpdateSysProxy(_config, true);
+        await CoreManager.Instance.CoreStop();
+    }
+
+    private async Task RunPendingReloadAsync()
+    {
+        if (Volatile.Read(ref _reloadPending) == 1)
+        {
+            await Reload();
         }
     }
 
@@ -749,19 +789,35 @@ public partial class MainWindowViewModel : MyReactiveObject
             return;
         }
 
-        //If there are unfinished reload job, marked with next job.
-        if (!await _reloadSemaphore.WaitAsync(0))
-        {
-            _hasNextReloadJob = true;
-            return;
-        }
-
         if (DesignMode)
         {
-            _reloadSemaphore.Release();
             return;
         }
 
+        // Set before trying the lock, so a request during a running reload is never lost.
+        Volatile.Write(ref _reloadPending, 1);
+        if (!await _reloadSemaphore.WaitAsync(0))
+        {
+            return;
+        }
+
+        try
+        {
+            while (Interlocked.Exchange(ref _reloadPending, 0) == 1 && !CoreManager.Instance.UserStopped)
+            {
+                await ReloadOnceAsync();
+            }
+        }
+        finally
+        {
+            SetReloadEnabled(true);
+            _reloadSemaphore.Release();
+        }
+        await RunPendingReloadAsync();
+    }
+
+    private async Task ReloadOnceAsync()
+    {
         try
         {
             SetReloadEnabled(false);
@@ -790,10 +846,23 @@ public partial class MainWindowViewModel : MyReactiveObject
             await Task.Run(async () =>
             {
                 await LoadCore(allResult.MainResult.Context, allResult.PreSocksResult?.Context);
-                await SysProxyHandler.UpdateSysProxy(_config, false);
-                await Task.Delay(1000);
+                if (CoreManager.Instance.IsRunning)
+                {
+                    // The proxy is only set once there is a core behind it.
+                    await SysProxyHandler.UpdateSysProxy(_config, CoreManager.Instance.UserStopped);
+                    await Task.Delay(1000);
+                }
+                if (!CoreManager.Instance.IsRunning)
+                {
+                    await StopConnectionAsync();
+                }
             });
             SyncConnectionState();
+            if (!CoreManager.Instance.IsRunning)
+            {
+                ReloadResult(false);
+                return;
+            }
             RxSchedulers.MainThreadScheduler.Schedule(async () =>
             {
                 var result = await StatusBarViewModel.TestServerAvailability();
@@ -828,22 +897,22 @@ public partial class MainWindowViewModel : MyReactiveObject
 
             ReloadResult(showClashUI);
         }
-        finally
+        catch (Exception ex)
         {
-            SetReloadEnabled(true);
-            _reloadSemaphore.Release();
-            //If there is a next reload job, execute it.
-            if (_hasNextReloadJob)
+            Logging.SaveLog("MainWindowViewModel", ex);
+            if (!CoreManager.Instance.IsRunning)
             {
-                _hasNextReloadJob = false;
-                await Reload();
+                await Task.Run(StopConnectionAsync);
             }
+            SyncConnectionState();
         }
     }
 
     private void SyncConnectionState()
     {
-        HomeViewModel.SetState(CoreManager.Instance.IsRunning ? EConnectionState.Connected : EConnectionState.Failed);
+        HomeViewModel.SetState(CoreManager.Instance.IsRunning
+            ? EConnectionState.Connected
+            : CoreManager.Instance.UserStopped ? EConnectionState.Disconnected : EConnectionState.Failed);
     }
 
     private void ReloadResult(bool showClashUI)

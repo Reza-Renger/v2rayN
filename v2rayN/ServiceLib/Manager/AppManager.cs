@@ -123,29 +123,48 @@ public sealed class AppManager
 
     public async Task AppExitAsync(bool needShutdown)
     {
-        try
-        {
-            Logging.SaveLog("AppExitAsync Begin");
+        Logging.SaveLog("AppExitAsync Begin");
+        // A connection attempt that is still running must not start another core.
+        CoreManager.Instance.UserStopped = true;
 
-            await SysProxyHandler.UpdateSysProxy(CurrentConfig, true);
+        // The network settings come first and one failing step must not skip the others.
+        await RunExitStep(() => SysProxyHandler.UpdateSysProxy(CurrentConfig, true));
+        await RunExitStep(() =>
+        {
+            SysProxyHandler.Close();
+            return Task.CompletedTask;
+        });
+        await RunExitStep(async () =>
+        {
             AppEvents.AppExitRequested.Publish();
             await Task.Delay(50); //Wait for AppExitRequested to be processed
-
-            await ConfigTextHandler.SaveConfig();
-            await ProfileExManager.Instance.SaveTo();
-            await StatisticsManager.Instance.SaveTo();
-            await CoreManager.Instance.CoreStop();
-            StatisticsManager.Instance.Close();
-
-            Logging.SaveLog("AppExitAsync End");
-        }
-        catch { }
-        finally
+        });
+        await RunExitStep(() => ConfigTextHandler.SaveConfig());
+        await RunExitStep(() => CoreManager.Instance.CoreStop());
+        await RunExitStep(() => ProfileExManager.Instance.SaveTo());
+        await RunExitStep(() => StatisticsManager.Instance.SaveTo());
+        await RunExitStep(() =>
         {
-            if (needShutdown)
-            {
-                Shutdown(false);
-            }
+            StatisticsManager.Instance.Close();
+            return Task.CompletedTask;
+        });
+        Logging.SaveLog("AppExitAsync End");
+
+        if (needShutdown)
+        {
+            Shutdown(false);
+        }
+    }
+
+    private static async Task RunExitStep(Func<Task> step)
+    {
+        try
+        {
+            await step();
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("AppExitAsync", ex);
         }
     }
 
@@ -154,10 +173,19 @@ public sealed class AppManager
         AppEvents.ShutdownRequested.Publish(byUser);
     }
 
-    public async Task RebootAsAdmin()
+    /// <summary>
+    /// Restarts elevated. The app keeps running unchanged when the user declines the Windows prompt.
+    /// </summary>
+    public async Task<bool> RebootAsAdmin(bool enableTun = false)
     {
-        ProcUtils.RebootAsAdmin();
-        await AppManager.Instance.AppExitAsync(true);
+        // The call returns only after the prompt is answered.
+        if (!await Task.Run(() => ProcUtils.RebootAsAdmin(true, enableTun)))
+        {
+            NoticeManager.Instance.SendMessageAndEnqueue(ResUI.GbElevationDeclined);
+            return false;
+        }
+        await AppExitAsync(true);
+        return true;
     }
 
     #endregion App

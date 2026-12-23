@@ -15,22 +15,37 @@ public class CoreManager
     private ProcessService? _processService;
     private ProcessService? _processPreService;
     private bool _linuxSudo = false;
+    private readonly SemaphoreSlim _coreGate = new(1, 1);
+    private volatile bool _needsPreService;
+    private volatile bool _tunStarted;
     private Func<bool, string, Task>? _updateFunc;
     private const string _tag = "CoreHandler";
 
-    public bool IsRunning
+    /// <summary>
+    /// True when every process that the connection needs is alive, including a separate TUN core.
+    /// </summary>
+    public bool IsRunning => IsAlive(_processService) && (!_needsPreService || IsAlive(_processPreService));
+
+    /// <summary>
+    /// True when the running connection was started with a TUN adapter.
+    /// </summary>
+    public bool IsTunActive => _tunStarted && IsRunning;
+
+    /// <summary>
+    /// True when a core ended although nobody stopped it.
+    /// </summary>
+    public bool HasCrashed => _processService is not null && !IsRunning;
+
+    private static bool IsAlive(ProcessService? process)
     {
-        get
+        try
         {
-            try
-            {
-                return _processService is { HasExited: false };
-            }
-            catch
-            {
-                // The process object can be disposed while the core is being replaced
-                return false;
-            }
+            return process is { HasExited: false };
+        }
+        catch
+        {
+            // The process object can be disposed while the core is being replaced
+            return false;
         }
     }
 
@@ -85,6 +100,20 @@ public class CoreManager
     /// <param name="preContext">Optional pre-socks context passed to <see cref="CoreStartPreService"/>.</param>
     public async Task LoadCore(CoreConfigContext? mainContext, CoreConfigContext? preContext)
     {
+        // Only one core set may exist, whoever asks for it.
+        await _coreGate.WaitAsync();
+        try
+        {
+            await LoadCoreLocked(mainContext, preContext);
+        }
+        finally
+        {
+            _coreGate.Release();
+        }
+    }
+
+    private async Task LoadCoreLocked(CoreConfigContext? mainContext, CoreConfigContext? preContext)
+    {
         if (mainContext == null)
         {
             await UpdateFunc(false, ResUI.CheckServerSettings);
@@ -103,34 +132,87 @@ public class CoreManager
         await UpdateFunc(false, $"{node.GetSummary()}");
         await UpdateFunc(false, $"{Utils.GetRuntimeInfo()}");
         await UpdateFunc(false, string.Format(ResUI.StartService, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")));
-        await CoreStop();
+        await StopProcesses();
         await Task.Delay(100);
 
-        if (Utils.IsWindows() && (mainContext?.IsTunEnabled == true || preContext?.IsTunEnabled == true))
+        var isTun = mainContext.IsTunEnabled || preContext?.IsTunEnabled == true;
+        if (Utils.IsWindows() && isTun)
         {
-            await Task.Delay(100);
+            // An adapter left over from a crash would block the new one.
             await WindowsUtils.RemoveTunDevice();
         }
 
+        var started = await StartProcesses(mainContext, preContext, isTun);
+        if (!started && isTun && Utils.IsWindows() && !UserStopped)
+        {
+            // Windows sometimes needs a moment to let go of the previous adapter.
+            await UpdateFunc(false, ResUI.GbTunRetry);
+            await StopProcesses();
+            await Task.Delay(1500);
+            await WindowsUtils.RemoveTunDevice();
+            started = await StartProcesses(mainContext, preContext, isTun);
+        }
+        if (!started)
+        {
+            await StopProcesses();
+            if (isTun && !UserStopped)
+            {
+                await UpdateFunc(true, ResUI.GbTunFailed);
+            }
+            return;
+        }
+
+        AppManager.Instance.RunningCoreType = preContext?.RunCoreType ?? mainContext.RunCoreType;
+        await UpdateFunc(true, $"{node.GetSummary()}");
+    }
+
+    private async Task<bool> StartProcesses(CoreConfigContext mainContext, CoreConfigContext? preContext, bool isTun)
+    {
+        if (UserStopped)
+        {
+            return false;
+        }
+        _needsPreService = preContext is not null;
+        _tunStarted = isTun;
         if (!await CoreStart(mainContext))
         {
-            return;
+            return false;
         }
 
         await WaitForProxyPort(preContext);
         if (!await CoreStartPreService(preContext))
         {
-            // Keep the ordinary proxy core available when only the optional TUN
-            // protection core failed. The error is reported above and the caller
-            // must not treat this as a successful TUN startup.
-            return;
+            return false;
         }
 
-        AppManager.Instance.RunningCoreType = preContext?.RunCoreType ?? mainContext.RunCoreType;
-
-        if (_processService != null)
+        if (isTun && Utils.IsWindows())
         {
-            await UpdateFunc(true, $"{node.GetSummary()}");
+            await WaitForTunAdapter();
+        }
+        return IsRunning && !UserStopped;
+    }
+
+    /// <summary>
+    /// The core reports a failed adapter only by exiting a few seconds later, so watch both.
+    /// </summary>
+    private async Task WaitForTunAdapter()
+    {
+        var end = DateTime.UtcNow.AddSeconds(10);
+        while (DateTime.UtcNow < end && IsRunning && !UserStopped)
+        {
+            try
+            {
+                if (NetworkInterface.GetAllNetworkInterfaces().Any(t =>
+                        t.Name is "singbox_tun" or "xray_tun" && t.OperationalStatus == OperationalStatus.Up))
+                {
+                    return;
+                }
+            }
+            catch (NetworkInformationException)
+            {
+                // The list can change while it is read
+            }
+            await Task.Delay(250);
         }
     }
 
@@ -177,6 +259,32 @@ public class CoreManager
 
     public async Task CoreStop()
     {
+        // A start that hangs must not block closing the app; the job object ends its processes then.
+        var entered = await _coreGate.WaitAsync(TimeSpan.FromSeconds(15));
+        try
+        {
+            var hadTun = _tunStarted;
+            await StopProcesses();
+            if (hadTun && Utils.IsWindows() && Utils.IsAdministrator())
+            {
+                await WindowsUtils.RemoveTunDevice();
+            }
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog(_tag, ex);
+        }
+        finally
+        {
+            if (entered)
+            {
+                _coreGate.Release();
+            }
+        }
+    }
+
+    private async Task StopProcesses()
+    {
         try
         {
             if (_linuxSudo)
@@ -184,25 +292,38 @@ public class CoreManager
                 await CoreAdminManager.Instance.KillProcessAsLinuxSudo();
                 _linuxSudo = false;
             }
-
-            if (_processService != null)
-            {
-                await _processService.StopAsync();
-                _processService.Dispose();
-                _processService = null;
-            }
-
-            if (_processPreService != null)
-            {
-                await _processPreService.StopAsync();
-                _processPreService.Dispose();
-                _processPreService = null;
-            }
         }
         catch (Exception ex)
         {
             Logging.SaveLog(_tag, ex);
         }
+
+        // The TUN core goes first: without it the normal routes are back at once.
+        var pre = _processPreService;
+        var main = _processService;
+        _processPreService = null;
+        _processService = null;
+        _needsPreService = false;
+        _tunStarted = false;
+        await StopProcess(pre);
+        await StopProcess(main);
+    }
+
+    private static async Task StopProcess(ProcessService? process)
+    {
+        if (process is null)
+        {
+            return;
+        }
+        try
+        {
+            await process.StopAsync();
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog(_tag, ex);
+        }
+        process.Dispose();
     }
 
     #region Private

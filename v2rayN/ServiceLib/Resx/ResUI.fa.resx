@@ -2364,4 +2364,34 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbRuleCount" xml:space="preserve">
     <value>{0} قانون</value>
   </data>
+  <data name="GbConnectionMode" xml:space="preserve">
+    <value>حالت اتصال</value>
+  </data>
+  <data name="GbModeOff" xml:space="preserve">
+    <value>خاموش (فقط محلی)</value>
+  </data>
+  <data name="GbUsePac" xml:space="preserve">
+    <value>استفاده از اسکریپت PAC برای پروکسی سیستم</value>
+  </data>
+  <data name="GbTunElevationAsk" xml:space="preserve">
+    <value>حالت TUN برای ساخت کارت شبکه مجازی به دسترسی مدیر نیاز دارد. gorbeNG الان با دسترسی مدیر دوباره اجرا شود؟</value>
+  </data>
+  <data name="GbElevationDeclined" xml:space="preserve">
+    <value>دسترسی مدیر داده نشد. چیزی تغییر نکرد.</value>
+  </data>
+  <data name="GbTunFallback" xml:space="preserve">
+    <value>چون دسترسی مدیر وجود ندارد، TUN خاموش است و به‌جای آن از پروکسی سیستم استفاده می‌شود.</value>
+  </data>
+  <data name="GbTunRetry" xml:space="preserve">
+    <value>TUN شروع نشد. کارت شبکه قبلی حذف می‌شود و یک بار دیگر تلاش می‌کنیم.</value>
+  </data>
+  <data name="GbTunFailed" xml:space="preserve">
+    <value>حالت TUN شروع نشد. شبکه عادی شما تغییری نکرده است؛ جزئیات در بخش لاگ‌ها است.</value>
+  </data>
+  <data name="GbConnectionLost" xml:space="preserve">
+    <value>هسته ناگهان متوقف شد. پروکسی سیستم و TUN خاموش شدند.</value>
+  </data>
+  <data name="GbSysProxyFailed" xml:space="preserve">
+    <value>ویندوز تنظیمات پروکسی سیستم را نپذیرفت.</value>
+  </data>
 </root>

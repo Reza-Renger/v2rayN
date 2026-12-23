@@ -1,0 +1,31 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.ModeSelector"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:enums="clr-namespace:ServiceLib.Enums;assembly=ServiceLib"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:StatusBarViewModel">
+    <Border Classes="segments">
+        <StackPanel Orientation="Horizontal" Spacing="2">
+            <Button
+                Classes="segment"
+                Classes.on="{Binding BlModeSystemProxy}"
+                Command="{Binding SetModeCmd}"
+                CommandParameter="{x:Static enums:EConnectionMode.SystemProxy}"
+                Content="{x:Static resx:ResUI.GbModeSystemProxy}" />
+            <Button
+                Classes="segment"
+                Classes.on="{Binding BlModeTun}"
+                Command="{Binding SetModeCmd}"
+                CommandParameter="{x:Static enums:EConnectionMode.Tun}"
+                Content="{x:Static resx:ResUI.GbModeTun}" />
+            <Button
+                Classes="segment"
+                Classes.on="{Binding BlModeLocalOnly}"
+                Command="{Binding SetModeCmd}"
+                CommandParameter="{x:Static enums:EConnectionMode.LocalOnly}"
+                Content="{x:Static resx:ResUI.GbModeOff}" />
+        </StackPanel>
+    </Border>
+</UserControl>

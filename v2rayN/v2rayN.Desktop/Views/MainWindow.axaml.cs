@@ -13,6 +13,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
     private readonly ThemeSettingView _themeSettingView;
     private readonly DispatcherTimer _statusTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private bool _blCloseByUser = false;
+    private ESysProxyType? _iconType;
 
     private HomeView? _homeView;
     private ToolsView? _toolsView;
@@ -52,7 +53,11 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
 
         // Creating this view applies the saved theme, so it cannot wait for the settings page.
         _themeSettingView = new ThemeSettingView();
-        _statusTimer.Tick += (_, _) => ViewModel?.HomeViewModel.Tick();
+        _statusTimer.Tick += (_, _) =>
+        {
+            ViewModel?.HomeViewModel.Tick();
+            RefreshIcon();
+        };
         _statusTimer.Start();
 
         this.WhenActivated(disposables =>
@@ -100,6 +105,13 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             statusBar.PasswordInputInteraction.RegisterHandler(async interaction =>
             {
                 interaction.SetOutput(await PasswordInputAsync());
+            }).DisposeWith(disposables);
+
+            statusBar.ConfirmElevationInteraction.RegisterHandler(async interaction =>
+            {
+                // The request can come from the tray while the window is hidden.
+                ShowHideWindow(true);
+                interaction.SetOutput(await UI.ShowYesNo(ResUI.GbTunElevationAsk) == ButtonResult.Yes);
             }).DisposeWith(disposables);
 
             statusBar.DispatcherRefreshIconInteraction.RegisterHandler(interaction =>
@@ -155,6 +167,8 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
               .ObserveOn(RxSchedulers.MainThreadScheduler)
               .Subscribe(Shutdown)
               .DisposeWith(disposables);
+
+            _ = statusBar.ResumeTunAsync();
         });
 
         if (Utils.IsWindows())
@@ -218,6 +232,11 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         try
         {
             Logging.SaveLog("OnClosing -> " + e.CloseReason.ToString());
+            if (e.CloseReason == WindowCloseReason.OSShutdown)
+            {
+                // Windows does not wait for the asynchronous part below.
+                SysProxyHandler.Close();
+            }
 
             switch (e.CloseReason)
             {
@@ -298,7 +317,16 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
 
     private void RefreshIcon()
     {
-        Icon = AvaUtils.GetAppIcon(_config.SystemProxyItem.SysProxyType);
+        // Shows what is really active, not what is selected.
+        var type = SysProxyHandler.IsActive
+            ? _config.SystemProxyItem.SysProxyType
+            : CoreManager.Instance.IsTunActive ? ESysProxyType.ForcedChange : ESysProxyType.ForcedClear;
+        if (type == _iconType)
+        {
+            return;
+        }
+        _iconType = type;
+        Icon = AvaUtils.GetAppIcon(type);
         if (Application.Current is { } app && TrayIcon.GetIcons(app) is { Count: > 0 } icons)
         {
             icons[0].Icon = Icon;
