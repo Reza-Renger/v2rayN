@@ -11,6 +11,10 @@ public partial class ProfilesSelectViewModel : MyReactiveObject, ICloseable
     private string _serverFilter = string.Empty;
     private readonly Dictionary<string, bool> _dicHeaderSort = new();
     private string _subIndexId = string.Empty;
+    private int _filterVersion;
+    private int _refreshVersion;
+    private string? _resultId;
+    private List<string>? _resultIds;
 
     // ConfigType filter state: default include-mode with all types selected
 
@@ -47,6 +51,12 @@ public partial class ProfilesSelectViewModel : MyReactiveObject, ICloseable
 
     #endregion ObservableCollection
 
+    /// <summary>A server that would make no sense as the answer, such as the other stage of a chain.</summary>
+    public string? HiddenId { get; set; }
+
+    /// <summary>The server that is selected at first; the active one when empty.</summary>
+    public string? PreferredId { get; set; }
+
     #region Init
 
     public ProfilesSelectViewModel()
@@ -62,12 +72,15 @@ public partial class ProfilesSelectViewModel : MyReactiveObject, ICloseable
         });
 
         this.WhenAnyValue(x => x.SelectedSub)
-            .Where(y => y != null && !y.Remarks.IsNullOrEmpty() && _subIndexId != y.Id)
+            .Where(y => y != null && !y.Remarks.IsNullOrEmpty() && (_subIndexId ?? string.Empty) != (y.Id ?? string.Empty))
             .SubscribeAsync(async _ => await SubSelectedChangedAsync());
 
         this.WhenAnyValue(x => x.ServerFilter)
             .Where(y => y != null && _serverFilter != y)
-            .SubscribeAsync(async _ => await ServerFilterChanged());
+            .Subscribe(filter =>
+            {
+                _ = ServerFilterChanged();
+            });
 
         // React to ConfigType filter changes
         this.WhenAnyValue(x => x.FilterExclude)
@@ -118,6 +131,9 @@ public partial class ProfilesSelectViewModel : MyReactiveObject, ICloseable
         {
             return false;
         }
+        // The list lets go of its selection while the window closes.
+        _resultId = SelectedProfile.IndexId;
+        _resultIds = SelectedProfiles?.Select(t => t?.IndexId).Where(t => t.IsNotEmpty()).Select(t => t!).ToList();
         RequestClose?.Invoke(this, EventArgs.Empty);
         return true;
     }
@@ -138,10 +154,23 @@ public partial class ProfilesSelectViewModel : MyReactiveObject, ICloseable
     private async Task ServerFilterChanged()
     {
         _serverFilter = ServerFilter;
-        if (_serverFilter.IsNullOrEmpty())
+        var version = ++_filterVersion;
+        // Wait for a pause in typing
+        await Task.Delay(200);
+        if (version == _filterVersion)
         {
             await RefreshServers();
         }
+    }
+
+    /// <summary>
+    /// Shows the matches of the typed text without waiting for a pause.
+    /// </summary>
+    public async Task ApplyFilterNow()
+    {
+        _filterVersion++;
+        _serverFilter = ServerFilter ?? string.Empty;
+        await RefreshServers();
     }
 
     public async Task RefreshServers()
@@ -157,14 +186,20 @@ public partial class ProfilesSelectViewModel : MyReactiveObject, ICloseable
 
     private async Task RefreshServersBiz()
     {
-        var lstModel = await GetProfileItemsEx(_subIndexId, _serverFilter);
-
-        ProfileItems.ReplaceRange(lstModel);
-        if (lstModel.Count > 0)
+        var version = ++_refreshVersion;
+        var lstModel = await GetProfileItemsEx(_subIndexId, _serverFilter) ?? [];
+        // A newer request started while the database was read
+        if (version != _refreshVersion)
         {
-            var selected = lstModel.FirstOrDefault(t => t.IndexId == _config.IndexId);
-            SelectedProfile = selected ?? lstModel.First();
+            return;
         }
+
+        var currentId = SelectedProfile?.IndexId;
+        ProfileItems.ReplaceRange(lstModel);
+        var preferredId = PreferredId.IsNullOrEmpty() ? _config.IndexId : PreferredId;
+        SelectedProfile = lstModel.FirstOrDefault(t => t.IndexId == currentId)
+            ?? lstModel.FirstOrDefault(t => t.IndexId == preferredId)
+            ?? lstModel.FirstOrDefault();
     }
 
     private async Task RefreshSubscriptions()
@@ -207,6 +242,9 @@ public partial class ProfilesSelectViewModel : MyReactiveObject, ICloseable
                         IpInfo = t33?.IpInfo ?? string.Empty,
                     }).OrderBy(t => t.Sort).ToList();
 
+        // Notices of a subscription look like servers but have port 1
+        lstModel = lstModel.Where(t => t.IndexId != HiddenId && (t.Port > 1 || t.ConfigType.IsComplexType())).ToList();
+
         // Apply ConfigType filter (include or exclude)
         if (FilterConfigTypes is { Count: > 0 })
         {
@@ -225,11 +263,11 @@ public partial class ProfilesSelectViewModel : MyReactiveObject, ICloseable
 
     public async Task<ProfileItem?> GetProfileItem()
     {
-        if (string.IsNullOrEmpty(SelectedProfile?.IndexId))
+        var indexId = _resultId ?? SelectedProfile?.IndexId;
+        if (indexId.IsNullOrEmpty())
         {
             return null;
         }
-        var indexId = SelectedProfile.IndexId;
         var item = await ConfigDbQuery.GetProfileItem(indexId);
         if (item is null)
         {
@@ -241,11 +279,12 @@ public partial class ProfilesSelectViewModel : MyReactiveObject, ICloseable
 
     public async Task<List<ProfileItem>?> GetProfileItems()
     {
-        if (SelectedProfiles == null || SelectedProfiles.Count == 0)
+        var ids = _resultIds ?? SelectedProfiles?.Select(sp => sp?.IndexId).ToList();
+        if (ids is not { Count: > 0 })
         {
             return null;
         }
-        var lst = await ConfigDbQuery.GetProfileItemsOrderedByIndexIds(SelectedProfiles.Select(sp => sp?.IndexId));
+        var lst = await ConfigDbQuery.GetProfileItemsOrderedByIndexIds(ids);
         if (lst.Count == 0)
         {
             NoticeManager.Instance.Enqueue(ResUI.PleaseSelectServer);

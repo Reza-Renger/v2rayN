@@ -154,6 +154,7 @@ public static class Extension
     public static IObservable<TOutput> HandleSafe<TInput, TOutput>(
         this Interaction<TInput, TOutput> interaction, TInput input,
         TOutput defaultValue = default!,
+        bool logUnhandled = true,
         [CallerMemberName] string memberName = "",
         [CallerFilePath] string filePath = "",
         [CallerLineNumber] int lineNumber = 0)
@@ -161,7 +162,10 @@ public static class Extension
         return Signal.Defer(() => interaction.WhenHandled(input))
             .Catch<TOutput, UnhandledInteractionException<TInput, TOutput>>(ex =>
             {
-                Logging.SaveLog($"Unhandled interaction exception in {memberName} at {filePath}:{lineNumber}", ex);
+                if (logUnhandled)
+                {
+                    Logging.SaveLog($"Unhandled interaction exception in {memberName} at {filePath}:{lineNumber}", ex);
+                }
                 return Signal.Return(defaultValue);
             })
             .Catch<TOutput, Exception>(ex =>

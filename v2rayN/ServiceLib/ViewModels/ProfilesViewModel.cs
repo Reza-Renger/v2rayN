@@ -16,6 +16,7 @@ public partial class ProfilesViewModel : MyReactiveObject
     #region private prop
 
     private string _serverFilter = string.Empty;
+    private int _filterVersion;
     private readonly Dictionary<string, bool> _dicHeaderSort = new();
     private SpeedtestService? _speedtestService;
     private string? _pendingSelectIndexId;
@@ -112,7 +113,10 @@ public partial class ProfilesViewModel : MyReactiveObject
 
         this.WhenAnyValue(x => x.ServerFilter)
             .Where(y => y != null && _serverFilter != y)
-            .SubscribeAsync(async _ => await ServerFilterChanged());
+            .Subscribe(filter =>
+            {
+                _ = ServerFilterChanged();
+            });
 
         //servers delete
         EditServerCmd = ReactiveCommand.CreateFromTask(async () =>
@@ -345,7 +349,10 @@ public partial class ProfilesViewModel : MyReactiveObject
     private async Task ServerFilterChanged()
     {
         _serverFilter = ServerFilter;
-        if (_serverFilter.IsNullOrEmpty())
+        var version = ++_filterVersion;
+        // Wait for a pause in typing
+        await Task.Delay(200);
+        if (version == _filterVersion)
         {
             await RefreshServers();
         }
@@ -377,7 +384,7 @@ public partial class ProfilesViewModel : MyReactiveObject
             SelectedProfile = selected ?? lstModel.First();
         }
 
-        await DispatcherRefreshServersBizInteraction.HandleSafe(RxVoid.Default);
+        await DispatcherRefreshServersBizInteraction.HandleSafe(RxVoid.Default, logUnhandled: false);
     }
 
     public async Task RefreshSubscriptions()

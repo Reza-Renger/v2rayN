@@ -288,6 +288,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
     {
         if (e.Key is Key.Enter or Key.Return)
         {
+            e.Handled = true;
             ViewModel?.RefreshServers();
         }
     }

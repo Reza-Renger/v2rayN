@@ -77,7 +77,7 @@ public partial class HomeViewModel : MyReactiveObject
 
     public async Task PickChainEntryAsync()
     {
-        if (await SelectServerAsync() is { } entry && await SetChainEntryAsync(entry))
+        if (await SelectServerAsync(_config?.IndexId, _config?.ChainItem?.EntryId) is { } entry && await SetChainEntryAsync(entry))
         {
             await ApplyChainAsync();
         }
@@ -85,7 +85,7 @@ public partial class HomeViewModel : MyReactiveObject
 
     public async Task PickChainExitAsync()
     {
-        if (await SelectServerAsync() is not { } exit)
+        if (await SelectServerAsync(_config?.ChainItem?.EntryId, _config?.IndexId) is not { } exit)
         {
             return;
         }
@@ -94,6 +94,7 @@ public partial class HomeViewModel : MyReactiveObject
             NoticeManager.Instance.Enqueue(ResUI.GbChainSameServer);
             return;
         }
+        WarnSameAddress(await ConfigDbQuery.GetProfileItem(_config?.ChainItem?.EntryId ?? string.Empty), exit);
         await SwitchServerAsync(exit.IndexId);
         await RefreshChainAsync();
     }
@@ -110,7 +111,7 @@ public partial class HomeViewModel : MyReactiveObject
             if (enabled && (await ConfigDbQuery.GetProfileItem(chain.EntryId ?? string.Empty) is not { } entry || entry.IndexId == _config.IndexId))
             {
                 // A chain needs an entry server, so ask for it right away.
-                if (await SelectServerAsync() is not { } selected || !await SetChainEntryAsync(selected))
+                if (await SelectServerAsync(_config.IndexId, null) is not { } selected || !await SetChainEntryAsync(selected))
                 {
                     ChainEnabled = false;
                     return;
@@ -138,7 +139,16 @@ public partial class HomeViewModel : MyReactiveObject
         }
         (_config.ChainItem ??= new()).EntryId = entry.IndexId;
         await ConfigTextHandler.SaveConfig();
+        WarnSameAddress(entry, await ConfigDbQuery.GetProfileItem(_config.IndexId ?? string.Empty));
         return true;
+    }
+
+    private static void WarnSameAddress(ProfileItem? entry, ProfileItem? exit)
+    {
+        if (entry is not null && exit is not null && entry.Address.IsNotEmpty() && entry.Address == exit.Address)
+        {
+            NoticeManager.Instance.SendMessageAndEnqueue(ResUI.GbChainSameAddress);
+        }
     }
 
     private async Task ApplyChainAsync()
@@ -169,9 +179,10 @@ public partial class HomeViewModel : MyReactiveObject
         }
     }
 
-    private static async Task<ProfileItem?> SelectServerAsync()
+    /// <param name="otherStageId">Hidden in the list, because both stages cannot be the same server.</param>
+    private static async Task<ProfileItem?> SelectServerAsync(string? otherStageId, string? currentId)
     {
-        var picker = new ProfilesSelectViewModel();
+        var picker = new ProfilesSelectViewModel { HiddenId = otherStageId, PreferredId = currentId };
         // A complete configuration file cannot be one stage of a chain.
         picker.SetConfigTypeFilter([EConfigType.Custom], exclude: true);
         return await AppManager.Instance.WindowDialog.ShowDialogAsync(picker)
@@ -204,8 +215,17 @@ public partial class HomeViewModel : MyReactiveObject
     /// </summary>
     public async Task ConnectToAsync(string? indexId)
     {
-        if (indexId.IsNullOrEmpty() || indexId == _config?.IndexId)
+        if (indexId.IsNullOrEmpty())
         {
+            return;
+        }
+        if (indexId == _config?.IndexId)
+        {
+            // Already selected, but perhaps not connected
+            if (State is EConnectionState.Disconnected or EConnectionState.Failed)
+            {
+                await _main.ConnectAsync();
+            }
             return;
         }
         CoreManager.Instance.UserStopped = false;

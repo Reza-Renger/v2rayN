@@ -2550,4 +2550,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbChainPairNoAnswer" xml:space="preserve">
     <value>«{0}» و «{1}» جداگانه جواب می‌دهند ولی با هم نه. دو سرور با آدرس یکسان اغلب زنجیره نمی‌شوند؛ پل دیگری انتخاب کنید.</value>
   </data>
+  <data name="GbChainSameAddress" xml:space="preserve">
+    <value>هر دو مرحله روی یک آدرس هستند. چنین جفتی معمولاً وصل نمی‌شود؛ پلی با آدرس دیگر انتخاب کنید.</value>
+  </data>
 </root>

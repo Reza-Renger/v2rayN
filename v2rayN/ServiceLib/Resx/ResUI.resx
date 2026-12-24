@@ -2589,4 +2589,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbChainPairNoAnswer" xml:space="preserve">
     <value>“{0}” and “{1}” answer on their own but not together. Two servers with the same address often cannot be chained; choose another entry server.</value>
   </data>
+  <data name="GbChainSameAddress" xml:space="preserve">
+    <value>Both stages are on the same address. Such a pair usually does not connect; choose a bridge on another address.</value>
+  </data>
 </root>

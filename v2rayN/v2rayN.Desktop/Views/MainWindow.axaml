@@ -24,16 +24,25 @@
     WindowStartupLocation="CenterScreen">
     <dialogHost:DialogHost CloseOnClickAway="True" DisableOpeningAnimation="True">
         <DockPanel Background="{DynamicResource DsSidebarBrush}">
-            <!--  Always left to right, because Windows keeps its window buttons on the right; empty areas drag the window  -->
+            <!--  Always left to right, because Windows keeps its window buttons on the right  -->
             <Grid
+                x:Name="titleBar"
                 Height="48"
                 DockPanel.Dock="Top"
                 ColumnDefinitions="*,400,*"
                 FlowDirection="LeftToRight">
+                <!--  Drags the window; ends before the window buttons  -->
+                <Border
+                    Grid.ColumnSpan="3"
+                    Margin="0,0,144,0"
+                    Background="Transparent"
+                    WindowDecorationProperties.ElementRole="TitleBar" />
                 <StackPanel
                     Margin="16,0,0,0"
+                    HorizontalAlignment="Left"
                     Orientation="Horizontal"
-                    Spacing="10">
+                    Spacing="10"
+                    WindowDecorationProperties.ElementRole="TitleBar">
                     <controls:LineIcon
                         Width="18"
                         Height="18"

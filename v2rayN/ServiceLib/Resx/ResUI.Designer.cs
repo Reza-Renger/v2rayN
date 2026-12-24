@@ -7469,5 +7469,14 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("GbChainPairNoAnswer", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Both stages are on the same address. Such a pair usually does not connect; choose a bridge on another address..
+        /// </summary>
+        public static string GbChainSameAddress {
+            get {
+                return ResourceManager.GetString("GbChainSameAddress", resourceCulture);
+            }
+        }
     }
 }

@@ -1,4 +1,5 @@
 using Avalonia.Controls.Notifications;
+using Avalonia.VisualTree;
 using DialogHostAvalonia;
 using v2rayN.Desktop.Base;
 using v2rayN.Desktop.Common;
@@ -52,6 +53,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         _manager = new WindowNotificationManager(TopLevel.GetTopLevel(this)) { MaxItems = 3, Position = NotificationPosition.BottomRight };
 
         KeyDown += MainWindow_KeyDown;
+        titleBar.PointerPressed += TitleBar_PointerPressed;
         ConnectNavigation(navList, navBottom);
         ConnectNavigation(navBottom, navList);
         search.Source = FindAsync;
@@ -239,6 +241,31 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         }
 
         base.OnClosing(e);
+    }
+
+    /// <summary>
+    /// Windows drags the window by the title bar itself; this covers the systems and cases where it does not.
+    /// </summary>
+    private void TitleBar_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        // The results of the search are a window of their own, but their clicks arrive here as well.
+        if (e.Handled
+            || e.Source is not Visual source
+            || TopLevel.GetTopLevel(source) != this
+            || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed
+            || source.FindAncestorOfType<GlobalSearch>(true) != null)
+        {
+            return;
+        }
+        if (e.ClickCount == 2)
+        {
+            WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+        }
+        else
+        {
+            BeginMoveDrag(e);
+        }
+        e.Handled = true;
     }
 
     private async void MainWindow_KeyDown(object? sender, KeyEventArgs e)

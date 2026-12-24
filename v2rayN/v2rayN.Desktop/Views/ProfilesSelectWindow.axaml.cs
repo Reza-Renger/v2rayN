@@ -10,6 +10,7 @@ public partial class ProfilesSelectWindow : WindowBase<ProfilesSelectViewModel>
         InitializeComponent();
 
         btnCancel.Click += (_, _) => Close();
+        Opened += (_, _) => txtServerFilter.Focus();
         txtServerFilter.KeyDown += TxtServerFilter_KeyDown;
         // Before the default button of the window reacts to Enter
         lstProfiles.AddHandler(KeyDownEvent, LstProfiles_KeyDown, RoutingStrategies.Tunnel);
@@ -91,11 +92,33 @@ public partial class ProfilesSelectWindow : WindowBase<ProfilesSelectViewModel>
         }
     }
 
-    private void TxtServerFilter_KeyDown(object? sender, KeyEventArgs e)
+    private async void TxtServerFilter_KeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.Key is Key.Enter or Key.Return)
+        if (e.Key is not (Key.Enter or Key.Return or Key.Down) || ViewModel is null)
         {
-            ViewModel?.RefreshServers();
+            return;
         }
+        // Otherwise Enter would confirm the server that was selected before the search
+        e.Handled = true;
+        try
+        {
+            await ViewModel.ApplyFilterNow();
+            Dispatcher.UIThread.Post(FocusSelected, DispatcherPriority.Background);
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("ProfilesSelectWindow", ex);
+        }
+    }
+
+    private void FocusSelected()
+    {
+        var index = lstProfiles.SelectedIndex;
+        if (index < 0)
+        {
+            return;
+        }
+        lstProfiles.ScrollIntoView(index);
+        lstProfiles.ContainerFromIndex(index)?.Focus();
     }
 }

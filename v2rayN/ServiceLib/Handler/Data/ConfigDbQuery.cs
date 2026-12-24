@@ -57,15 +57,10 @@ public class ConfigDbQuery
             sql += " and a.subid = ?";
             args.Add(subid);
         }
-        if (filter.IsNotEmpty())
-        {
-            var likePattern = $"%{filter}%";
-            sql += " and (a.remarks like ? or a.address like ?) ";
-            args.Add(likePattern);
-            args.Add(likePattern);
-        }
-
-        return await SQLiteHelper.Instance.QueryAsync<ProfileItemModel>(sql, args.ToArray());
+        var lstModel = await SQLiteHelper.Instance.QueryAsync<ProfileItemModel>(sql, args.ToArray());
+        return filter.IsNullOrEmpty()
+            ? lstModel
+            : lstModel.Where(t => SearchText.Matches(filter, t.Remarks, t.Address)).ToList();
     }
 
     public static async Task<ProfileItem?> GetProfileItem(string indexId)
