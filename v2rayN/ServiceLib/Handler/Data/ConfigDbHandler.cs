@@ -2046,10 +2046,19 @@ public static class ConfigDbHandler
             //return -1;
         }
 
-        var queryVars = Utils.ParseQueryString(uri.Query);
-        subItem.Remarks = queryVars["remarks"] ?? "import_sub";
+        subItem.Remarks = GetSubscriptionName(uri);
 
         return await AddSubItem(subItem);
+    }
+
+    /// <summary>
+    /// The name a link brings along ("remarks" or the part after #), otherwise its host.
+    /// </summary>
+    public static string GetSubscriptionName(Uri uri)
+    {
+        var name = Utils.ParseQueryString(uri.Query)["remarks"].NullIfEmpty()
+            ?? Uri.UnescapeDataString(uri.Fragment.TrimStart('#')).Trim();
+        return name.IsNullOrEmpty() ? uri.Host : name;
     }
 
     /// <summary>

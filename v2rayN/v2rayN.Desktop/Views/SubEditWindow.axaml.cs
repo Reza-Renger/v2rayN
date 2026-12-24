@@ -44,6 +44,6 @@ public partial class SubEditWindow : WindowBase<SubEditViewModel>
 
     private void Window_Loaded(object? sender, RoutedEventArgs e)
     {
-        txtRemarks.Focus();
+        (gridSubscription.IsVisible ? txtUrl : txtRemarks).Focus();
     }
 }

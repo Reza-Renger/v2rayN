@@ -25,6 +25,11 @@ public partial class SubSettingViewModel : MyReactiveObject
     /// </summary>
     public EventChannel<RxVoid> Modified { get; } = new();
 
+    /// <summary>
+    /// Raised with the id of a new subscription, so that its servers can be fetched right away.
+    /// </summary>
+    public EventChannel<string> Added { get; } = new();
+
     public bool IsModified
     {
         get;
@@ -114,6 +119,10 @@ public partial class SubSettingViewModel : MyReactiveObject
         {
             await RefreshSubItems();
             IsModified = true;
+            if (blNew && item.IsSubscription() && item.Id.IsNotEmpty())
+            {
+                Added.Publish(item.Id);
+            }
         }
     }
 

@@ -16,6 +16,25 @@ public class HomeLabelTests
     }
 
     [Test]
+    [Arguments("🇳🇱 fast server", "fast server")]
+    [Arguments("🇩🇪 کانکشن 6 | آلمان", "کانکشن 6 | آلمان")]
+    [Arguments("🚀 UK | premium", "🚀 UK | premium")]
+    [Arguments("🇩🇪", "🇩🇪")]
+    public async Task FlagEmojiIsLeftOutOfTheName(string remarks, string expected)
+    {
+        await CountryDetector.WithoutFlag(remarks).Should().BeEqualTo(expected);
+    }
+
+    [Test]
+    [Arguments("https://example.com/sub/token", "example.com")]
+    [Arguments("https://example.com/sub/token#My%20VPN", "My VPN")]
+    [Arguments("https://example.com/sub?remarks=Home#other", "Home")]
+    public async Task SubscriptionIsNamedAfterItsLink(string url, string expected)
+    {
+        await ConfigDbHandler.GetSubscriptionName(new Uri(url)).Should().BeEqualTo(expected);
+    }
+
+    [Test]
     [Arguments("https://cloudflare-dns.com/dns-query", "DoH (Cloudflare)")]
     [Arguments("https://1.1.1.1/dns-query,https://8.8.8.8/dns-query", "DoH (Cloudflare) +1")]
     [Arguments("tls://dns.google", "DoT (Google)")]

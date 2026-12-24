@@ -18,6 +18,8 @@ public static class FlagConverter
     public static readonly FuncMultiValueConverter<string?, Bitmap?> ForServer =
         new((IReadOnlyList<string?> values) => Load(CountryDetector.Detect(values.ElementAtOrDefault(0), values.ElementAtOrDefault(1))));
 
+    public static readonly FuncValueConverter<string?, string?> NameWithoutFlag = new(CountryDetector.WithoutFlag);
+
     private static Bitmap? Load(string? code)
     {
         return code is { Length: 2 } ? _cache.GetOrAdd(code.ToLowerInvariant(), Open) : null;

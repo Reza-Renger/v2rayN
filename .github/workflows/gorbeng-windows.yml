@@ -236,7 +236,33 @@ jobs:
               if ($count -ne 1) { throw "expected 1 match, got $count" }
               if ((Get-RowCount) -lt 5) { throw 'clearing the search did not bring the list back' }
             }
+            Test-Step 'add a subscription' {
+              $site = New-Item -ItemType Directory -Force "$env:RUNNER_TEMP/sub"
+              $links = "trojan://demo@one.example.com:443?security=tls&sni=one.example.com&type=tcp#SubTest-1`ntrojan://demo@two.example.com:443?security=tls&sni=two.example.com&type=tcp#SubTest-2"
+              [IO.File]::WriteAllText("$site/list.txt", [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($links)))
+              $server = Start-Process python -ArgumentList '-m', 'http.server', '18080', '--bind', '127.0.0.1', '--directory', "`"$site`"" -PassThru -WindowStyle Hidden
+              try {
+                Start-Sleep -Seconds 3
+                Open-Page 4 'txtSubLink'
+                (Wait-Control 'txtSubLink').GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('http://127.0.0.1:18080/list.txt#Test')
+                (Wait-Control 'btnAddLink').GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+                Start-Sleep -Seconds 4
+                Save-Screen 'subscription'
+                Open-Page 2 'txtServerFilter'
+                Set-Search 'subtest'
+                foreach ($try in 1..30) {
+                  $count = Get-RowCount
+                  if ($count -eq 2) { break }
+                  Start-Sleep -Seconds 1
+                }
+                Set-Search ''
+                if ($count -ne 2) { throw "expected the 2 servers of the subscription, got $count" }
+              } finally {
+                Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue
+              }
+            }
             Test-Step 'two-stage connection' {
+              $first = (Get-Content smoke/guiConfigs/guiNConfig.json -Raw | ConvertFrom-Json).IndexId
               Open-Page 1 'togChain'
               (Wait-Control 'togChain').GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle()
               Start-Sleep -Seconds 3
@@ -253,15 +279,18 @@ jobs:
               [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
               Start-Sleep -Seconds 6
               Save-Screen 'chain'
-              $chain = (Get-Content smoke/guiConfigs/guiNConfig.json -Raw | ConvertFrom-Json).ChainItem
+              $saved = Get-Content smoke/guiConfigs/guiNConfig.json -Raw | ConvertFrom-Json
+              $chain = $saved.ChainItem
               if (-not $chain.Enabled -or -not $chain.EntryId) { throw 'the bridge server was not saved' }
+              if ($chain.EntryId -ne $first) { throw 'the server in use did not become the first stage' }
+              if ($saved.IndexId -eq $first) { throw 'the picked server did not become the second stage' }
               $core = Get-Content smoke/binConfigs/config.json -Raw
               if ($core -notmatch 'dialerProxy') { throw 'the core did not get the two-stage configuration' }
             }
             $dialogs = @(
               @(8, 'btnOptions', 'expCore'), @(8, 'btnTemplates', 'expCore'), @(8, 'btnDns', 'expDns'),
               @(8, 'btnTunOptions', 'expProxy'), @(8, 'btnHotkeys', 'expApp'), @(3, 'btnAddVless'),
-              @(5, 'btnAdd'), @(4, 'btnAdd'), @(2, 'lstProfiles')
+              @(5, 'btnAdd'), @(4, 'btnEditSub'), @(2, 'lstProfiles')
             )
             foreach ($dialog in $dialogs) {
               $page, $id, $card = $dialog

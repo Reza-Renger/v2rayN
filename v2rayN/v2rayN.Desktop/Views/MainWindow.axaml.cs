@@ -333,8 +333,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         {
             if (ViewModel != null)
             {
-                // Subscription hosts are often blocked, so use the connection when there is one.
-                await ViewModel.UpdateSubscriptionProcess("", ViewModel.HomeViewModel.IsConnected);
+                await ViewModel.UpdateSubscriptionsAsync();
             }
         }
         catch (Exception ex)
@@ -567,7 +566,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
 
         var servers = await ConfigDbQuery.ProfileModels(string.Empty, text) ?? [];
         results.AddRange(servers.Take(MaxServerResults)
-            .Select(t => new SearchResult(t.Remarks, $"{t.ConfigType} · {t.Address}", GetIcon("IconServers"), () => ShowServer(main, t))));
+            .Select(t => new SearchResult(CountryDetector.WithoutFlag(t.Remarks) ?? string.Empty, $"{t.ConfigType} · {t.Address}", GetIcon("IconServers"), () => ShowServer(main, t))));
 
         var rules = await ConfigDbQuery.RoutingItems() ?? [];
         results.AddRange(rules

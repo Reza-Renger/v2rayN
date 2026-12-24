@@ -46,6 +46,22 @@ public static partial class CountryDetector
     [GeneratedRegex("(?<![A-Za-z])[A-Z]{2}(?![A-Za-z])")]
     private static partial Regex CodeRegex();
 
+    [GeneratedRegex(@"(?:\uD83C[\uDDE6-\uDDFF]){2}\s*")]
+    private static partial Regex FlagEmojiRegex();
+
+    /// <summary>
+    /// Windows shows a flag emoji as two letters, so the name is shown without it next to the picture.
+    /// </summary>
+    public static string? WithoutFlag(string? remarks)
+    {
+        if (remarks.IsNullOrEmpty())
+        {
+            return remarks;
+        }
+        var name = FlagEmojiRegex().Replace(remarks, string.Empty).Trim();
+        return name.Length > 0 ? name : remarks;
+    }
+
     /// <returns>Upper-case ISO code, or null when nothing reliable was found</returns>
     public static string? Detect(string? remarks, string? ipInfo = null)
     {

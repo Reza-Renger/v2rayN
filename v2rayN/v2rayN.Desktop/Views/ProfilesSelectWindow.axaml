@@ -8,7 +8,7 @@
     xmlns:dto="clr-namespace:ServiceLib.Models.Dto;assembly=ServiceLib"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
-    Title="{x:Static resx:ResUI.TbSelectProfile}"
+    Title="{Binding Title}"
     Width="640"
     Height="620"
     MinWidth="620"
@@ -69,23 +69,37 @@
                 ItemsSource="{Binding ProfileItems}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="dto:ProfileItemModel">
-                        <Grid Background="Transparent" ColumnDefinitions="*,Auto,Auto">
+                        <Grid Background="Transparent" ColumnDefinitions="Auto,*,Auto,Auto">
+                            <Border Classes="flag">
+                                <Panel>
+                                    <controls:LineIcon Data="{StaticResource IconGlobe}" />
+                                    <Image>
+                                        <Image.Source>
+                                            <MultiBinding Converter="{x:Static conv:FlagConverter.ForServer}">
+                                                <Binding Path="Remarks" />
+                                                <Binding Path="IpInfo" />
+                                            </MultiBinding>
+                                        </Image.Source>
+                                    </Image>
+                                </Panel>
+                            </Border>
                             <StackPanel
-                                Margin="0,0,16,0"
+                                Grid.Column="1"
+                                Margin="12,0,16,0"
                                 VerticalAlignment="Center"
                                 Spacing="2">
-                                <TextBlock Text="{Binding Remarks}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding Remarks, Converter={x:Static conv:FlagConverter.NameWithoutFlag}}" TextTrimming="CharacterEllipsis" />
                                 <TextBlock
                                     Classes="caption"
                                     Text="{Binding Converter={x:Static conv:RowText.Server}}"
                                     TextTrimming="CharacterEllipsis"
                                     TextWrapping="NoWrap" />
                             </StackPanel>
-                            <Border Grid.Column="1" Classes="tag">
+                            <Border Grid.Column="2" Classes="tag">
                                 <TextBlock Text="{Binding ConfigType}" />
                             </Border>
                             <TextBlock
-                                Grid.Column="2"
+                                Grid.Column="3"
                                 MinWidth="64"
                                 Margin="12,0,0,0"
                                 TextAlignment="Right"

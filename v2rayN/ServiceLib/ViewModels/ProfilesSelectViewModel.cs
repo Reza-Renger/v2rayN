@@ -51,6 +51,8 @@ public partial class ProfilesSelectViewModel : MyReactiveObject, ICloseable
 
     #endregion ObservableCollection
 
+    public string Title { get; set; } = ResUI.TbSelectProfile;
+
     /// <summary>A server that would make no sense as the answer, such as the other stage of a chain.</summary>
     public string? HiddenId { get; set; }
 

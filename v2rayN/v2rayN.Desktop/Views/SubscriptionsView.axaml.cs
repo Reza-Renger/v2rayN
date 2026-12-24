@@ -8,6 +8,7 @@ public partial class SubscriptionsView : ReactiveUserControl<SubSettingViewModel
 {
     private bool _isDndRegistered;
     private SubscriptionWorkflowView? _workflowView;
+    private MainWindowViewModel? _main;
 
     public SubscriptionsView()
     {
@@ -33,7 +34,7 @@ public partial class SubscriptionsView : ReactiveUserControl<SubSettingViewModel
         {
             this.Bind(ViewModel, vm => vm.SelectedSource, v => v.lstSubscription.SelectedItem).DisposeWith(disposables);
 
-            this.BindCommand(ViewModel, vm => vm.SubAddCmd, v => v.btnAdd).DisposeWith(disposables);
+            this.BindCommand(ViewModel, vm => vm.SubAddCmd, v => v.menuAddManual).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.SubDeleteCmd, v => v.menuSubDelete).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.SubEditCmd, v => v.menuSubEdit).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.SubShareCmd, v => v.menuSubShare).DisposeWith(disposables);
@@ -68,10 +69,25 @@ public partial class SubscriptionsView : ReactiveUserControl<SubSettingViewModel
 
     public void Attach(MainWindowViewModel main)
     {
-        menuUpdateAll.Command = main.SubUpdateCmd;
-        menuUpdateAllViaProxy.Command = main.SubUpdateViaProxyCmd;
-        menuUpdateGroup.Command = main.SubGroupUpdateCmd;
-        menuUpdateGroupViaProxy.Command = main.SubGroupUpdateViaProxyCmd;
+        _main = main;
+        btnAddLink.Click += async (_, _) => await AddLinkAsync();
+        txtSubLink.KeyDown += async (_, e) =>
+        {
+            if (e.Key is Key.Enter or Key.Return)
+            {
+                e.Handled = true;
+                await AddLinkAsync();
+            }
+        };
+        main.WhenAnyValue(x => x.IsUpdatingSubscriptions)
+            .ObserveOn(RxSchedulers.MainThreadScheduler)
+            .Subscribe(busy =>
+            {
+                btnAddLink.IsEnabled = !busy;
+                btnUpdate.IsEnabled = !busy;
+                txtSubBusy.IsVisible = busy;
+                txtSubHint.IsVisible = !busy;
+            });
         menuWorkflow.Click += (_, _) =>
         {
             _workflowView ??= new SubscriptionWorkflowView();
@@ -86,6 +102,34 @@ public partial class SubscriptionsView : ReactiveUserControl<SubSettingViewModel
         {
             ViewModel.SubItems.Move(from, to);
             await ViewModel.SaveSortAsync();
+        }
+    }
+
+    private async Task AddLinkAsync()
+    {
+        try
+        {
+            if (_main is null || !await _main.AddSubscriptionAsync(txtSubLink.Text))
+            {
+                return;
+            }
+            txtSubLink.Text = string.Empty;
+            if (ViewModel != null)
+            {
+                await ViewModel.RefreshSubItems();
+            }
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("SubscriptionsView", ex);
+        }
+    }
+
+    private async void BtnUpdateOne_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_main != null && sender is Button { DataContext: SubItem item })
+        {
+            await _main.UpdateSubscriptionsAsync(item.Id);
         }
     }
 

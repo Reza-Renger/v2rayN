@@ -2553,4 +2553,40 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbChainSameAddress" xml:space="preserve">
     <value>هر دو مرحله روی یک آدرس هستند. چنین جفتی معمولاً وصل نمی‌شود؛ پلی با آدرس دیگر انتخاب کنید.</value>
   </data>
+  <data name="GbChainPickExit" xml:space="preserve">
+    <value>سرور دوم (خروجی) را انتخاب کنید</value>
+  </data>
+  <data name="GbChainPickEntry" xml:space="preserve">
+    <value>سرور اول (پل) را انتخاب کنید</value>
+  </data>
+  <data name="GbUpdateAll" xml:space="preserve">
+    <value>به‌روزرسانی همه</value>
+  </data>
+  <data name="GbSubAddManual" xml:space="preserve">
+    <value>افزودن با گزینه‌های بیشتر…</value>
+  </data>
+  <data name="GbSubLinkPlaceholder" xml:space="preserve">
+    <value>لینک اشتراک را اینجا بچسبانید</value>
+  </data>
+  <data name="GbSubLinkHint" xml:space="preserve">
+    <value>لینک را کپی کرده‌اید؟ فقط دکمه را بزنید. سرورها همان لحظه دریافت می‌شوند.</value>
+  </data>
+  <data name="GbSubLinkMissing" xml:space="preserve">
+    <value>لینک اشتراکی پیدا نشد. لینکی را که با https:// شروع می‌شود کپی کنید و دوباره بزنید.</value>
+  </data>
+  <data name="GbSubUpdating" xml:space="preserve">
+    <value>در حال دریافت سرورها…</value>
+  </data>
+  <data name="GbSubReady" xml:space="preserve">
+    <value>انجام شد: {0} سرور آماده است.</value>
+  </data>
+  <data name="GbSubFailed" xml:space="preserve">
+    <value>به‌روز نشد: {0}. لینک و اینترنت را بررسی کنید؛ دلیل در «گزارش‌ها» آمده است.</value>
+  </data>
+  <data name="GbSubNameHint" xml:space="preserve">
+    <value>اختیاری؛ از روی لینک گذاشته می‌شود</value>
+  </data>
+  <data name="GbSubIntervalHint" xml:space="preserve">
+    <value>عدد ۰ یعنی به‌روزرسانی خودکار خاموش است</value>
+  </data>
 </root>

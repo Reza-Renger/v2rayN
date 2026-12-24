@@ -73,6 +73,9 @@ public partial class MainWindowViewModel : MyReactiveObject
     public ReactiveCommand<RxVoid, RxVoid> ReloadCmd { get; }
 
     [Reactive]
+    public partial bool IsUpdatingSubscriptions { get; set; }
+
+    [Reactive]
     public partial bool BlReloadEnabled { get; set; }
 
     [Reactive]
@@ -493,12 +496,14 @@ public partial class MainWindowViewModel : MyReactiveObject
             }
             stringData = result;
         }
+        var knownIds = await GetSubscriptionIdsAsync();
         var ret = await ConfigDbHandler.AddBatchServers(stringData, _config.SubIndexId, false);
         if (ret > 0)
         {
             await RefreshSubscriptions();
             await RefreshServersDispatcherAsync();
             NoticeManager.Instance.Enqueue(string.Format(ResUI.SuccessfullyImportedServerViaClipboard, ret));
+            await UpdateNewSubscriptionsAsync(knownIds);
         }
         else
         {
@@ -543,12 +548,14 @@ public partial class MainWindowViewModel : MyReactiveObject
         }
         else
         {
+            var knownIds = await GetSubscriptionIdsAsync();
             var ret = await ConfigDbHandler.AddBatchServers(result, _config.SubIndexId, false);
             if (ret > 0)
             {
                 await RefreshSubscriptions();
                 await RefreshServersDispatcherAsync();
                 NoticeManager.Instance.Enqueue(ResUI.SuccessfullyImportedServerViaScan);
+                await UpdateNewSubscriptionsAsync(knownIds);
             }
             else
             {
@@ -567,6 +574,108 @@ public partial class MainWindowViewModel : MyReactiveObject
         if (await AppManager.Instance.WindowDialog.ShowDialogAsync(subSettingViewModel) == true)
         {
             await RefreshSubscriptions();
+        }
+    }
+
+    /// <summary>
+    /// Saves a subscription link and fetches its servers. Without a text it takes the link from the clipboard.
+    /// </summary>
+    /// <returns>Whether the link was saved</returns>
+    public async Task<bool> AddSubscriptionAsync(string? text)
+    {
+        if (IsUpdatingSubscriptions)
+        {
+            NoticeManager.Instance.Enqueue(ResUI.GbSubUpdating);
+            return false;
+        }
+        if (text.IsNullOrEmpty())
+        {
+            text = await ReadTextFromClipboardInteraction.HandleSafe(RxVoid.Default);
+        }
+        var url = text?.Trim().Split('\n')[0].Trim();
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+        {
+            NoticeManager.Instance.Enqueue(ResUI.GbSubLinkMissing);
+            return false;
+        }
+        if (await ConfigDbHandler.AddSubItem(url!) != 0)
+        {
+            NoticeManager.Instance.Enqueue(ResUI.OperationFailed);
+            return false;
+        }
+
+        await RefreshSubscriptions();
+        var subs = await ConfigDbQuery.SubscriptionSubItems() ?? [];
+        if (subs.FirstOrDefault(t => t.Url == url) is { } sub)
+        {
+            await UpdateSubscriptionsAsync(sub.Id);
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// Fetches the servers of one subscription, or of all enabled ones, and tells how it went.
+    /// The download goes through the connection when there is one and tries the other way by itself.
+    /// </summary>
+    public async Task UpdateSubscriptionsAsync(string? subId = null)
+    {
+        if (IsUpdatingSubscriptions)
+        {
+            NoticeManager.Instance.Enqueue(ResUI.GbSubUpdating);
+            return;
+        }
+        IsUpdatingSubscriptions = true;
+        try
+        {
+            var subs = (await ConfigDbQuery.SubscriptionSubItems() ?? [])
+                .Where(t => subId.IsNullOrEmpty() ? t.Enabled : t.Id == subId)
+                .ToList();
+            if (subs.Count == 0)
+            {
+                NoticeManager.Instance.Enqueue(ResUI.MsgNoValidSubscription);
+                return;
+            }
+
+            var useConnection = HomeViewModel.IsConnected;
+            List<string> failed = [];
+            var servers = 0;
+            foreach (var sub in subs)
+            {
+                if (await Task.Run(() => new SubscriptionHandler(_config, useConnection, UpdateTaskHandler).UpdateProcess(sub.Id)))
+                {
+                    servers += (await ConfigDbQuery.ProfileModels(sub.Id, string.Empty) ?? [])
+                        .Count(t => t.Port > 1 || t.ConfigType.IsComplexType());
+                }
+                else
+                {
+                    failed.Add(sub.Remarks);
+                }
+            }
+            NoticeManager.Instance.SendMessageAndEnqueue(failed.Count == 0
+                ? string.Format(ResUI.GbSubReady, servers)
+                : string.Format(ResUI.GbSubFailed, string.Join(", ", failed)));
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("UpdateSubscriptions", ex);
+            NoticeManager.Instance.Enqueue(ResUI.OperationFailed);
+        }
+        finally
+        {
+            IsUpdatingSubscriptions = false;
+        }
+    }
+
+    private static async Task<HashSet<string>> GetSubscriptionIdsAsync()
+    {
+        return (await ConfigDbQuery.SubscriptionSubItems() ?? []).Select(t => t.Id).ToHashSet();
+    }
+
+    private async Task UpdateNewSubscriptionsAsync(HashSet<string> knownIds)
+    {
+        foreach (var id in (await GetSubscriptionIdsAsync()).Except(knownIds))
+        {
+            await UpdateSubscriptionsAsync(id);
         }
     }
 
@@ -627,6 +736,9 @@ public partial class MainWindowViewModel : MyReactiveObject
         vm.Modified.AsObservable()
             .ObserveOn(RxSchedulers.MainThreadScheduler)
             .SubscribeAsync(async _ => await RefreshSubscriptions());
+        vm.Added.AsObservable()
+            .ObserveOn(RxSchedulers.MainThreadScheduler)
+            .SubscribeAsync(async id => await UpdateSubscriptionsAsync(id));
         return vm;
     }
 

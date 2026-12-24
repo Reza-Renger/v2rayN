@@ -2592,4 +2592,40 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbChainSameAddress" xml:space="preserve">
     <value>Both stages are on the same address. Such a pair usually does not connect; choose a bridge on another address.</value>
   </data>
+  <data name="GbChainPickExit" xml:space="preserve">
+    <value>Choose the second server (exit)</value>
+  </data>
+  <data name="GbChainPickEntry" xml:space="preserve">
+    <value>Choose the first server (bridge)</value>
+  </data>
+  <data name="GbUpdateAll" xml:space="preserve">
+    <value>Update all</value>
+  </data>
+  <data name="GbSubAddManual" xml:space="preserve">
+    <value>Add with more options…</value>
+  </data>
+  <data name="GbSubLinkPlaceholder" xml:space="preserve">
+    <value>Paste your subscription link here</value>
+  </data>
+  <data name="GbSubLinkHint" xml:space="preserve">
+    <value>Copied the link already? Just press the button. The servers are fetched right away.</value>
+  </data>
+  <data name="GbSubLinkMissing" xml:space="preserve">
+    <value>No subscription link found. Copy a link that starts with https:// and try again.</value>
+  </data>
+  <data name="GbSubUpdating" xml:space="preserve">
+    <value>Fetching the servers…</value>
+  </data>
+  <data name="GbSubReady" xml:space="preserve">
+    <value>Done: {0} servers are ready.</value>
+  </data>
+  <data name="GbSubFailed" xml:space="preserve">
+    <value>Could not update: {0}. Check the link and your internet; the reason is in Logs.</value>
+  </data>
+  <data name="GbSubNameHint" xml:space="preserve">
+    <value>Optional; taken from the link</value>
+  </data>
+  <data name="GbSubIntervalHint" xml:space="preserve">
+    <value>0 turns automatic updates off</value>
+  </data>
 </root>

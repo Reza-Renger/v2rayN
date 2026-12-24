@@ -6,7 +6,7 @@
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     Title="{x:Static resx:ResUI.menuSubSetting}"
     Width="700"
-    Height="700"
+    Height="520"
     MinWidth="620"
     MinHeight="400"
     Design.DataContext="{x:Static dd:DesignData.SubEdit}"
@@ -35,180 +35,123 @@
             <StackPanel Margin="0,0,14,0" Spacing="16">
                 <Border Classes="card">
                     <StackPanel Classes="fields">
-                        <Grid Classes="field" ColumnDefinitions="*,24,340">
-                            <StackPanel Classes="label">
-                                <TextBlock Text="{x:Static resx:ResUI.LvRemarks}" />
-                            </StackPanel>
-                            <TextBox
-                                Grid.Column="2"
-                                x:Name="txtRemarks"
-                                TextWrapping="Wrap" />
-                        </Grid>
-                        <Grid Classes="field" ColumnDefinitions="*,24,340">
-                            <StackPanel Classes="label">
-                                <TextBlock Text="{x:Static resx:ResUI.LvServiceType}" />
-                            </StackPanel>
-                            <ComboBox Grid.Column="2" x:Name="cmbSubItemType" />
-                        </Grid>
-                    </StackPanel>
-                </Border>
-                <Border Classes="card" IsVisible="{Binding #gridSubscription.IsVisible}">
-                    <StackPanel Classes="fields">
                         <StackPanel x:Name="gridSubscription" Classes="fields">
                             <Grid Classes="field" ColumnDefinitions="*,24,340">
                                 <StackPanel Classes="label">
                                     <TextBlock Text="{x:Static resx:ResUI.LvUrl}" />
                                 </StackPanel>
-                                <TextBox
-                                    Grid.Column="2"
-                                    x:Name="txtUrl"
-                                    PlaceholderText="{x:Static resx:ResUI.SubUrlTips}"
-                                    TextWrapping="Wrap" />
+                                <TextBox Grid.Column="2" x:Name="txtUrl" PlaceholderText="https://" TextWrapping="Wrap" />
                             </Grid>
-                            <Expander Header="{x:Static resx:ResUI.GbMoreOptions}">
-                                <StackPanel Margin="24,0,0,8" Classes="fields">
-                                    <StackPanel Spacing="8">
-                                        <TextBlock Text="{x:Static resx:ResUI.LvMoreUrl}" />
-                                        <TextBox
-                                            x:Name="txtMoreUrl"
-                                            Classes="TextArea"
-                                            MinLines="4"
-                                            PlaceholderText="{x:Static resx:ResUI.SubUrlTips}"
-                                            TextWrapping="Wrap" />
-                                    </StackPanel>
+                            <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                <StackPanel Classes="label">
+                                    <TextBlock Text="{x:Static resx:ResUI.LvAutoUpdateInterval}" />
                                 </StackPanel>
-                            </Expander>
+                                <TextBox Grid.Column="2" x:Name="txtAutoUpdateInterval" ToolTip.Tip="{x:Static resx:ResUI.GbSubIntervalHint}" />
+                            </Grid>
                             <Grid Classes="field" ColumnDefinitions="*,24,340">
                                 <StackPanel Classes="label">
                                     <TextBlock Text="{x:Static resx:ResUI.LvEnabled}" />
                                 </StackPanel>
                                 <ToggleSwitch Grid.Column="2" x:Name="togEnable" />
                             </Grid>
-                            <Grid Classes="field" ColumnDefinitions="*,24,340">
-                                <StackPanel Classes="label">
-                                    <TextBlock Text="{x:Static resx:ResUI.LvAutoUpdateInterval}" />
-                                </StackPanel>
-                                <TextBox
-                                    Grid.Column="2"
-                                    x:Name="txtAutoUpdateInterval"
-                                    PlaceholderText="{x:Static resx:ResUI.SubUrlTips}" />
-                            </Grid>
-                            <Grid Classes="field" ColumnDefinitions="*,24,340">
-                                <StackPanel Classes="label">
-                                    <TextBlock Text="{x:Static resx:ResUI.LvFilter}" />
-                                </StackPanel>
-                                <TextBox
-                                    Grid.Column="2"
-                                    x:Name="txtFilter"
-                                    PlaceholderText="{x:Static resx:ResUI.SubUrlTips}" />
-                            </Grid>
-                            <Grid Classes="field" ColumnDefinitions="*,24,340">
-                                <StackPanel Classes="label">
-                                    <TextBlock Text="{x:Static resx:ResUI.LvConvertTarget}" />
-                                </StackPanel>
-                                <ComboBox
-                                    Grid.Column="2"
-                                    x:Name="cmbConvertTarget"
-                                    ToolTip.Tip="{x:Static resx:ResUI.LvConvertTargetTip}" />
-                            </Grid>
-                            <Grid Classes="field" ColumnDefinitions="*,24,340">
-                                <StackPanel Classes="label">
-                                    <TextBlock Text="{x:Static resx:ResUI.LvUserAgent}" />
-                                </StackPanel>
-                                <TextBox
-                                    Grid.Column="2"
-                                    x:Name="txtUserAgent"
-                                    PlaceholderText="{x:Static resx:ResUI.SubUrlTips}"
-                                    TextWrapping="Wrap" />
-                            </Grid>
-                            <Grid Classes="field" ColumnDefinitions="*,24,340">
-                                <StackPanel Classes="label">
-                                    <TextBlock Text="{x:Static resx:ResUI.LvPreResolve}" />
-                                </StackPanel>
-                                <ComboBox
-                                    Grid.Column="2"
-                                    x:Name="cmbPreResolve"
-                                    IsEditable="True"
-                                    PlaceholderText="{x:Static resx:ResUI.SubUrlTips}" />
-                            </Grid>
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="{x:Static resx:ResUI.LvRequestHeaders}" />
-                                <TextBlock
-                                    Text="{x:Static resx:ResUI.SubRequestHeadersTips}"
-                                    TextWrapping="Wrap"
-                                    Classes="caption" />
-                                <TextBox
-                                    x:Name="txtRequestHeaders"
-                                    AcceptsReturn="True"
-                                    Classes="TextArea"
-                                    MaxLines="8"
-                                    MinLines="4"
-                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                    TextWrapping="Wrap" />
-                            </StackPanel>
                         </StackPanel>
+                        <Grid Classes="field" ColumnDefinitions="*,24,340">
+                            <StackPanel Classes="label">
+                                <TextBlock Text="{x:Static resx:ResUI.LvRemarks}" />
+                            </StackPanel>
+                            <TextBox Grid.Column="2" x:Name="txtRemarks" PlaceholderText="{x:Static resx:ResUI.GbSubNameHint}" TextWrapping="Wrap" />
+                        </Grid>
                     </StackPanel>
                 </Border>
                 <Border Classes="card">
-                    <StackPanel Classes="fields">
-                        <Grid Classes="field" ColumnDefinitions="*,24,340">
-                            <StackPanel Classes="label">
-                                <TextBlock Text="{x:Static resx:ResUI.LvCustomCoreType}" />
-                            </StackPanel>
-                            <ComboBox Grid.Column="2" x:Name="cmbCustomCoreType" />
-                        </Grid>
-                        <Grid Classes="field" ColumnDefinitions="*,24,340">
-                            <StackPanel Classes="label">
-                                <TextBlock Text="{x:Static resx:ResUI.TbPreSocksPort4Sub}" />
-                            </StackPanel>
-                            <TextBox
-                                Grid.Column="2"
-                                x:Name="txtPreSocksPort"
-                                PlaceholderText="{x:Static resx:ResUI.TipPreSocksPort}"
-                                ToolTip.Tip="{x:Static resx:ResUI.TipPreSocksPort}" />
-                        </Grid>
-                        <Grid Classes="field" ColumnDefinitions="*,24,340">
-                            <StackPanel Classes="label">
-                                <TextBlock Text="{x:Static resx:ResUI.LvPrevProfile}" />
-                            </StackPanel>
-                            <Grid Grid.Column="2" ColumnDefinitions="*,Auto">
-                                <TextBox
-                                    x:Name="txtPrevProfile"
-                                    PlaceholderText="{x:Static resx:ResUI.LvPrevProfileTip}"
-                                    ToolTip.Tip="{x:Static resx:ResUI.LvPrevProfileTip}" />
-                                <Button
-                                    Grid.Column="1"
-                                    Margin="8,0,0,0"
-                                    x:Name="btnSelectPrevProfile"
-                                    Content="{x:Static resx:ResUI.TbSelectProfile}" />
+                    <Expander Header="{x:Static resx:ResUI.GbMoreOptions}">
+                        <StackPanel Margin="0,8,0,8" Classes="fields">
+                            <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                <StackPanel Classes="label">
+                                    <TextBlock Text="{x:Static resx:ResUI.LvServiceType}" />
+                                </StackPanel>
+                                <ComboBox Grid.Column="2" x:Name="cmbSubItemType" />
                             </Grid>
-                        </Grid>
-                        <Grid Classes="field" ColumnDefinitions="*,24,340">
-                            <StackPanel Classes="label">
-                                <TextBlock Text="{x:Static resx:ResUI.LvNextProfile}" />
+                            <StackPanel Classes="fields" IsVisible="{Binding #gridSubscription.IsVisible}">
+                                <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                    <StackPanel Classes="label">
+                                        <TextBlock Text="{x:Static resx:ResUI.LvFilter}" />
+                                    </StackPanel>
+                                    <TextBox Grid.Column="2" x:Name="txtFilter" />
+                                </Grid>
+                                <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                    <StackPanel Classes="label">
+                                        <TextBlock Text="{x:Static resx:ResUI.LvConvertTarget}" />
+                                    </StackPanel>
+                                    <ComboBox Grid.Column="2" x:Name="cmbConvertTarget" ToolTip.Tip="{x:Static resx:ResUI.LvConvertTargetTip}" />
+                                </Grid>
+                                <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                    <StackPanel Classes="label">
+                                        <TextBlock Text="{x:Static resx:ResUI.LvUserAgent}" />
+                                    </StackPanel>
+                                    <TextBox Grid.Column="2" x:Name="txtUserAgent" TextWrapping="Wrap" />
+                                </Grid>
+                                <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                    <StackPanel Classes="label">
+                                        <TextBlock Text="{x:Static resx:ResUI.LvPreResolve}" />
+                                    </StackPanel>
+                                    <ComboBox Grid.Column="2" x:Name="cmbPreResolve" IsEditable="True" />
+                                </Grid>
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="{x:Static resx:ResUI.LvMoreUrl}" />
+                                    <TextBox x:Name="txtMoreUrl" Classes="TextArea" MinLines="3" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="{x:Static resx:ResUI.LvRequestHeaders}" />
+                                    <TextBlock Text="{x:Static resx:ResUI.SubRequestHeadersTips}" TextWrapping="Wrap" Classes="caption" />
+                                    <TextBox
+                                        x:Name="txtRequestHeaders"
+                                        AcceptsReturn="True"
+                                        Classes="TextArea"
+                                        MaxLines="8"
+                                        MinLines="4"
+                                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
                             </StackPanel>
-                            <Grid Grid.Column="2" ColumnDefinitions="*,Auto">
-                                <TextBox
-                                    x:Name="txtNextProfile"
-                                    PlaceholderText="{x:Static resx:ResUI.LvPrevProfileTip}"
-                                    ToolTip.Tip="{x:Static resx:ResUI.LvPrevProfileTip}" />
-                                <Button
-                                    Grid.Column="1"
-                                    Margin="8,0,0,0"
-                                    x:Name="btnSelectNextProfile"
-                                    Content="{x:Static resx:ResUI.TbSelectProfile}" />
+                            <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                <StackPanel Classes="label">
+                                    <TextBlock Text="{x:Static resx:ResUI.LvCustomCoreType}" />
+                                </StackPanel>
+                                <ComboBox Grid.Column="2" x:Name="cmbCustomCoreType" />
                             </Grid>
-                        </Grid>
-                        <Grid Classes="field" ColumnDefinitions="*,24,340">
-                            <StackPanel Classes="label">
-                                <TextBlock Text="{x:Static resx:ResUI.LvMemo}" />
-                            </StackPanel>
-                            <TextBox
-                                Grid.Column="2"
-                                x:Name="txtMemo"
-                                TextWrapping="Wrap" />
-                        </Grid>
-                    </StackPanel>
+                            <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                <StackPanel Classes="label">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbPreSocksPort4Sub}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="2" x:Name="txtPreSocksPort" PlaceholderText="{x:Static resx:ResUI.TipPreSocksPort}" ToolTip.Tip="{x:Static resx:ResUI.TipPreSocksPort}" />
+                            </Grid>
+                            <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                <StackPanel Classes="label">
+                                    <TextBlock Text="{x:Static resx:ResUI.LvPrevProfile}" />
+                                </StackPanel>
+                                <Grid Grid.Column="2" ColumnDefinitions="*,Auto">
+                                    <TextBox x:Name="txtPrevProfile" PlaceholderText="{x:Static resx:ResUI.LvPrevProfileTip}" ToolTip.Tip="{x:Static resx:ResUI.LvPrevProfileTip}" />
+                                    <Button Grid.Column="1" Margin="8,0,0,0" x:Name="btnSelectPrevProfile" Content="{x:Static resx:ResUI.TbSelectProfile}" />
+                                </Grid>
+                            </Grid>
+                            <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                <StackPanel Classes="label">
+                                    <TextBlock Text="{x:Static resx:ResUI.LvNextProfile}" />
+                                </StackPanel>
+                                <Grid Grid.Column="2" ColumnDefinitions="*,Auto">
+                                    <TextBox x:Name="txtNextProfile" PlaceholderText="{x:Static resx:ResUI.LvPrevProfileTip}" ToolTip.Tip="{x:Static resx:ResUI.LvPrevProfileTip}" />
+                                    <Button Grid.Column="1" Margin="8,0,0,0" x:Name="btnSelectNextProfile" Content="{x:Static resx:ResUI.TbSelectProfile}" />
+                                </Grid>
+                            </Grid>
+                            <Grid Classes="field" ColumnDefinitions="*,24,340">
+                                <StackPanel Classes="label">
+                                    <TextBlock Text="{x:Static resx:ResUI.LvMemo}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="2" x:Name="txtMemo" TextWrapping="Wrap" />
+                            </Grid>
+                        </StackPanel>
+                    </Expander>
                 </Border>
             </StackPanel>
         </ScrollViewer>

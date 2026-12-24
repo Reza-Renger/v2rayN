@@ -25,25 +25,47 @@
                     <controls:LineIcon Data="{StaticResource IconMore}" />
                     <Button.Flyout>
                         <MenuFlyout Placement="BottomEdgeAlignedRight">
-                            <MenuItem x:Name="menuUpdateAll" Header="{x:Static resx:ResUI.menuSubUpdate}" />
-                            <MenuItem x:Name="menuUpdateAllViaProxy" Header="{x:Static resx:ResUI.menuSubUpdateViaProxy}" />
-                            <MenuItem x:Name="menuUpdateGroup" Header="{x:Static resx:ResUI.menuSubGroupUpdate}" />
-                            <MenuItem x:Name="menuUpdateGroupViaProxy" Header="{x:Static resx:ResUI.menuSubGroupUpdateViaProxy}" />
-                            <Separator />
+                            <MenuItem x:Name="menuAddManual" Header="{x:Static resx:ResUI.GbSubAddManual}" />
                             <MenuItem x:Name="menuWorkflow" Header="{x:Static resx:ResUI.LvSubscriptionWorkflow}" />
                         </MenuFlyout>
                     </Button.Flyout>
                 </Button>
                 <Button
                     x:Name="btnUpdate"
-                    Content="{x:Static resx:ResUI.GbUpdate}"
+                    Content="{x:Static resx:ResUI.GbUpdateAll}"
                     ToolTip.Tip="{x:Static resx:ResUI.GbUpdateTip}" />
-                <Button
-                    x:Name="btnAdd"
-                    Classes="primary"
-                    Content="{x:Static resx:ResUI.GbAddSubscription}" />
             </StackPanel>
         </Grid>
+        <Border
+            Margin="0,0,0,12"
+            Classes="card"
+            DockPanel.Dock="Top">
+            <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBox
+                        x:Name="txtSubLink"
+                        PlaceholderText="{x:Static resx:ResUI.GbSubLinkPlaceholder}" />
+                    <Button
+                        x:Name="btnAddLink"
+                        Grid.Column="1"
+                        Margin="8,0,0,0"
+                        Classes="primary"
+                        Content="{x:Static resx:ResUI.GbAddSubscription}" />
+                </Grid>
+                <Panel>
+                    <TextBlock
+                        x:Name="txtSubHint"
+                        Classes="caption"
+                        Text="{x:Static resx:ResUI.GbSubLinkHint}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        x:Name="txtSubBusy"
+                        Classes="caption"
+                        IsVisible="False"
+                        Text="{x:Static resx:ResUI.GbSubUpdating}" />
+                </Panel>
+            </StackPanel>
+        </Border>
         <Border Classes="card list">
             <Panel>
                 <StackPanel Classes="empty" IsVisible="{Binding !SubItems.Count}">
@@ -81,7 +103,7 @@
                     </ListBox.ContextMenu>
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="entities:SubItem">
-                            <Grid Background="Transparent" ColumnDefinitions="Auto,*,Auto,Auto">
+                            <Grid Background="Transparent" ColumnDefinitions="Auto,*,Auto,Auto,Auto">
                                 <controls:LineIcon Foreground="{DynamicResource DsTertiaryBrush}" Data="{StaticResource IconSubscriptions}" />
                                 <StackPanel
                                     Grid.Column="1"
@@ -102,12 +124,25 @@
                                     IsVisible="{Binding !Enabled}">
                                     <TextBlock Text="{x:Static resx:ResUI.GbDisabled}" />
                                 </Border>
-                                <StackPanel
+                                <Button
                                     Grid.Column="3"
+                                    Margin="0,0,8,0"
+                                    Click="BtnUpdateOne_Click"
+                                    Content="{x:Static resx:ResUI.GbUpdate}">
+                                    <Button.IsVisible>
+                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                            <Binding Path="Enabled" />
+                                            <Binding Converter="{x:Static StringConverters.IsNotNullOrEmpty}" Path="Url" />
+                                        </MultiBinding>
+                                    </Button.IsVisible>
+                                </Button>
+                                <StackPanel
+                                    Grid.Column="4"
                                     HorizontalAlignment="Right"
                                     Classes="actions"
                                     Orientation="Horizontal">
                                     <Button
+                                        x:Name="btnEditSub"
                                         Click="BtnEdit_Click"
                                         Classes="icon"
                                         ToolTip.Tip="{x:Static resx:ResUI.menuSubEdit}"

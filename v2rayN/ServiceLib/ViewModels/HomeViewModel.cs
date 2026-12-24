@@ -77,7 +77,7 @@ public partial class HomeViewModel : MyReactiveObject
 
     public async Task PickChainEntryAsync()
     {
-        if (await SelectServerAsync(_config?.IndexId, _config?.ChainItem?.EntryId) is { } entry && await SetChainEntryAsync(entry))
+        if (await SelectServerAsync(_config?.IndexId, _config?.ChainItem?.EntryId, ResUI.GbChainPickEntry) is { } entry && await SetChainEntryAsync(entry))
         {
             await ApplyChainAsync();
         }
@@ -85,7 +85,7 @@ public partial class HomeViewModel : MyReactiveObject
 
     public async Task PickChainExitAsync()
     {
-        if (await SelectServerAsync(_config?.ChainItem?.EntryId, _config?.IndexId) is not { } exit)
+        if (await SelectServerAsync(_config?.ChainItem?.EntryId, _config?.IndexId, ResUI.GbChainPickExit) is not { } exit)
         {
             return;
         }
@@ -107,23 +107,73 @@ public partial class HomeViewModel : MyReactiveObject
             {
                 return;
             }
-            var chain = _config.ChainItem ??= new();
-            if (enabled && (await ConfigDbQuery.GetProfileItem(chain.EntryId ?? string.Empty) is not { } entry || entry.IndexId == _config.IndexId))
+            if (enabled)
             {
-                // A chain needs an entry server, so ask for it right away.
-                if (await SelectServerAsync(_config.IndexId, null) is not { } selected || !await SetChainEntryAsync(selected))
+                if (!await StartChainAsync(_config))
                 {
                     ChainEnabled = false;
-                    return;
                 }
             }
-            chain.Enabled = enabled;
-            await ApplyChainAsync();
+            else
+            {
+                await StopChainAsync(_config);
+            }
         }
         catch (Exception ex)
         {
             Logging.SaveLog("HomeViewModel", ex);
         }
+    }
+
+    /// <summary>
+    /// The server in use becomes the first stage and the one picked now the second.
+    /// </summary>
+    private async Task<bool> StartChainAsync(Config config)
+    {
+        var entry = await ConfigDbQuery.GetProfileItem(config.IndexId ?? string.Empty);
+        // Notices of a subscription look like servers but have port 1
+        if (entry is null || (entry.Port <= 1 && !entry.ConfigType.IsComplexType()))
+        {
+            NoticeManager.Instance.Enqueue(ResUI.PleaseSelectServer);
+            return false;
+        }
+        if (entry.ConfigType == EConfigType.Custom)
+        {
+            NoticeManager.Instance.Enqueue(ResUI.GbChainUnsupported);
+            return false;
+        }
+        if (await SelectServerAsync(entry.IndexId, config.ChainItem?.LastExitId, ResUI.GbChainPickExit) is not { } exit)
+        {
+            return false;
+        }
+
+        var chain = config.ChainItem ??= new();
+        chain.EntryId = entry.IndexId;
+        chain.LastExitId = exit.IndexId;
+        chain.Enabled = true;
+        await ConfigTextHandler.SaveConfig();
+        WarnSameAddress(entry, exit);
+        await _main.SwitchServerAsync(exit.IndexId);
+        await RefreshChainAsync();
+        return true;
+    }
+
+    /// <summary>
+    /// Goes back to the server that was in use before the second stage was added.
+    /// </summary>
+    private async Task StopChainAsync(Config config)
+    {
+        var chain = config.ChainItem ??= new();
+        chain.LastExitId = config.IndexId;
+        chain.Enabled = false;
+        if (await ConfigDbQuery.GetProfileItem(chain.EntryId ?? string.Empty) is { } entry && entry.IndexId != config.IndexId)
+        {
+            await ConfigTextHandler.SaveConfig();
+            await _main.SwitchServerAsync(entry.IndexId);
+            await RefreshChainAsync();
+            return;
+        }
+        await ApplyChainAsync();
     }
 
     private async Task<bool> SetChainEntryAsync(ProfileItem entry)
@@ -180,9 +230,9 @@ public partial class HomeViewModel : MyReactiveObject
     }
 
     /// <param name="otherStageId">Hidden in the list, because both stages cannot be the same server.</param>
-    private static async Task<ProfileItem?> SelectServerAsync(string? otherStageId, string? currentId)
+    private static async Task<ProfileItem?> SelectServerAsync(string? otherStageId, string? currentId, string title)
     {
-        var picker = new ProfilesSelectViewModel { HiddenId = otherStageId, PreferredId = currentId };
+        var picker = new ProfilesSelectViewModel { HiddenId = otherStageId, PreferredId = currentId, Title = title };
         // A complete configuration file cannot be one stage of a chain.
         picker.SetConfigTypeFilter([EConfigType.Custom], exclude: true);
         return await AppManager.Instance.WindowDialog.ShowDialogAsync(picker)

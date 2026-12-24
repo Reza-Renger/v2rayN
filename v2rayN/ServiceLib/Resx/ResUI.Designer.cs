@@ -7478,5 +7478,113 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("GbChainSameAddress", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose the second server (exit).
+        /// </summary>
+        public static string GbChainPickExit {
+            get {
+                return ResourceManager.GetString("GbChainPickExit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose the first server (bridge).
+        /// </summary>
+        public static string GbChainPickEntry {
+            get {
+                return ResourceManager.GetString("GbChainPickEntry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update all.
+        /// </summary>
+        public static string GbUpdateAll {
+            get {
+                return ResourceManager.GetString("GbUpdateAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add with more options….
+        /// </summary>
+        public static string GbSubAddManual {
+            get {
+                return ResourceManager.GetString("GbSubAddManual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paste your subscription link here.
+        /// </summary>
+        public static string GbSubLinkPlaceholder {
+            get {
+                return ResourceManager.GetString("GbSubLinkPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copied the link already? Just press the button. The servers are fetched right away..
+        /// </summary>
+        public static string GbSubLinkHint {
+            get {
+                return ResourceManager.GetString("GbSubLinkHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No subscription link found. Copy a link that starts with https:// and try again..
+        /// </summary>
+        public static string GbSubLinkMissing {
+            get {
+                return ResourceManager.GetString("GbSubLinkMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fetching the servers….
+        /// </summary>
+        public static string GbSubUpdating {
+            get {
+                return ResourceManager.GetString("GbSubUpdating", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Done: {0} servers are ready..
+        /// </summary>
+        public static string GbSubReady {
+            get {
+                return ResourceManager.GetString("GbSubReady", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not update: {0}. Check the link and your internet; the reason is in Logs..
+        /// </summary>
+        public static string GbSubFailed {
+            get {
+                return ResourceManager.GetString("GbSubFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Optional; taken from the link.
+        /// </summary>
+        public static string GbSubNameHint {
+            get {
+                return ResourceManager.GetString("GbSubNameHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 0 turns automatic updates off.
+        /// </summary>
+        public static string GbSubIntervalHint {
+            get {
+                return ResourceManager.GetString("GbSubIntervalHint", resourceCulture);
+            }
+        }
     }
 }

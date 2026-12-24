@@ -63,8 +63,14 @@ public partial class SubEditViewModel : MyReactiveObject, ICloseable
 
     private async Task SaveSubAsync()
     {
-        var remarks = SelectedSource.Remarks;
-        if (remarks.IsNullOrEmpty())
+        SelectedSource.Url = SelectedSource.Url?.Trim();
+        if (SelectedSource.Remarks.IsNullOrEmpty()
+            && SubItemType == ESubItemType.Subscription
+            && Uri.TryCreate(SelectedSource.Url, UriKind.Absolute, out var link))
+        {
+            SelectedSource.Remarks = ConfigDbHandler.GetSubscriptionName(link);
+        }
+        if (SelectedSource.Remarks.IsNullOrEmpty())
         {
             NoticeManager.Instance.Enqueue(ResUI.PleaseFillRemarks);
             return;

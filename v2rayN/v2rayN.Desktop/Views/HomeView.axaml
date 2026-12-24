@@ -83,7 +83,7 @@
                                             Margin="12,0"
                                             VerticalAlignment="Center"
                                             Classes="heading"
-                                            Text="{Binding StatusBar.RunningServerName}"
+                                            Text="{Binding StatusBar.RunningServerName, Converter={x:Static conv:FlagConverter.NameWithoutFlag}}"
                                             TextTrimming="CharacterEllipsis" />
                                         <Panel Grid.Column="2">
                                             <controls:LineIcon
@@ -119,7 +119,7 @@
                                                 </Panel>
                                             </Border>
                                         </StackPanel>
-                                        <TextBlock Text="{Binding ChainEntryText}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding ChainEntryText, Converter={x:Static conv:FlagConverter.NameWithoutFlag}}" TextTrimming="CharacterEllipsis" />
                                         <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbChainStage1}" />
                                     </StackPanel>
                                 </Button>
@@ -146,7 +146,7 @@
                                                 </Panel>
                                             </Border>
                                         </StackPanel>
-                                        <TextBlock Text="{Binding ChainExitText}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding ChainExitText, Converter={x:Static conv:FlagConverter.NameWithoutFlag}}" TextTrimming="CharacterEllipsis" />
                                         <TextBlock Classes="caption" Text="{x:Static resx:ResUI.GbChainStage2}" />
                                     </StackPanel>
                                 </Button>
@@ -342,7 +342,7 @@
                                                 Grid.Column="1"
                                                 Margin="12,0,8,0"
                                                 VerticalAlignment="Center"
-                                                Text="{Binding Profile.Remarks}"
+                                                Text="{Binding Profile.Remarks, Converter={x:Static conv:FlagConverter.NameWithoutFlag}}"
                                                 TextTrimming="CharacterEllipsis" />
                                             <Border Grid.Column="2" Classes="tag">
                                                 <TextBlock Text="{Binding Profile.ConfigType}" />
