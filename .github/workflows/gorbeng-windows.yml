@@ -162,9 +162,24 @@ jobs:
               $isRow = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
               (Find-Control 'lstProfiles').FindAll([System.Windows.Automation.TreeScope]::Descendants, $isRow).Count
             }
+            function Wait-Control($id) {
+              foreach ($try in 1..20) {
+                $control = Find-Control $id
+                if ($control) { return $control }
+                Start-Sleep -Milliseconds 500
+              }
+              $focus = [System.Windows.Automation.AutomationElement]::FocusedElement.Current
+              throw "$id did not appear; the focus is on '$($focus.AutomationId)' '$($focus.Name)' ($($focus.ClassName))"
+            }
+            # Uses the keyboard on purpose: the shortcuts have to work after a click on a window button too.
+            function Open-Page($page, $id) {
+              [void]$shell.AppActivate($app.Id)
+              Start-Sleep -Milliseconds 500
+              [System.Windows.Forms.SendKeys]::SendWait("^$page")
+              [void](Wait-Control $id)
+            }
             function Set-Search($text) {
-              $box = Find-Control 'txtServerFilter'
-              if (-not $box) { throw 'the search box is missing' }
+              $box = Wait-Control 'txtServerFilter'
               $box.SetFocus()
               $box.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($text)
               Start-Sleep -Seconds 2
@@ -208,12 +223,13 @@ jobs:
               [void][Native]::SetCursorPos($rect.Right - 72, $rect.Top + 20)
               Start-Sleep -Milliseconds 300
               Send-Mouse 2; Send-Mouse 4
+              # Away from the button, where Windows would open its list of window layouts
+              [void][Native]::SetCursorPos($rect.Left + 400, $rect.Top + 400)
               Start-Sleep -Seconds 1
+              if ([Native]::IsZoomed($app.MainWindowHandle)) { throw 'the restore button did not work' }
             }
             Test-Step 'search on the servers page' {
-              [void]$shell.AppActivate($app.Id)
-              [System.Windows.Forms.SendKeys]::SendWait("^2")
-              Start-Sleep -Seconds 2
+              Open-Page 2 'txtServerFilter'
               Set-Search 'helsinki'
               $count = Get-RowCount
               Set-Search ''
@@ -221,10 +237,8 @@ jobs:
               if ((Get-RowCount) -lt 5) { throw 'clearing the search did not bring the list back' }
             }
             Test-Step 'two-stage connection' {
-              [void]$shell.AppActivate($app.Id)
-              [System.Windows.Forms.SendKeys]::SendWait("^1")
-              Start-Sleep -Seconds 1
-              (Find-Control 'togChain').GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle()
+              Open-Page 1 'togChain'
+              (Wait-Control 'togChain').GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle()
               Start-Sleep -Seconds 3
               # The active server is hidden in the picker, so there is a second choice.
               foreach ($name in 'amsterdam', 'helsinki') {

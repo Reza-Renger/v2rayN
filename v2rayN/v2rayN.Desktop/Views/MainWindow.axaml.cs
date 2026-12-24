@@ -32,6 +32,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
     private readonly ThemeSettingView _themeSettingView;
     private readonly DispatcherTimer _statusTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private bool _blCloseByUser = false;
+    private Interactive? _frame;
     private ESysProxyType? _iconType;
 
     private HomeView? _homeView;
@@ -53,6 +54,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         _manager = new WindowNotificationManager(TopLevel.GetTopLevel(this)) { MaxItems = 3, Position = NotificationPosition.BottomRight };
 
         KeyDown += MainWindow_KeyDown;
+        Opened += (_, _) => KeepShortcutsWorking();
         titleBar.PointerPressed += TitleBar_PointerPressed;
         ConnectNavigation(navList, navBottom);
         ConnectNavigation(navBottom, navList);
@@ -266,6 +268,32 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             BeginMoveDrag(e);
         }
         e.Handled = true;
+    }
+
+    /// <summary>
+    /// The minimize, maximize and close buttons are drawn next to this window, not inside it. Once one of
+    /// them had the focus, no key reached the window any more.
+    /// </summary>
+    private void KeepShortcutsWorking()
+    {
+        // The window opens again each time it comes back from the tray.
+        if (this.GetVisualParent() is not Interactive frame || frame == _frame)
+        {
+            return;
+        }
+        _frame = frame;
+
+        foreach (var button in frame.GetVisualDescendants().OfType<Button>().Where(t => !this.IsVisualAncestorOf(t)))
+        {
+            button.Focusable = false;
+        }
+        frame.AddHandler(KeyDownEvent, (sender, e) =>
+        {
+            if (e.Source is Visual source && source != this && !this.IsVisualAncestorOf(source))
+            {
+                MainWindow_KeyDown(sender, e);
+            }
+        });
     }
 
     private async void MainWindow_KeyDown(object? sender, KeyEventArgs e)
