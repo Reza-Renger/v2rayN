@@ -110,6 +110,7 @@ public class Global
     // Slow lines need several seconds for the handshakes of a proxy, more so through two servers.
     public static readonly TimeSpan PingTimeout = TimeSpan.FromSeconds(10);
     public static readonly TimeSpan CoreStartTimeout = TimeSpan.FromSeconds(15);
+    public static readonly TimeSpan PsiphonStartTimeout = TimeSpan.FromSeconds(90);
 
     // More handshakes at once make working servers look dead.
     public const int PingConcurrency = 30;
@@ -743,6 +744,7 @@ public class Global
         { ECoreType.overtls, "ShadowsocksR-Live/overtls" },
         { ECoreType.shadowquic, "spongebob888/shadowquic" },
         { ECoreType.mieru, "enfein/mieru" },
+        { ECoreType.psiphon, "Psiphon-Labs/psiphon-tunnel-core" },
         { ECoreType.v2rayN, "2dust/v2rayN" },
     };
 

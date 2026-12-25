@@ -34,7 +34,8 @@ public class FailoverService(Config config, Func<bool> isActive, Func<string, Ta
     {
         var item = config.FailoverItem;
         // Without any network no server can work, so switching would be pointless.
-        if (item is not { Enabled: true } || !isActive() || !NetworkInterface.GetIsNetworkAvailable())
+        // Psiphon alone finds another of its servers by itself.
+        if (item is not { Enabled: true } || PsiphonHandler.IsAlone(config) || !isActive() || !NetworkInterface.GetIsNetworkAvailable())
         {
             _policy.Reset();
             return;
@@ -81,12 +82,14 @@ public class FailoverService(Config config, Func<bool> isActive, Func<string, Ta
         }
 
         // The entry of a two-stage connection cannot be its exit as well.
-        var chainEntryId = ProxyChainHandler.IsEnabled(config) ? config.ChainItem?.EntryId : null;
+        var chainEntryId = ProxyChainHandler.IsEnabled(config) ? ProxyChainHandler.GetEntryId(config) : null;
+        var needsTcp = PsiphonHandler.IsChained(config);
 
         // Servers that worked before come first, fastest first; untested ones follow, known failures last.
         var candidates = (await ConfigDbQuery.ProfileItems(config.SubIndexId) ?? [])
             // Notices of a subscription look like servers but have port 1.
-            .Where(t => t.IndexId != currentId && t.IndexId != chainEntryId && !t.IsComplex() && t.Port > 1)
+            .Where(t => t.IndexId != currentId && t.IndexId != chainEntryId && !t.IsComplex() && t.Port > 1
+                && !(needsTcp && PsiphonHandler.NeedsUdp(t)))
             .OrderBy(t => knownDelays.GetValueOrDefault(t.IndexId) switch
             {
                 > 0 => 0,

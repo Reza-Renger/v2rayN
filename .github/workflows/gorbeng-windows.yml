@@ -71,6 +71,17 @@ jobs:
           if (-not (Test-Path cores/v2rayN-windows-64/bin)) { throw 'Unexpected layout of the core package' }
           Copy-Item cores/v2rayN-windows-64/bin out/gorbeNG -Recurse -Force
 
+      - name: Add Psiphon
+        # The official console client (GPL-3.0). Pinned, so that a changed file is noticed.
+        run: |
+          $folder = 'out/gorbeNG/bin/psiphon'
+          [void](New-Item -ItemType Directory -Force $folder)
+          Invoke-WebRequest 'https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/5a650eb27b17e444ce04be2ad41a1ea2bdad576b/windows/psiphon-tunnel-core-i686.exe' -OutFile "$folder/psiphon-tunnel-core.exe"
+          $hash = (Get-FileHash "$folder/psiphon-tunnel-core.exe" -Algorithm SHA256).Hash
+          if ($hash -ne '1e211bdd7a584faa9f9bad345595ed57249e6b867d17bb5da4c70a6f0e041db4') { throw "Unexpected Psiphon file: $hash" }
+          Copy-Item LICENSE "$folder/LICENSE.txt"
+          Set-Content "$folder/SOURCE.txt" 'psiphon-tunnel-core by Psiphon Inc., GPL-3.0. Source: https://github.com/Psiphon-Labs/psiphon-tunnel-core'
+
       - name: Check normal and two-stage connections with the real cores
         env:
           GORBENG_TEST_CORES: ${{ github.workspace }}\out\gorbeNG\bin
@@ -286,6 +297,67 @@ jobs:
               if ($saved.IndexId -eq $first) { throw 'the picked server did not become the second stage' }
               $core = Get-Content smoke/binConfigs/config.json -Raw
               if ($core -notmatch 'dialerProxy') { throw 'the core did not get the two-stage configuration' }
+            }
+            Test-Step 'psiphon' {
+              $file = 'smoke/guiConfigs/guiNConfig.json'
+              $local = (Get-Content $file -Raw | ConvertFrom-Json).Inbound[0].LocalPort
+              $trace = 'https://www.cloudflare.com/cdn-cgi/trace'
+              $direct = (curl.exe -s --max-time 20 $trace | Select-String '^ip=').Line
+              function Invoke-Psiphon { (Wait-Control 'btnPsiphon').GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+              Open-Page 1 'btnPsiphon'
+              if ((Get-Content $file -Raw | ConvertFrom-Json).PsiphonItem.WithServer) { throw 'Psiphon with a server is on by default' }
+              try {
+                $through = $null
+                foreach ($attempt in 1..2) {
+                  Invoke-Psiphon
+                  foreach ($i in 1..24) {
+                    Start-Sleep -Seconds 5
+                    $through = (curl.exe -s --max-time 10 --socks5-hostname "127.0.0.1:$local" $trace | Select-String '^ip=').Line
+                    if ($through) { break }
+                  }
+                  if ($through) { break }
+                  Save-Screen "psiphon-attempt-$attempt"
+                  Invoke-Psiphon
+                  Start-Sleep -Seconds 8
+                }
+                if (-not $through) { throw 'no page came through Psiphon' }
+                if ($through -eq $direct) { throw 'the traffic did not go through Psiphon' }
+                Write-Host 'Psiphon carries traffic and hides the own address'
+                Start-Sleep -Seconds 3
+                Save-Screen 'psiphon'
+
+                # The selected server behind Psiphon
+                (Wait-Control 'togPsiphonServer').GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle()
+                $entry = (Get-Content smoke/binConfigs/psiphon.json -Raw | ConvertFrom-Json).LocalSocksProxyPort
+                $chained = $false
+                foreach ($i in 1..60) {
+                  Start-Sleep -Seconds 2
+                  $core = Get-Content smoke/binConfigs/config.json -Raw
+                  $chained = $core -match 'dialerProxy' -and $core -match "\b$entry\b" -and
+                    (Get-NetTCPConnection -State Listen -LocalPort $local -ErrorAction SilentlyContinue)
+                  if ($chained) { break }
+                }
+                Save-Screen 'psiphon-server'
+                if (-not $chained) { throw 'the server was not placed behind Psiphon' }
+                (Wait-Control 'togPsiphonServer').GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle()
+                Start-Sleep -Seconds 3
+
+                Invoke-Psiphon
+                Start-Sleep -Seconds 10
+                if (Get-Process psiphon-tunnel-core -ErrorAction SilentlyContinue) { throw 'the Psiphon process is still running' }
+                $proxy = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings').ProxyEnable
+                if ($proxy -ne 0) { throw 'the system proxy was left on after Psiphon was turned off' }
+              } finally {
+                # The next steps need the normal connection.
+                if ((Get-Content $file -Raw | ConvertFrom-Json).PsiphonItem.Enabled) { Invoke-Psiphon; Start-Sleep -Seconds 10 }
+                [void]$shell.AppActivate($app.Id)
+                [System.Windows.Forms.SendKeys]::SendWait("{F5}")
+                foreach ($i in 1..30) {
+                  Start-Sleep -Seconds 1
+                  if (Get-NetTCPConnection -State Listen -LocalPort $local -ErrorAction SilentlyContinue) { break }
+                }
+                Start-Sleep -Seconds 4
+              }
             }
             $dialogs = @(
               @(8, 'btnOptions', 'expCore'), @(8, 'btnTemplates', 'expCore'), @(8, 'btnDns', 'expDns'),

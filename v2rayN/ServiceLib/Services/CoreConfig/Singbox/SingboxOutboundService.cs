@@ -184,6 +184,10 @@ public partial class CoreConfigSingboxService
                 case EConfigType.SOCKS:
                     {
                         outbound.version = "5";
+                        if (_node.IndexId == PsiphonHandler.ServerId)
+                        {
+                            outbound.network = "tcp";
+                        }
                         if (_node.Username.IsNotEmpty()
                             && _node.Password.IsNotEmpty())
                         {

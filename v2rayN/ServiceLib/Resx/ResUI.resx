@@ -2646,4 +2646,37 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbAllowInternet" xml:space="preserve">
     <value>Allow internet without VPN</value>
   </data>
+  <data name="GbPsiphon" xml:space="preserve">
+    <value>Psiphon</value>
+  </data>
+  <data name="GbPsiphonDesc" xml:space="preserve">
+    <value>Connect without a server of your own</value>
+  </data>
+  <data name="GbPsiphonConnecting" xml:space="preserve">
+    <value>Connecting to Psiphon… this can take a minute</value>
+  </data>
+  <data name="GbPsiphonConnected" xml:space="preserve">
+    <value>Connected via Psiphon</value>
+  </data>
+  <data name="GbPsiphonConnectedVia" xml:space="preserve">
+    <value>Connected: Psiphon → {0}</value>
+  </data>
+  <data name="GbPsiphonRegion" xml:space="preserve">
+    <value>Psiphon country</value>
+  </data>
+  <data name="GbPsiphonAuto" xml:space="preserve">
+    <value>Auto (fastest)</value>
+  </data>
+  <data name="GbPsiphonWithServer" xml:space="preserve">
+    <value>Route my server through Psiphon</value>
+  </data>
+  <data name="GbPsiphonWithServerDesc" xml:space="preserve">
+    <value>Psiphon is the first stage and the selected server the second. Websites see the address of your server.</value>
+  </data>
+  <data name="GbPsiphonTimeout" xml:space="preserve">
+    <value>Psiphon did not connect within {0} seconds. Try again or choose another country.</value>
+  </data>
+  <data name="GbPsiphonNeedsTcp" xml:space="preserve">
+    <value>“{0}” works over UDP, which Psiphon cannot carry. Choose a VLESS, VMess, Trojan or Shadowsocks server.</value>
+  </data>
 </root>

@@ -69,12 +69,20 @@ public class ConfigDbQuery
         {
             return null;
         }
+        if (indexId == PsiphonHandler.ServerId)
+        {
+            return PsiphonHandler.CreateServer();
+        }
         return await SQLiteHelper.Instance.TableAsync<ProfileItem>().FirstOrDefaultAsync(it => it.IndexId == indexId);
     }
 
     public static async Task<List<ProfileItem>> GetProfileItemsByIndexIds(IEnumerable<string> indexIds)
     {
         var ids = indexIds.Where(id => !id.IsNullOrEmpty()).Distinct().ToList();
+        if (ids.Remove(PsiphonHandler.ServerId))
+        {
+            return [PsiphonHandler.CreateServer(), .. await GetProfileItemsByIndexIds(ids)];
+        }
         if (ids.Count == 0)
         {
             return [];

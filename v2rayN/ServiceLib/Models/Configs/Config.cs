@@ -28,6 +28,7 @@ public class Config
     public Mux4RayUIItem Mux4RayUIItem { get; set; }
     public Mux4SboxUIItem Mux4SboxUIItem { get; set; }
     public MsgUIItem MsgUIItem { get; set; }
+    public PsiphonItem? PsiphonItem { get; set; }
     public RoutingBasicItem RoutingBasicItem { get; set; }
     public SimpleDNSItem SimpleDNSItem { get; set; }
     public SpeedTestItem SpeedTestItem { get; set; }

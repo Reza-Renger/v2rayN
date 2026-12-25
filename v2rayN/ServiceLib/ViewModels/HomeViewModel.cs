@@ -19,6 +19,7 @@ public partial class HomeViewModel : MyReactiveObject
 
     public StatusBarViewModel StatusBar => _main.StatusBarViewModel;
     public BulkObservableCollection<HomeServerItem> QuickServers { get; } = [];
+    public List<PsiphonRegion> PsiphonRegions { get; } = PsiphonHandler.GetRegions();
 
     [Reactive] public partial EConnectionState State { get; set; }
     [Reactive] public partial string StateText { get; set; }
@@ -43,6 +44,15 @@ public partial class HomeViewModel : MyReactiveObject
     [Reactive] public partial string CoreText { get; set; }
     [Reactive] public partial string ModeText { get; set; }
     [Reactive] public partial bool ChainEnabled { get; set; }
+    /// <summary>Two servers are in use: the own two-stage connection, or Psiphon in front of the server.</summary>
+    [Reactive] public partial bool ShowStages { get; set; }
+    [Reactive] public partial bool PsiphonActive { get; set; }
+    [Reactive] public partial string PsiphonText { get; set; }
+    [Reactive] public partial string PsiphonActionText { get; set; }
+    [Reactive] public partial bool PsiphonWithServer { get; set; }
+    [Reactive] public partial PsiphonRegion? SelectedPsiphonRegion { get; set; }
+    /// <summary>There is a server that can be used behind Psiphon.</summary>
+    [Reactive] public partial bool HasOwnServer { get; set; }
     [Reactive] public partial string ChainEntryText { get; set; }
     [Reactive] public partial string ChainExitText { get; set; }
     [Reactive] public partial string? ChainEntryCountry { get; set; }
@@ -62,7 +72,9 @@ public partial class HomeViewModel : MyReactiveObject
         CoreText = string.Empty;
         ChainEntryText = ResUI.GbChainChoose;
         ChainExitText = ResUI.GbChainChoose;
-        ChainEnabled = ProxyChainHandler.IsEnabled(_config);
+        ChainEnabled = _config?.ChainItem?.Enabled == true;
+        PsiphonWithServer = _config?.PsiphonItem?.WithServer == true;
+        SelectedPsiphonRegion = PsiphonRegions.Find(t => t.Code == (_config?.PsiphonItem?.Region ?? string.Empty)) ?? PsiphonRegions[0];
         ApplyState(EConnectionState.Disconnected);
         Tick();
 
@@ -75,10 +87,78 @@ public partial class HomeViewModel : MyReactiveObject
         this.WhenAnyValue(x => x.ChainEnabled)
             .Skip(1)
             .SubscribeAsync(async enabled => await SetChainEnabledAsync(enabled));
+        this.WhenAnyValue(x => x.PsiphonWithServer, x => x.SelectedPsiphonRegion)
+            .Skip(1)
+            .SubscribeAsync(async _ => await ApplyPsiphonOptionsAsync());
+    }
+
+    /// <summary>
+    /// One click for people without any server: connects through Psiphon, or ends that connection.
+    /// </summary>
+    public async Task TogglePsiphonAsync()
+    {
+        if (_config is null)
+        {
+            return;
+        }
+        if (PsiphonHandler.IsEnabled(_config))
+        {
+            await _main.DisconnectAsync();
+            await RefreshChainAsync();
+            return;
+        }
+        await RefreshChainAsync();
+        if (!HasOwnServer)
+        {
+            PsiphonWithServer = false;
+        }
+        var item = _config.PsiphonItem ??= new();
+        item.WithServer = PsiphonWithServer;
+        item.Enabled = true;
+        await ConfigTextHandler.SaveConfig();
+        await StatusBar.RefreshServersBiz();
+        await RefreshChainAsync();
+        UpdateTexts();
+        await _main.ConnectAsync();
+    }
+
+    private async Task ApplyPsiphonOptionsAsync()
+    {
+        try
+        {
+            var region = SelectedPsiphonRegion?.Code;
+            // The list has no selection for a moment while its page is closed.
+            if (_config is null || region is null)
+            {
+                return;
+            }
+            var item = _config.PsiphonItem ??= new();
+            if (item.WithServer == PsiphonWithServer && (item.Region ?? string.Empty) == region)
+            {
+                return;
+            }
+            item.WithServer = PsiphonWithServer;
+            item.Region = region;
+            await ConfigTextHandler.SaveConfig();
+            if (item.Enabled)
+            {
+                await StatusBar.RefreshServersBiz();
+                await RefreshChainAsync();
+                await _main.Reload();
+            }
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("HomeViewModel", ex);
+        }
     }
 
     public async Task PickChainEntryAsync()
     {
+        if (PsiphonHandler.IsEnabled(_config))
+        {
+            return;
+        }
         if (await SelectServerAsync(_config?.IndexId, _config?.ChainItem?.EntryId, ResUI.GbChainPickEntry) is { } entry && await SetChainEntryAsync(entry))
         {
             await ApplyChainAsync();
@@ -87,16 +167,17 @@ public partial class HomeViewModel : MyReactiveObject
 
     public async Task PickChainExitAsync()
     {
-        if (await SelectServerAsync(_config?.ChainItem?.EntryId, _config?.IndexId, ResUI.GbChainPickExit) is not { } exit)
+        var entryId = ProxyChainHandler.GetEntryId(_config);
+        if (await SelectServerAsync(entryId, _config?.IndexId, ResUI.GbChainPickExit) is not { } exit)
         {
             return;
         }
-        if (exit.IndexId == _config?.ChainItem?.EntryId)
+        if (exit.IndexId == entryId)
         {
             NoticeManager.Instance.Enqueue(ResUI.GbChainSameServer);
             return;
         }
-        WarnSameAddress(await ConfigDbQuery.GetProfileItem(_config?.ChainItem?.EntryId ?? string.Empty), exit);
+        WarnSameAddress(await ConfigDbQuery.GetProfileItem(entryId), exit);
         await SwitchServerAsync(exit.IndexId);
         await RefreshChainAsync();
     }
@@ -105,7 +186,7 @@ public partial class HomeViewModel : MyReactiveObject
     {
         try
         {
-            if (_config is null || ProxyChainHandler.IsEnabled(_config) == enabled)
+            if (_config is null || (_config.ChainItem?.Enabled == true) == enabled)
             {
                 return;
             }
@@ -214,8 +295,9 @@ public partial class HomeViewModel : MyReactiveObject
     {
         try
         {
-            var entry = await ConfigDbQuery.GetProfileItem(_config?.ChainItem?.EntryId ?? string.Empty);
+            var entry = await ConfigDbQuery.GetProfileItem(ProxyChainHandler.GetEntryId(_config));
             var exit = await ConfigDbQuery.GetProfileItem(_config?.IndexId ?? string.Empty);
+            HasOwnServer = exit is not null && exit.Port > 1 && exit.ConfigType != EConfigType.Custom;
             ChainEntryText = entry?.Remarks ?? ResUI.GbChainChoose;
             ChainExitText = exit?.Remarks ?? ResUI.GbChainChoose;
             ChainEntryCountry = CountryDetector.Detect(entry?.Remarks);
@@ -264,7 +346,7 @@ public partial class HomeViewModel : MyReactiveObject
 
     public async Task SwitchServerAsync(string? indexId)
     {
-        if (indexId.IsNotEmpty() && indexId != _config?.IndexId)
+        if (indexId.IsNotEmpty() && (indexId != _config?.IndexId || PsiphonHandler.IsAlone(_config)))
         {
             await _main.SwitchServerAsync(indexId);
         }
@@ -279,7 +361,7 @@ public partial class HomeViewModel : MyReactiveObject
         {
             return;
         }
-        if (indexId == _config?.IndexId)
+        if (indexId == _config?.IndexId && !PsiphonHandler.IsAlone(_config))
         {
             // Already selected, but perhaps not connected
             if (State is EConnectionState.Disconnected or EConnectionState.Failed)
@@ -414,6 +496,8 @@ public partial class HomeViewModel : MyReactiveObject
         DurationText = _connectedAt is { } start ? FormatDuration(DateTime.UtcNow - start) : "00:00:00";
         DetailLine = IsConnected ? string.Format(ResUI.GbUptime, DurationText, ExitIpText) : string.Empty;
 
+        UpdatePsiphonTexts();
+
         var parts = new List<string?> { StatusBar.RunningServerName, StatusBar.RunningServerType };
         if (HasDelay && _delay > 0)
         {
@@ -434,6 +518,36 @@ public partial class HomeViewModel : MyReactiveObject
             dns,
             _config?.FailoverItem?.Enabled == true ? ResUI.GbEnabled : ResUI.GbDisabled,
             Environment.WorkingSet / 1024 / 1024);
+    }
+
+    private void UpdatePsiphonTexts()
+    {
+        PsiphonActive = PsiphonHandler.IsEnabled(_config);
+        ShowStages = PsiphonActive ? PsiphonHandler.IsChained(_config) : ChainEnabled;
+        PsiphonActionText = PsiphonActive ? ResUI.GbDisconnect : ResUI.GbConnect;
+        if (!PsiphonActive || State == EConnectionState.Disconnected)
+        {
+            PsiphonText = ResUI.GbPsiphonDesc;
+        }
+        else if (State == EConnectionState.Failed)
+        {
+            PsiphonText = StateText;
+        }
+        else if (!IsConnected || !CoreManager.Instance.IsPsiphonConnected)
+        {
+            PsiphonText = ResUI.GbPsiphonConnecting;
+        }
+        else if (PsiphonHandler.IsChained(_config))
+        {
+            PsiphonText = string.Format(ResUI.GbPsiphonConnectedVia, ChainExitText);
+        }
+        else
+        {
+            var region = CoreManager.Instance.PsiphonRegion;
+            PsiphonText = region.IsNullOrEmpty()
+                ? ResUI.GbPsiphonConnected
+                : $"{ResUI.GbPsiphonConnected} · {PsiphonHandler.GetRegionName(region)}";
+        }
     }
 
     private void ApplyState(EConnectionState state)

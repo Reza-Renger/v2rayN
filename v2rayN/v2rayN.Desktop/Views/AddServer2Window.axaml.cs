@@ -43,7 +43,7 @@ public partial class AddServer2Window : WindowBase<AddServer2ViewModel>
         if (profileItem.ConfigType is EConfigType.Custom)
         {
             Title = ResUI.menuAddCustomServer;
-            cmbCoreType.ItemsSource = Utils.GetEnumNames<ECoreType>().Where(t => t != nameof(ECoreType.v2rayN)).ToList();
+            cmbCoreType.ItemsSource = Utils.GetEnumNames<ECoreType>().Where(t => t is not (nameof(ECoreType.v2rayN) or nameof(ECoreType.psiphon))).ToList();
             gridCustomServer.IsVisible = true;
             gridCustomOutbound.IsVisible = false;
         }

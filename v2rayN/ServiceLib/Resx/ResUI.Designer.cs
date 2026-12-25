@@ -7640,5 +7640,104 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("GbAllowInternet", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Psiphon.
+        /// </summary>
+        public static string GbPsiphon {
+            get {
+                return ResourceManager.GetString("GbPsiphon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect without a server of your own.
+        /// </summary>
+        public static string GbPsiphonDesc {
+            get {
+                return ResourceManager.GetString("GbPsiphonDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connecting to Psiphon… this can take a minute.
+        /// </summary>
+        public static string GbPsiphonConnecting {
+            get {
+                return ResourceManager.GetString("GbPsiphonConnecting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connected via Psiphon.
+        /// </summary>
+        public static string GbPsiphonConnected {
+            get {
+                return ResourceManager.GetString("GbPsiphonConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connected: Psiphon → {0}.
+        /// </summary>
+        public static string GbPsiphonConnectedVia {
+            get {
+                return ResourceManager.GetString("GbPsiphonConnectedVia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Psiphon country.
+        /// </summary>
+        public static string GbPsiphonRegion {
+            get {
+                return ResourceManager.GetString("GbPsiphonRegion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto (fastest).
+        /// </summary>
+        public static string GbPsiphonAuto {
+            get {
+                return ResourceManager.GetString("GbPsiphonAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Route my server through Psiphon.
+        /// </summary>
+        public static string GbPsiphonWithServer {
+            get {
+                return ResourceManager.GetString("GbPsiphonWithServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Psiphon is the first stage and the selected server the second. Websites see the address of your server..
+        /// </summary>
+        public static string GbPsiphonWithServerDesc {
+            get {
+                return ResourceManager.GetString("GbPsiphonWithServerDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Psiphon did not connect within {0} seconds. Try again or choose another country..
+        /// </summary>
+        public static string GbPsiphonTimeout {
+            get {
+                return ResourceManager.GetString("GbPsiphonTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to “{0}” works over UDP, which Psiphon cannot carry. Choose a VLESS, VMess, Trojan or Shadowsocks server..
+        /// </summary>
+        public static string GbPsiphonNeedsTcp {
+            get {
+                return ResourceManager.GetString("GbPsiphonNeedsTcp", resourceCulture);
+            }
+        }
     }
 }

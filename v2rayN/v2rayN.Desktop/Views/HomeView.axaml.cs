@@ -9,6 +9,7 @@ public partial class HomeView : ReactiveUserControl<HomeViewModel>
         InitializeComponent();
 
         btnConnect.Click += async (_, _) => await RunAsync(vm => vm.ToggleConnectionAsync());
+        btnPsiphon.Click += async (_, _) => await RunAsync(vm => vm.TogglePsiphonAsync());
         btnAllowInternet.Click += async (_, _) => await RunAsync(vm => vm.AllowInternetAsync());
         btnChainEntry.Click += async (_, _) => await RunAsync(vm => vm.PickChainEntryAsync());
         btnChainExit.Click += async (_, _) => await RunAsync(vm => vm.PickChainExitAsync());

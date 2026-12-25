@@ -122,6 +122,7 @@ public static class ConfigTextHandler
         config.UiItem.CurrentTheme ??= nameof(ETheme.Light);
         config.FailoverItem ??= new();
         config.ChainItem ??= new();
+        config.PsiphonItem ??= new();
         config.UiItem.MainColumnItem ??= [];
         config.UiItem.WindowSizeItem ??= [];
         if (config.UiItem.FrozenColumnCount == null)
@@ -365,6 +366,10 @@ public static class ConfigTextHandler
     /// <returns>The default profile item or null if none exists</returns>
     public static async Task<ProfileItem?> GetDefaultServer()
     {
+        if (PsiphonHandler.IsAlone(Config))
+        {
+            return PsiphonHandler.CreateServer();
+        }
         var item = await ConfigDbQuery.GetProfileItem(Config.IndexId);
         if (item is null)
         {

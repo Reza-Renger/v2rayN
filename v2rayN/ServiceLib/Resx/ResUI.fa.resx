@@ -2646,4 +2646,37 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="MsgMuxMinStreamsIgnored" xml:space="preserve">
     <value>Mux در حالت max_streams است و min_streams ({0}) نادیده گرفته می‌شود</value>
   </data>
+  <data name="GbPsiphon" xml:space="preserve">
+    <value>سایفون</value>
+  </data>
+  <data name="GbPsiphonDesc" xml:space="preserve">
+    <value>اتصال بدون نیاز به کانفیگ</value>
+  </data>
+  <data name="GbPsiphonConnecting" xml:space="preserve">
+    <value>در حال اتصال به سایفون… شاید یک دقیقه طول بکشد</value>
+  </data>
+  <data name="GbPsiphonConnected" xml:space="preserve">
+    <value>متصل از طریق سایفون</value>
+  </data>
+  <data name="GbPsiphonConnectedVia" xml:space="preserve">
+    <value>متصل: سایفون ← {0}</value>
+  </data>
+  <data name="GbPsiphonRegion" xml:space="preserve">
+    <value>کشور سایفون</value>
+  </data>
+  <data name="GbPsiphonAuto" xml:space="preserve">
+    <value>خودکار (سریع‌ترین)</value>
+  </data>
+  <data name="GbPsiphonWithServer" xml:space="preserve">
+    <value>رد کردن سرور من از داخل سایفون</value>
+  </data>
+  <data name="GbPsiphonWithServerDesc" xml:space="preserve">
+    <value>سایفون مرحله اول است و سرور انتخاب‌شده مرحله دوم. سایت‌ها آدرس سرور شما را می‌بینند.</value>
+  </data>
+  <data name="GbPsiphonTimeout" xml:space="preserve">
+    <value>سایفون در {0} ثانیه وصل نشد. دوباره امتحان کنید یا کشور دیگری انتخاب کنید.</value>
+  </data>
+  <data name="GbPsiphonNeedsTcp" xml:space="preserve">
+    <value>«{0}» روی UDP کار می‌کند و سایفون UDP را عبور نمی‌دهد. یک سرور VLESS،‏ VMess،‏ Trojan یا Shadowsocks انتخاب کنید.</value>
+  </data>
 </root>

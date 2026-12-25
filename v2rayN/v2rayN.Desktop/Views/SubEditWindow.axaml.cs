@@ -13,7 +13,7 @@ public partial class SubEditWindow : WindowBase<SubEditViewModel>
 
         cmbConvertTarget.ItemsSource = Global.SubConvertTargets;
         cmbPreResolve.ItemsSource = Global.DomainDNS4PreResolveAddress;
-        cmbCustomCoreType.ItemsSource = Utils.GetEnumNames<ECoreType>().Where(t => t != nameof(ECoreType.v2rayN)).ToList().AppendEmpty();
+        cmbCustomCoreType.ItemsSource = Utils.GetEnumNames<ECoreType>().Where(t => t is not (nameof(ECoreType.v2rayN) or nameof(ECoreType.psiphon))).ToList().AppendEmpty();
         cmbSubItemType.ItemsSource = Enum.GetValues<ESubItemType>();
 
         this.WhenActivated(disposables =>

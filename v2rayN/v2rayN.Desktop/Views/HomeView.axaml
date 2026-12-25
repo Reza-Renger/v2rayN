@@ -14,6 +14,57 @@
             MaxWidth="1240"
             Margin="24,20,24,24"
             Spacing="16">
+            <Border Classes="card">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                        <Panel Width="24">
+                            <controls:LineIcon Foreground="{DynamicResource DsAccentTextBrush}" Data="{StaticResource IconShield}" />
+                        </Panel>
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="14,0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Classes="heading" Text="{x:Static resx:ResUI.GbPsiphon}" />
+                            <TextBlock
+                                x:Name="txtPsiphon"
+                                Classes="muted"
+                                Text="{Binding PsiphonText}"
+                                TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <ComboBox
+                            x:Name="cmbPsiphonRegion"
+                            Grid.Column="2"
+                            Width="200"
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Static resx:ResUI.GbPsiphonRegion}"
+                            DisplayMemberBinding="{Binding Name}"
+                            ItemsSource="{Binding PsiphonRegions}"
+                            SelectedItem="{Binding SelectedPsiphonRegion}"
+                            ToolTip.Tip="{x:Static resx:ResUI.GbPsiphonRegion}" />
+                        <Button
+                            x:Name="btnPsiphon"
+                            Grid.Column="3"
+                            MinWidth="120"
+                            VerticalAlignment="Center"
+                            Content="{Binding PsiphonActionText}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasOwnServer}">
+                        <TextBlock
+                            Margin="38,0,14,0"
+                            VerticalAlignment="Center"
+                            Text="{x:Static resx:ResUI.GbPsiphonWithServer}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip.Tip="{x:Static resx:ResUI.GbPsiphonWithServerDesc}" />
+                        <ToggleSwitch
+                            x:Name="togPsiphonServer"
+                            Grid.Column="1"
+                            AutomationProperties.Name="{x:Static resx:ResUI.GbPsiphonWithServer}"
+                            IsChecked="{Binding PsiphonWithServer}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
             <Grid ColumnDefinitions="*,16,1.35*,16,*">
                 <Border Classes="card hero" Classes.on="{Binding IsOnline}">
                     <StackPanel VerticalAlignment="Center" Spacing="10">
@@ -70,7 +121,7 @@
                             Grid.Row="1"
                             MinHeight="88"
                             Margin="-8,8,-8,8">
-                            <Panel VerticalAlignment="Center" IsVisible="{Binding !ChainEnabled}">
+                            <Panel VerticalAlignment="Center" IsVisible="{Binding !ShowStages}">
                                 <Button
                                     x:Name="btnServer"
                                     Padding="8"
@@ -109,7 +160,7 @@
                             <Grid
                                 VerticalAlignment="Center"
                                 ColumnDefinitions="*,28,*"
-                                IsVisible="{Binding ChainEnabled}">
+                                IsVisible="{Binding ShowStages}">
                                 <Button
                                     x:Name="btnChainEntry"
                                     Grid.Column="0"
@@ -193,6 +244,7 @@
                                 x:Name="togChain"
                                 Grid.Column="1"
                                 AutomationProperties.Name="{x:Static resx:ResUI.GbChainTitle}"
+                                IsEnabled="{Binding !PsiphonActive}"
                                 IsChecked="{Binding ChainEnabled}" />
                         </Grid>
                     </Grid>

@@ -2646,4 +2646,37 @@ Təyin edildikdə sertifikat sabitlənəcək və "Təhlükəsiz olmayan əlaqəy
   <data name="GbAllowInternet" xml:space="preserve">
     <value>İnterneti VPN-siz aç</value>
   </data>
+  <data name="GbPsiphon" xml:space="preserve">
+    <value>Psiphon</value>
+  </data>
+  <data name="GbPsiphonDesc" xml:space="preserve">
+    <value>Öz serveriniz olmadan qoşulun</value>
+  </data>
+  <data name="GbPsiphonConnecting" xml:space="preserve">
+    <value>Psiphon-a qoşulur… bu, bir dəqiqə çəkə bilər</value>
+  </data>
+  <data name="GbPsiphonConnected" xml:space="preserve">
+    <value>Psiphon ilə qoşulub</value>
+  </data>
+  <data name="GbPsiphonConnectedVia" xml:space="preserve">
+    <value>Qoşulub: Psiphon → {0}</value>
+  </data>
+  <data name="GbPsiphonRegion" xml:space="preserve">
+    <value>Psiphon ölkəsi</value>
+  </data>
+  <data name="GbPsiphonAuto" xml:space="preserve">
+    <value>Avtomatik (ən sürətli)</value>
+  </data>
+  <data name="GbPsiphonWithServer" xml:space="preserve">
+    <value>Serverimi Psiphon üzərindən keçir</value>
+  </data>
+  <data name="GbPsiphonWithServerDesc" xml:space="preserve">
+    <value>Psiphon birinci, seçilmiş server ikinci mərhələdir. Saytlar serverinizin ünvanını görür.</value>
+  </data>
+  <data name="GbPsiphonTimeout" xml:space="preserve">
+    <value>Psiphon {0} saniyə ərzində qoşulmadı. Yenidən cəhd edin və ya başqa ölkə seçin.</value>
+  </data>
+  <data name="GbPsiphonNeedsTcp" xml:space="preserve">
+    <value>“{0}” UDP ilə işləyir, Psiphon isə onu ötürə bilmir. VLESS, VMess, Trojan və ya Shadowsocks serveri seçin.</value>
+  </data>
 </root>

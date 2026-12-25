@@ -14,6 +14,8 @@ public class CoreManager
 
     private ProcessService? _processService;
     private ProcessService? _processPreService;
+    private PsiphonService? _psiphon;
+    private volatile bool _needsPsiphon;
     private bool _linuxSudo = false;
     private readonly SemaphoreSlim _coreGate = new(1, 1);
     private volatile bool _needsPreService;
@@ -34,7 +36,8 @@ public class CoreManager
     /// <summary>
     /// True when every process that the connection needs is alive, including a separate TUN core.
     /// </summary>
-    public bool IsRunning => IsAlive(_processService) && (!_needsPreService || IsAlive(_processPreService));
+    public bool IsRunning => IsAlive(_processService) && (!_needsPreService || IsAlive(_processPreService))
+        && (!_needsPsiphon || _psiphon is { IsRunning: true });
 
     /// <summary>
     /// True when the running connection was started with a TUN adapter.
@@ -58,6 +61,20 @@ public class CoreManager
             return false;
         }
     }
+
+    /// <summary>
+    /// True while Psiphon has a tunnel; it repairs a lost one by itself.
+    /// </summary>
+    public bool IsPsiphonConnected => _psiphon is { IsConnected: true };
+
+    public string? PsiphonRegion => _psiphon?.ServerRegion;
+
+    /// <summary>
+    /// Tells a start that takes long that a newer one is waiting.
+    /// </summary>
+    public Func<bool>? IsSuperseded { get; set; }
+
+    private bool ShouldGiveUp => UserStopped || IsSuperseded?.Invoke() == true;
 
     /// <summary>
     /// Set while the user keeps the connection off, so that background work does not bring it back.
@@ -147,7 +164,11 @@ public class CoreManager
         await UpdateFunc(false, $"{node.GetSummary()}");
         await UpdateFunc(false, $"{Utils.GetRuntimeInfo()}");
         await UpdateFunc(false, string.Format(ResUI.StartService, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")));
-        await StopProcesses();
+        var needsPsiphon = mainContext.AllProxiesMap.ContainsKey(PsiphonHandler.ServerId);
+        // A tunnel that may have been opened through the old TUN adapter ends with it.
+        var keepPsiphon = needsPsiphon && !_tunStarted && _psiphon is { IsRunning: true }
+            && _psiphon.Region == (_config.PsiphonItem?.Region ?? string.Empty);
+        await StopProcesses(keepPsiphon);
         await Task.Delay(100);
 
         var isTun = mainContext.IsTunEnabled || preContext?.IsTunEnabled == true;
@@ -162,14 +183,27 @@ public class CoreManager
             }
         }
 
+        if (needsPsiphon && !await StartPsiphonAsync())
+        {
+            var reason = LastError;
+            await StopProcesses();
+            if (!ShouldGiveUp)
+            {
+                await FailAsync(reason ?? ResUI.FailedToRunCore);
+            }
+            return;
+        }
+        _needsPsiphon = needsPsiphon;
+
         var started = await StartProcesses(mainContext, preContext, isTun);
         if (!started && isTun && Utils.IsWindows() && !UserStopped)
         {
             // Windows sometimes needs a moment to let go of the previous adapter.
             await UpdateFunc(false, $"{LastError} {ResUI.GbTunRetry}");
-            await StopProcesses();
+            await StopProcesses(needsPsiphon);
             await Task.Delay(1500);
             await WindowsUtils.RemoveTunDevice();
+            _needsPsiphon = needsPsiphon;
             started = await StartProcesses(mainContext, preContext, isTun);
         }
         if (!started)
@@ -185,6 +219,36 @@ public class CoreManager
 
         AppManager.Instance.RunningCoreType = preContext?.RunCoreType ?? mainContext.RunCoreType;
         await UpdateFunc(true, $"{node.GetSummary()}");
+    }
+
+    /// <summary>
+    /// Psiphon needs its first tunnel before a core can use it.
+    /// </summary>
+    private async Task<bool> StartPsiphonAsync()
+    {
+        if (_psiphon is null)
+        {
+            var port = PsiphonHandler.Port;
+            if (IsPortOpen(port))
+            {
+                PsiphonHandler.ResetPort();
+                LastError = string.Format(ResUI.GbPortBusy, port);
+                return false;
+            }
+            _psiphon = new PsiphonService(_config.PsiphonItem?.Region, _updateFunc);
+            LastError = await _psiphon.StartAsync(port, AddProcessJob);
+            if (LastError is not null)
+            {
+                return false;
+            }
+        }
+        if (await _psiphon.WaitAsync(Global.PsiphonStartTimeout, () => ShouldGiveUp))
+        {
+            return true;
+        }
+        LastError = await DescribeExitAsync(_psiphon.Process)
+            ?? string.Format(ResUI.GbPsiphonTimeout, Global.PsiphonStartTimeout.TotalSeconds);
+        return false;
     }
 
     private async Task FailAsync(string reason)
@@ -339,7 +403,7 @@ public class CoreManager
         }
     }
 
-    private async Task StopProcesses()
+    private async Task StopProcesses(bool keepPsiphon = false)
     {
         try
         {
@@ -363,6 +427,14 @@ public class CoreManager
         _tunStarted = false;
         await StopProcess(pre);
         await StopProcess(main);
+
+        _needsPsiphon = false;
+        if (!keepPsiphon && _psiphon is { } psiphon)
+        {
+            _psiphon = null;
+            await psiphon.StopAsync();
+            psiphon.Dispose();
+        }
     }
 
     private static async Task StopProcess(ProcessService? process)
@@ -505,7 +577,9 @@ public class CoreManager
     /// </summary>
     public async Task<string?> DescribeCrashAsync()
     {
-        return await DescribeExitAsync(_processService) ?? await DescribeExitAsync(_processPreService);
+        return await DescribeExitAsync(_processService)
+            ?? await DescribeExitAsync(_processPreService)
+            ?? await DescribeExitAsync(_psiphon?.Process);
     }
 
     private static async Task<string?> DescribeExitAsync(ProcessService? process)

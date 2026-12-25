@@ -40,6 +40,11 @@ public class RealCoreTests
                 await CheckAsync(core, $"normal-{name}", CreateContext(config, core, null, node, ruleSet));
                 var entry = CreateReality(core, "entry", "entry.example.com");
                 await CheckAsync(core, $"chain-{name}", CreateContext(config, core, entry, node, ruleSet));
+                await CheckAsync(core, $"psiphon-{name}", CreateContext(config, core, PsiphonHandler.CreateServer(), node, ruleSet));
+            }
+            if (core == ECoreType.sing_box)
+            {
+                await CheckAsync(core, "psiphon", CreateContext(config, core, null, PsiphonHandler.CreateServer(), ruleSet));
             }
         }
     }
@@ -57,6 +62,7 @@ public class RealCoreTests
         var exit = CreateReality(ECoreType.sing_box, "exit", "exit.example.com");
 
         await CheckAsync(ECoreType.sing_box, "tun", CreateContext(config, ECoreType.sing_box, null, exit, "[]"));
+        await CheckAsync(ECoreType.sing_box, "tun-psiphon", CreateContext(config, ECoreType.sing_box, null, PsiphonHandler.CreateServer(), "[]"));
         await CheckAsync(ECoreType.sing_box, "tun-chain", CreateContext(config, ECoreType.sing_box, entry, exit, "[]"));
     }
 

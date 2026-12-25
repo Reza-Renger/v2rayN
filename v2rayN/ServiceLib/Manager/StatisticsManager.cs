@@ -104,7 +104,8 @@ public class StatisticsManager
 
     private async Task UpdateServerStat(ServerSpeedItem server)
     {
-        await GetServerStatItem(_config.IndexId);
+        var indexId = PsiphonHandler.IsAlone(_config) ? PsiphonHandler.ServerId : _config.IndexId;
+        await GetServerStatItem(indexId);
 
         if (_serverStatItem is null)
         {
@@ -118,7 +119,7 @@ public class StatisticsManager
             _serverStatItem.TotalDown += server.ProxyDown;
         }
 
-        server.IndexId = _config.IndexId;
+        server.IndexId = indexId;
         server.TodayUp = _serverStatItem.TodayUp;
         server.TodayDown = _serverStatItem.TodayDown;
         server.TotalUp = _serverStatItem.TotalUp;

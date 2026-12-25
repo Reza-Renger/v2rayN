@@ -597,7 +597,7 @@ public partial class ProfilesViewModel : MyReactiveObject
         {
             return;
         }
-        if (indexId == _config.IndexId)
+        if (indexId == _config.IndexId && !PsiphonHandler.IsAlone(_config))
         {
             return;
         }
@@ -608,6 +608,7 @@ public partial class ProfilesViewModel : MyReactiveObject
             return;
         }
 
+        PsiphonHandler.LeaveAlone(_config);
         if (await ConfigTextHandler.SetDefaultServerIndex(indexId) == 0)
         {
             await RefreshServers();

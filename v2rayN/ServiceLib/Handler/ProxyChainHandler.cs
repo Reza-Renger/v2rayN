@@ -10,13 +10,21 @@ public static class ProxyChainHandler
 
     public static bool IsEnabled(Config? config)
     {
-        return config?.ChainItem?.Enabled == true;
+        // Psiphon takes the place of the entry server while it is on.
+        return PsiphonHandler.IsEnabled(config)
+            ? PsiphonHandler.IsChained(config)
+            : config?.ChainItem?.Enabled == true;
+    }
+
+    public static string GetEntryId(Config? config)
+    {
+        return PsiphonHandler.IsChained(config) ? PsiphonHandler.ServerId : config?.ChainItem?.EntryId ?? string.Empty;
     }
 
     /// <returns>The chain that ends at <paramref name="exit"/>, or the reason why there is none</returns>
     public static async Task<(ProfileItem? Node, string? Error)> ResolveAsync(Config config, ProfileItem exit)
     {
-        var entry = await ConfigDbQuery.GetProfileItem(config.ChainItem?.EntryId ?? string.Empty);
+        var entry = await ConfigDbQuery.GetProfileItem(GetEntryId(config));
         return Build(entry, exit, AppManager.Instance.GetCoreType(exit, exit.ConfigType));
     }
 
@@ -33,6 +41,10 @@ public static class ProxyChainHandler
         if (entry.ConfigType == EConfigType.Custom || exit.ConfigType == EConfigType.Custom)
         {
             return (null, ResUI.GbChainUnsupported);
+        }
+        if (entry.IndexId == PsiphonHandler.ServerId && PsiphonHandler.NeedsUdp(exit))
+        {
+            return (null, string.Format(ResUI.GbPsiphonNeedsTcp, exit.Remarks));
         }
 
         // One core has to speak both protocols.

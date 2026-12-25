@@ -43,7 +43,7 @@ public class CoreConfigContextBuilder
             AppConfig = config,
             FullConfigTemplate = await ConfigDbQuery.GetFullConfigTemplateItem(coreType),
             IsTunEnabled = config.TunModeItem.EnableTun,
-            SimpleDnsItem = config.SimpleDNSItem,
+            SimpleDnsItem = node.IndexId == PsiphonHandler.ServerId ? PsiphonHandler.UseTcpDns(config.SimpleDNSItem) : config.SimpleDNSItem,
             ProtectDomainList = [],
             RawDnsItem = await ConfigDbQuery.GetDNSItem(coreType),
             RoutingItem = await ConfigDbHandler.GetDefaultRouting(),
@@ -51,7 +51,9 @@ public class CoreConfigContextBuilder
             IsMacOS = Utils.IsMacOS(),
             IsLinux = Utils.IsLinux(),
             HasGlobalIPv6Address = Utils.HasGlobalIPv6Address(),
-            ProtectCoreTypeList = config.TunModeItem.EnableTun ? [ECoreType.Xray, ECoreType.sing_box] : []
+            ProtectCoreTypeList = !config.TunModeItem.EnableTun ? []
+                : PsiphonHandler.IsEnabled(config) ? [ECoreType.Xray, ECoreType.sing_box, ECoreType.psiphon]
+                : [ECoreType.Xray, ECoreType.sing_box]
         };
         var validatorResult = NodeValidatorResult.Empty();
         var (actNode, nodeValidatorResult) = await ResolveNodeAsync(context, node);
@@ -137,6 +139,15 @@ public class CoreConfigContextBuilder
             validatorResult.Warnings.Add(string.Format(ResUI.MsgInvalidProperty, ResUI.TbSettingsSendThrough));
             var appConfig = JsonUtils.DeepCopy(context.AppConfig);
             appConfig.CoreBasicItem.SendThrough = string.Empty;
+            context = context with { AppConfig = appConfig };
+        }
+        if (context.AllProxiesMap.ContainsKey(PsiphonHandler.ServerId)
+            && (context.AppConfig.CoreBasicItem.SendThrough.IsNotEmpty() || context.AppConfig.CoreBasicItem.BindInterface.IsNotEmpty()))
+        {
+            // The local port of Psiphon cannot be reached from a network card.
+            var appConfig = JsonUtils.DeepCopy(context.AppConfig);
+            appConfig.CoreBasicItem.SendThrough = string.Empty;
+            appConfig.CoreBasicItem.BindInterface = string.Empty;
             context = context with { AppConfig = appConfig };
         }
         var bindInterface = context.AppConfig.CoreBasicItem.BindInterface?.TrimEx();

@@ -251,6 +251,8 @@ public partial class MainWindowViewModel : MyReactiveObject
             .Skip(1)
             .SubscribeAsync(async enabled => await SetKillSwitchAsync(enabled));
 
+        CoreManager.Instance.IsSuperseded = () => Volatile.Read(ref _reloadPending) == 1;
+
         ReloadCmd = ReactiveCommand.CreateFromTask(async () =>
         {
             await ConnectAsync();
@@ -829,6 +831,13 @@ public partial class MainWindowViewModel : MyReactiveObject
     public async Task DisconnectAsync()
     {
         CoreManager.Instance.UserStopped = true;
+        if (PsiphonHandler.IsEnabled(_config))
+        {
+            // The next connection uses the own server again.
+            _config.PsiphonItem!.Enabled = false;
+            await ConfigTextHandler.SaveConfig();
+            await StatusBarViewModel.RefreshServersBiz();
+        }
         await _reloadSemaphore.WaitAsync();
         try
         {
@@ -987,6 +996,7 @@ public partial class MainWindowViewModel : MyReactiveObject
 
     public async Task SwitchServerAsync(string indexId)
     {
+        PsiphonHandler.LeaveAlone(_config);
         if (await ConfigTextHandler.SetDefaultServerIndex(indexId) != 0)
         {
             return;
@@ -1168,7 +1178,7 @@ public partial class MainWindowViewModel : MyReactiveObject
     {
         try
         {
-            var entry = useChain ? await ConfigDbQuery.GetProfileItem(_config.ChainItem?.EntryId ?? string.Empty) : null;
+            var entry = useChain ? await ConfigDbQuery.GetProfileItem(ProxyChainHandler.GetEntryId(_config)) : null;
             var messages = new List<string>();
             if (entry is null)
             {
@@ -1206,7 +1216,9 @@ public partial class MainWindowViewModel : MyReactiveObject
                 messages.Add(string.Format(ResUI.GbOtherVpn, vpn));
             }
             // The user may have moved on while the servers were tested.
-            if (!IsConnectionActive() || _config.IndexId != exit.IndexId || ProxyChainHandler.IsEnabled(_config) != useChain)
+            if (!IsConnectionActive()
+                || (PsiphonHandler.IsAlone(_config) ? PsiphonHandler.ServerId : _config.IndexId) != exit.IndexId
+                || ProxyChainHandler.IsEnabled(_config) != useChain)
             {
                 return;
             }

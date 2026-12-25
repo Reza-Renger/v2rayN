@@ -297,7 +297,7 @@ public partial class StatusBarViewModel : MyReactiveObject
         {
             RunningServerDisplay = running.GetSummary();
             RunningServerName = running.Remarks;
-            RunningServerType = running.ConfigType.ToString();
+            RunningServerType = running.IndexId == PsiphonHandler.ServerId ? running.Remarks : running.ConfigType.ToString();
             RunningServerToolTipText = GetRunningServerToolTipText(RunningServerDisplay);
         }
         else
@@ -328,11 +328,12 @@ public partial class StatusBarViewModel : MyReactiveObject
         var msg = string.Format(ResUI.TestMeOutput, result.Time, result.Ip);
 
         var ip = result.GetValidIp();
-        if (ip.IsNotEmpty())
+        var isOwnServer = item.IndexId != PsiphonHandler.ServerId;
+        if (ip.IsNotEmpty() && isOwnServer)
         {
             ProfileExManager.Instance.SetTestIpInfo(item.IndexId, ip);
         }
-        if (result.Time > 0 && !ProxyChainHandler.IsEnabled(_config))
+        if (result.Time > 0 && isOwnServer && !ProxyChainHandler.IsEnabled(_config))
         {
             ProfileExManager.Instance.SetTestDelay(item.IndexId, result.Time);
         }

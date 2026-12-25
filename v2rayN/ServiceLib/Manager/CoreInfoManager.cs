@@ -258,6 +258,14 @@ public sealed class CoreInfoManager
 
                 new CoreInfo
                 {
+                    CoreType = ECoreType.psiphon,
+                    CoreExes = ["psiphon-tunnel-core"],
+                    Arguments = "-config {0}",
+                    Url = GetCoreUrl(ECoreType.psiphon)
+                },
+
+                new CoreInfo
+                {
                     CoreType = ECoreType.juicity,
                     CoreExes = ["juicity-client", "juicity"],
                     Arguments = "run -c {0}",

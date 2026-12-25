@@ -302,6 +302,16 @@ public partial class CoreConfigSingboxService
             }
             else
             {
+                if (finalOutboundTag == Global.ProxyTag && context.Node.IndexId == PsiphonHandler.ServerId)
+                {
+                    // Psiphon has no UDP; a clear refusal makes browsers use TCP at once.
+                    _coreConfig.route.rules.Add(new()
+                    {
+                        network = ["udp"],
+                        action = "reject",
+                        no_drop = true,
+                    });
+                }
                 _coreConfig.route.final = GenRoutingUserRuleOutbound(finalOutboundTag);
             }
         }
