@@ -3,7 +3,11 @@ namespace ServiceLib.Services;
 /// <summary>
 /// One run of the official Psiphon console client (psiphon-tunnel-core).
 /// </summary>
-public sealed class PsiphonService(string? region, Func<bool, string, Task>? updateFunc) : IDisposable
+/// <param name="region">Two-letter country of the exit; empty for the fastest one</param>
+/// <param name="updateFunc">Receives the log lines</param>
+/// <param name="name">Name of the settings file and the data folder; two runs cannot share them</param>
+/// <param name="upstreamPort">Local SOCKS port of another run, through which this one reaches its servers</param>
+public sealed class PsiphonService(string? region, Func<bool, string, Task>? updateFunc, string name = "psiphon", int? upstreamPort = null) : IDisposable
 {
     // The public values of the open source client; they are not secrets and need no contract.
     private const string PublicId = "FFFFFFFFFFFFFFFF";
@@ -13,6 +17,7 @@ public sealed class PsiphonService(string? region, Func<bool, string, Task>? upd
     private static readonly string[] _hiddenNotices = ["Homepage", "BytesTransferred", "AvailableEgressRegions"];
     private ProcessService? _process;
     private volatile bool _connected;
+    private readonly CancellationTokenSource _keepAlive = new();
 
     public string Region { get; } = region ?? string.Empty;
 
@@ -48,9 +53,9 @@ public sealed class PsiphonService(string? region, Func<bool, string, Task>? upd
         }
         try
         {
-            var folder = Directory.CreateDirectory(Utils.GetBinConfigPath("psiphon")).FullName;
-            var configPath = Utils.GetBinConfigPath("psiphon.json");
-            await File.WriteAllTextAsync(configPath, CreateConfig(Region, port, folder));
+            var folder = Directory.CreateDirectory(Utils.GetBinConfigPath(name)).FullName;
+            var configPath = Utils.GetBinConfigPath($"{name}.json");
+            await File.WriteAllTextAsync(configPath, CreateConfig(Region, port, folder, upstreamPort));
             _process = new ProcessService(
                 fileName: fileName,
                 arguments: $"-config {configPath.AppendQuotes()}",
@@ -61,6 +66,10 @@ public sealed class PsiphonService(string? region, Func<bool, string, Task>? upd
                 updateFunc: OnOutputAsync);
             await _process.StartAsync();
             onStarted(_process.Handle);
+            if (upstreamPort is not null)
+            {
+                _ = KeepAliveAsync(port, _keepAlive.Token);
+            }
             return null;
         }
         catch (Exception ex)
@@ -70,9 +79,9 @@ public sealed class PsiphonService(string? region, Func<bool, string, Task>? upd
         }
     }
 
-    public static string CreateConfig(string region, int port, string folder)
+    public static string CreateConfig(string region, int port, string folder, int? upstreamPort = null)
     {
-        return JsonUtils.Serialize(new Dictionary<string, object>
+        var config = new Dictionary<string, object>
         {
             ["PropagationChannelId"] = PublicId,
             ["SponsorId"] = PublicId,
@@ -87,7 +96,51 @@ public sealed class PsiphonService(string? region, Func<bool, string, Task>? upd
             // Goes on trying; the app decides when to give up.
             ["EstablishTunnelTimeoutSeconds"] = 0,
             ["EmitDiagnosticNotices"] = false,
-        });
+        };
+        if (upstreamPort is not null)
+        {
+            config["UpstreamProxyURL"] = $"socks5://{Global.Loopback}:{upstreamPort}";
+        }
+        return JsonUtils.Serialize(config);
+    }
+
+    /// <summary>
+    /// The outer tunnel closes a connection that is silent for about half a minute, and the inner tunnel is one
+    /// connection to it. A tiny request now and then keeps it open.
+    /// </summary>
+    private async Task KeepAliveAsync(int port, CancellationToken token)
+    {
+        using var client = new HttpClient(new SocketsHttpHandler
+        {
+            Proxy = new WebProxy($"socks5://{Global.Loopback}:{port}"),
+            UseProxy = true,
+        })
+        {
+            Timeout = TimeSpan.FromSeconds(8),
+        };
+        try
+        {
+            while (true)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(10), token);
+                if (!IsConnected)
+                {
+                    continue;
+                }
+                try
+                {
+                    using var response = await client.GetAsync("http://cp.cloudflare.com/generate_204", token);
+                }
+                catch (Exception) when (!token.IsCancellationRequested)
+                {
+                    // Psiphon notices a lost tunnel and repairs it.
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Stopped
+        }
     }
 
     /// <summary>
@@ -110,6 +163,7 @@ public sealed class PsiphonService(string? region, Func<bool, string, Task>? upd
     public async Task StopAsync()
     {
         _connected = false;
+        _keepAlive.Cancel();
         if (_process is null)
         {
             return;
@@ -126,6 +180,7 @@ public sealed class PsiphonService(string? region, Func<bool, string, Task>? upd
 
     public void Dispose()
     {
+        _keepAlive.Dispose();
         _process?.Dispose();
     }
 

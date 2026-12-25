@@ -85,5 +85,10 @@ public class PsiphonHandlerTests
         await config["EgressRegion"]!.GetValue<string>().Should().BeEqualTo("DE");
         await config["LocalSocksProxyPort"]!.GetValue<int>().Should().BeEqualTo(1234);
         await config["RemoteServerListSignaturePublicKey"]!.GetValue<string>().EndsWith("AQM=").Should().BeTrue();
+        await (config["UpstreamProxyURL"] is null).Should().BeTrue();
+
+        // A country that is reached through another Psiphon server
+        var relay = JsonNode.Parse(PsiphonService.CreateConfig("DE", 1234, "data", 4321))!;
+        await relay["UpstreamProxyURL"]!.GetValue<string>().Should().BeEqualTo("socks5://127.0.0.1:4321");
     }
 }

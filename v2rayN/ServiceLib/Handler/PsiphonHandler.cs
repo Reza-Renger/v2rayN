@@ -27,13 +27,18 @@ public static class PsiphonHandler
             {
                 if (_port == 0)
                 {
-                    using var listener = new TcpListener(IPAddress.Loopback, 0);
-                    listener.Start();
-                    _port = ((IPEndPoint)listener.LocalEndpoint).Port;
+                    _port = FindFreePort();
                 }
                 return _port;
             }
         }
+    }
+
+    public static int FindFreePort()
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        return ((IPEndPoint)listener.LocalEndpoint).Port;
     }
 
     /// <summary>Another program took the port; the next attempt uses a new one.</summary>

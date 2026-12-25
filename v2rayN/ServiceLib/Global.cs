@@ -111,6 +111,8 @@ public class Global
     public static readonly TimeSpan PingTimeout = TimeSpan.FromSeconds(10);
     public static readonly TimeSpan CoreStartTimeout = TimeSpan.FromSeconds(15);
     public static readonly TimeSpan PsiphonStartTimeout = TimeSpan.FromSeconds(90);
+    /// <summary>How long a chosen country may take before it is reached through another Psiphon server.</summary>
+    public static readonly TimeSpan PsiphonDirectTimeout = TimeSpan.FromSeconds(15);
 
     // More handshakes at once make working servers look dead.
     public const int PingConcurrency = 30;

@@ -15,6 +15,10 @@ public class CoreManager
     private ProcessService? _processService;
     private ProcessService? _processPreService;
     private PsiphonService? _psiphon;
+    /// <summary>The Psiphon run that carries <see cref="_psiphon"/> to a country that is blocked on this network.</summary>
+    private PsiphonService? _psiphonEntry;
+    /// <summary>Countries that could not be reached directly since the app was started.</summary>
+    private readonly HashSet<string> _blockedPsiphonRegions = [];
     private volatile bool _needsPsiphon;
     private bool _linuxSudo = false;
     private readonly SemaphoreSlim _coreGate = new(1, 1);
@@ -37,7 +41,7 @@ public class CoreManager
     /// True when every process that the connection needs is alive, including a separate TUN core.
     /// </summary>
     public bool IsRunning => IsAlive(_processService) && (!_needsPreService || IsAlive(_processPreService))
-        && (!_needsPsiphon || _psiphon is { IsRunning: true });
+        && (!_needsPsiphon || IsPsiphonRunning);
 
     /// <summary>
     /// True when the running connection was started with a TUN adapter.
@@ -68,6 +72,11 @@ public class CoreManager
     public bool IsPsiphonConnected => _psiphon is { IsConnected: true };
 
     public string? PsiphonRegion => _psiphon?.ServerRegion;
+
+    /// <summary>The country in between, when the chosen one is reached through another Psiphon server.</summary>
+    public string? PsiphonEntryRegion => _psiphonEntry?.ServerRegion;
+
+    private bool IsPsiphonRunning => _psiphon is { IsRunning: true } && _psiphonEntry is null or { IsRunning: true };
 
     /// <summary>
     /// Tells a start that takes long that a newer one is waiting.
@@ -166,8 +175,8 @@ public class CoreManager
         await UpdateFunc(false, string.Format(ResUI.StartService, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")));
         var needsPsiphon = mainContext.AllProxiesMap.ContainsKey(PsiphonHandler.ServerId);
         // A tunnel that may have been opened through the old TUN adapter ends with it.
-        var keepPsiphon = needsPsiphon && !_tunStarted && _psiphon is { IsRunning: true }
-            && _psiphon.Region == (_config.PsiphonItem?.Region ?? string.Empty);
+        var keepPsiphon = needsPsiphon && !_tunStarted && IsPsiphonRunning
+            && _psiphon?.Region == (_config.PsiphonItem?.Region ?? string.Empty);
         await StopProcesses(keepPsiphon);
         await Task.Delay(100);
 
@@ -235,7 +244,12 @@ public class CoreManager
                 LastError = string.Format(ResUI.GbPortBusy, port);
                 return false;
             }
-            _psiphon = new PsiphonService(_config.PsiphonItem?.Region, _updateFunc);
+            var region = _config.PsiphonItem?.Region ?? string.Empty;
+            if (region.IsNotEmpty())
+            {
+                return await StartPsiphonRegionAsync(region, port);
+            }
+            _psiphon = new PsiphonService(region, _updateFunc);
             LastError = await _psiphon.StartAsync(port, AddProcessJob);
             if (LastError is not null)
             {
@@ -249,6 +263,81 @@ public class CoreManager
         LastError = await DescribeExitAsync(_psiphon.Process)
             ?? string.Format(ResUI.GbPsiphonTimeout, Global.PsiphonStartTimeout.TotalSeconds);
         return false;
+    }
+
+    /// <summary>
+    /// Many networks block the servers of most countries. When the chosen country does not answer directly,
+    /// it is reached through whichever Psiphon server does. That one is started at the same time, so that
+    /// the direct attempt costs little.
+    /// </summary>
+    private async Task<bool> StartPsiphonRegionAsync(string region, int port)
+    {
+        var started = DateTime.UtcNow;
+        var entryPort = PsiphonHandler.FindFreePort();
+        _psiphonEntry = new PsiphonService(string.Empty, _updateFunc, "psiphon-entry");
+        LastError = await _psiphonEntry.StartAsync(entryPort, AddProcessJob);
+        if (LastError is not null)
+        {
+            return false;
+        }
+
+        if (!_blockedPsiphonRegions.Contains(region))
+        {
+            _psiphon = new PsiphonService(region, _updateFunc);
+            LastError = await _psiphon.StartAsync(port, AddProcessJob);
+            if (LastError is not null)
+            {
+                return false;
+            }
+            var isConnected = await _psiphon.WaitAsync(Global.PsiphonDirectTimeout, () => ShouldGiveUp);
+            if (isConnected)
+            {
+                var unused = _psiphonEntry;
+                _psiphonEntry = null;
+                await StopPsiphonAsync(unused);
+                return true;
+            }
+            if (ShouldGiveUp)
+            {
+                return false;
+            }
+            await StopPsiphonAsync(_psiphon);
+            _psiphon = null;
+        }
+
+        if (!await _psiphonEntry.WaitAsync(Global.PsiphonStartTimeout, () => ShouldGiveUp))
+        {
+            LastError = await DescribeExitAsync(_psiphonEntry.Process) ?? DescribePsiphonTimeout(started);
+            return false;
+        }
+        // Only now is it known that the network lets Psiphon through and the country is the problem.
+        _blockedPsiphonRegions.Add(region);
+        await UpdateFunc(false, string.Format(ResUI.GbPsiphonRelay, PsiphonHandler.GetRegionName(region)));
+        _psiphon = new PsiphonService(region, _updateFunc, upstreamPort: entryPort);
+        LastError = await _psiphon.StartAsync(port, AddProcessJob);
+        if (LastError is not null)
+        {
+            return false;
+        }
+        if (await _psiphon.WaitAsync(Global.PsiphonStartTimeout, () => ShouldGiveUp || _psiphonEntry is not { IsRunning: true }))
+        {
+            return true;
+        }
+        LastError = await DescribeExitAsync(_psiphon.Process)
+            ?? await DescribeExitAsync(_psiphonEntry.Process)
+            ?? DescribePsiphonTimeout(started);
+        return false;
+    }
+
+    private static string DescribePsiphonTimeout(DateTime started)
+    {
+        return string.Format(ResUI.GbPsiphonTimeout, (int)(DateTime.UtcNow - started).TotalSeconds);
+    }
+
+    private static async Task StopPsiphonAsync(PsiphonService psiphon)
+    {
+        await psiphon.StopAsync();
+        psiphon.Dispose();
     }
 
     private async Task FailAsync(string reason)
@@ -429,11 +518,21 @@ public class CoreManager
         await StopProcess(main);
 
         _needsPsiphon = false;
-        if (!keepPsiphon && _psiphon is { } psiphon)
+        if (keepPsiphon)
         {
-            _psiphon = null;
-            await psiphon.StopAsync();
-            psiphon.Dispose();
+            return;
+        }
+        var exit = _psiphon;
+        var entry = _psiphonEntry;
+        _psiphon = null;
+        _psiphonEntry = null;
+        if (exit is not null)
+        {
+            await StopPsiphonAsync(exit);
+        }
+        if (entry is not null)
+        {
+            await StopPsiphonAsync(entry);
         }
     }
 
@@ -579,7 +678,8 @@ public class CoreManager
     {
         return await DescribeExitAsync(_processService)
             ?? await DescribeExitAsync(_processPreService)
-            ?? await DescribeExitAsync(_psiphon?.Process);
+            ?? await DescribeExitAsync(_psiphon?.Process)
+            ?? await DescribeExitAsync(_psiphonEntry?.Process);
     }
 
     private static async Task<string?> DescribeExitAsync(ProcessService? process)

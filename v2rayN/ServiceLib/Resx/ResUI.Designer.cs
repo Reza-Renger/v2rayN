@@ -7723,6 +7723,24 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} is blocked on this network. It is now reached through another Psiphon server, which is slower..
+        /// </summary>
+        public static string GbPsiphonRelay {
+            get {
+                return ResourceManager.GetString("GbPsiphonRelay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to through {0}.
+        /// </summary>
+        public static string GbPsiphonThrough {
+            get {
+                return ResourceManager.GetString("GbPsiphonThrough", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Psiphon did not connect within {0} seconds. Try again or choose another country..
         /// </summary>
         public static string GbPsiphonTimeout {

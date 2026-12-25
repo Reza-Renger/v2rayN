@@ -547,6 +547,10 @@ public partial class HomeViewModel : MyReactiveObject
             PsiphonText = region.IsNullOrEmpty()
                 ? ResUI.GbPsiphonConnected
                 : $"{ResUI.GbPsiphonConnected} · {PsiphonHandler.GetRegionName(region)}";
+            if (CoreManager.Instance.PsiphonEntryRegion is { Length: > 0 } entry)
+            {
+                PsiphonText = $"{PsiphonText} ({string.Format(ResUI.GbPsiphonThrough, PsiphonHandler.GetRegionName(entry))})";
+            }
         }
     }
 

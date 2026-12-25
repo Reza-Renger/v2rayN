@@ -2673,6 +2673,12 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbPsiphonWithServerDesc" xml:space="preserve">
     <value>سایفون مرحله اول است و سرور انتخاب‌شده مرحله دوم. سایت‌ها آدرس سرور شما را می‌بینند.</value>
   </data>
+  <data name="GbPsiphonRelay" xml:space="preserve">
+    <value>{0} روی این شبکه بسته است. حالا از داخل یک سرور دیگر سایفون به آن وصل می‌شود که کندتر است.</value>
+  </data>
+  <data name="GbPsiphonThrough" xml:space="preserve">
+    <value>از مسیر {0}</value>
+  </data>
   <data name="GbPsiphonTimeout" xml:space="preserve">
     <value>سایفون در {0} ثانیه وصل نشد. دوباره امتحان کنید یا کشور دیگری انتخاب کنید.</value>
   </data>

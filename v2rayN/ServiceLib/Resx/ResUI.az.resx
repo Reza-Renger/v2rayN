@@ -2673,6 +2673,12 @@ Təyin edildikdə sertifikat sabitlənəcək və "Təhlükəsiz olmayan əlaqəy
   <data name="GbPsiphonWithServerDesc" xml:space="preserve">
     <value>Psiphon birinci, seçilmiş server ikinci mərhələdir. Saytlar serverinizin ünvanını görür.</value>
   </data>
+  <data name="GbPsiphonRelay" xml:space="preserve">
+    <value>{0} bu şəbəkədə bloklanıb. İndi ona başqa Psiphon serveri üzərindən qoşulur, bu daha yavaşdır.</value>
+  </data>
+  <data name="GbPsiphonThrough" xml:space="preserve">
+    <value>{0} üzərindən</value>
+  </data>
   <data name="GbPsiphonTimeout" xml:space="preserve">
     <value>Psiphon {0} saniyə ərzində qoşulmadı. Yenidən cəhd edin və ya başqa ölkə seçin.</value>
   </data>
