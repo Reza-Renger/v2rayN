@@ -144,7 +144,7 @@ public partial class CoreConfigSingboxService
         var coreConfigOutboundsNode = coreConfigNode?["outbounds"] as JsonArray ?? [];
         foreach (var outbound in coreConfigOutboundsNode)
         {
-            if (outbound["type"]?.ToString()?.ToLower() is "direct" or "block")
+            if (outbound["type"]?.ToString()?.ToLowerInvariant() is "direct" or "block")
             {
                 if (fullConfigTemplate.AddProxyOnly == true)
                 {

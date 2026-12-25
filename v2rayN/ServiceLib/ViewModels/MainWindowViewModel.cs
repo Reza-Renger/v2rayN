@@ -88,6 +88,8 @@ public partial class MainWindowViewModel : MyReactiveObject
 
     [Reactive] public partial bool BlNewUpdate { get; set; }
 
+    [Reactive] public partial bool KillSwitchEnabled { get; set; }
+
     [Reactive] public partial EGirdOrientation MainGirdOrientation { get; set; }
 
     #endregion Menu
@@ -98,6 +100,7 @@ public partial class MainWindowViewModel : MyReactiveObject
     {
         _config = ConfigTextHandler.Config;
         BlIsWindows = Utils.IsWindows();
+        KillSwitchEnabled = KillSwitchHandler.IsEnabled(_config);
         MainGirdOrientation = _config.UiItem.MainGirdOrientation;
         SubscriptionWorkflowViewModel = new SubscriptionWorkflowViewModel(ProfilesViewModel);
         HomeViewModel = new HomeViewModel(this);
@@ -243,6 +246,10 @@ public partial class MainWindowViewModel : MyReactiveObject
         {
             await OpenTheFileLocation();
         });
+
+        this.WhenAnyValue(x => x.KillSwitchEnabled)
+            .Skip(1)
+            .SubscribeAsync(async enabled => await SetKillSwitchAsync(enabled));
 
         ReloadCmd = ReactiveCommand.CreateFromTask(async () =>
         {
@@ -804,6 +811,7 @@ public partial class MainWindowViewModel : MyReactiveObject
 
     private int _reloadPending;
     private int _attempt;
+    private int _retrying;
     private readonly SemaphoreSlim _reloadSemaphore = new(1, 1);
 
     private bool IsConnectionActive()
@@ -858,8 +866,10 @@ public partial class MainWindowViewModel : MyReactiveObject
             await Task.Run(StopConnectionAsync);
             if (crashed)
             {
-                NoticeManager.Instance.SendMessageAndEnqueue($"{ResUI.GbConnectionLost} {reason}".Trim());
+                var message = KillSwitchHandler.IsHolding(_config) ? ResUI.GbKillSwitchHolding : ResUI.GbConnectionLost;
+                NoticeManager.Instance.SendMessageAndEnqueue($"{message} {reason}".Trim());
             }
+            RetryWhileBlocked();
         }
         catch (Exception ex)
         {
@@ -872,10 +882,99 @@ public partial class MainWindowViewModel : MyReactiveObject
         await RunPendingReloadAsync();
     }
 
-    private async Task StopConnectionAsync()
+    private Task StopConnectionAsync()
     {
-        await SysProxyHandler.UpdateSysProxy(_config, true);
+        return CloseConnectionAsync(KillSwitchHandler.IsEnabled(_config) && !CoreManager.Instance.UserStopped);
+    }
+
+    /// <param name="hold">The kill switch stays closed, because the user still wants a connection.</param>
+    private async Task CloseConnectionAsync(bool hold)
+    {
+        await SysProxyHandler.UpdateSysProxy(_config, !hold);
         await CoreManager.Instance.CoreStop();
+        if (!hold)
+        {
+            KillSwitchHandler.Release();
+        }
+    }
+
+    private async Task SetKillSwitchAsync(bool enabled)
+    {
+        try
+        {
+            if (KillSwitchHandler.IsEnabled(_config) == enabled)
+            {
+                return;
+            }
+            var wasHolding = KillSwitchHandler.IsHolding(_config);
+            (_config.KillSwitchItem ??= new()).Enabled = enabled;
+            await ConfigTextHandler.SaveConfig();
+            if (wasHolding)
+            {
+                // Turned off to get the internet back
+                await DisconnectAsync();
+                return;
+            }
+            if (!enabled)
+            {
+                KillSwitchHandler.Release();
+            }
+            else if (CoreManager.Instance.IsTunActive || (_reloadSemaphore.CurrentCount == 0 && !CoreManager.Instance.UserStopped))
+            {
+                await Task.Run(() =>
+                {
+                    KillSwitchHandler.BeginAttempt(_config);
+                    KillSwitchHandler.AllowTunnel();
+                });
+            }
+            if (CoreManager.Instance.IsRunning)
+            {
+                // The PAC script differs with and without the kill switch.
+                await SysProxyHandler.UpdateSysProxy(_config, CoreManager.Instance.UserStopped);
+            }
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog("MainWindowViewModel", ex);
+        }
+    }
+
+    /// <summary>
+    /// Nobody can use the internet while the kill switch holds it, so the connection is tried again by itself.
+    /// </summary>
+    private void RetryWhileBlocked()
+    {
+        if (!KillSwitchHandler.IsHolding(_config) || Interlocked.Exchange(ref _retrying, 1) == 1)
+        {
+            return;
+        }
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                var seconds = 5;
+                while (KillSwitchHandler.IsHolding(_config))
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(seconds));
+                    seconds = Math.Min(seconds * 2, 60);
+                    // An attempt that is already running must not be repeated right after it worked.
+                    if (KillSwitchHandler.IsHolding(_config) && _reloadSemaphore.CurrentCount > 0)
+                    {
+                        await Reload();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Logging.SaveLog("MainWindowViewModel", ex);
+            }
+            finally
+            {
+                Volatile.Write(ref _retrying, 0);
+            }
+            // The connection may have been lost again just before the flag was cleared.
+            RetryWhileBlocked();
+        });
     }
 
     private async Task RunPendingReloadAsync()
@@ -932,6 +1031,7 @@ public partial class MainWindowViewModel : MyReactiveObject
 
     private async Task ReloadOnceAsync()
     {
+        KillSwitchHandler.OpenDns();
         try
         {
             SetReloadEnabled(false);
@@ -948,9 +1048,13 @@ public partial class MainWindowViewModel : MyReactiveObject
             if (profileItem == null)
             {
                 NoticeManager.Instance.Enqueue(ResUI.CheckServerSettings);
+                // The last server was deleted: its connection must not go on without a name.
+                await Task.Run(() => CloseConnectionAsync(false));
+                HomeViewModel.SetState(EConnectionState.Disconnected);
                 return;
             }
             HomeViewModel.SetState(EConnectionState.Connecting);
+            await Task.Run(() => KillSwitchHandler.BeginAttempt(_config));
             var node = profileItem;
             var useChain = ProxyChainHandler.IsEnabled(_config);
             if (useChain)
@@ -1050,6 +1154,10 @@ public partial class MainWindowViewModel : MyReactiveObject
                 await Task.Run(StopConnectionAsync);
             }
             SyncConnectionState();
+        }
+        finally
+        {
+            KillSwitchHandler.CloseDns();
         }
     }
 
@@ -1152,6 +1260,7 @@ public partial class MainWindowViewModel : MyReactiveObject
         HomeViewModel.SetState(CoreManager.Instance.IsRunning
             ? EConnectionState.Connected
             : CoreManager.Instance.UserStopped ? EConnectionState.Disconnected : EConnectionState.Failed);
+        RetryWhileBlocked();
     }
 
     private void ReloadResult(bool showClashUI)

@@ -346,8 +346,38 @@ jobs:
           if ($after.ProxyEnable -ne 0) { throw 'The system proxy was left on after the app was killed' }
           if (Get-Process gorbeNG -ErrorAction SilentlyContinue) { throw 'A gorbeNG process is still running' }
 
+          # Kill switch with the system proxy: when the core dies the proxy stays on, so nothing goes around
+          # the VPN, and the app connects again by itself. After a kill of the app the proxy is gone.
+          $file = 'smoke/guiConfigs/guiNConfig.json'
+          $config = Get-Content $file -Raw | ConvertFrom-Json
+          $config | Add-Member -NotePropertyName KillSwitchItem -NotePropertyValue ([pscustomobject]@{ Enabled = $true }) -Force
+          $config | ConvertTo-Json -Depth 32 | Set-Content $file
+          $app = Start-Process smoke/gorbeNG.exe -WorkingDirectory smoke -PassThru
+          function Wait-Core([int]$not = 0) {
+            foreach ($i in 1..60) {
+              $listener = Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue |
+                Where-Object OwningProcess -ne $not | Select-Object -First 1
+              if ($listener) { return [int]$listener.OwningProcess }
+              Start-Sleep -Seconds 1
+            }
+            throw 'UI test, kill switch: no core listens on the local port'
+          }
+          $core = Wait-Core
+          Start-Sleep -Seconds 5
+          if ((Get-ItemProperty $key).ProxyEnable -ne 1) { throw 'UI test, kill switch: the proxy was not set' }
+          Stop-Process -Id $core -Force
+          foreach ($i in 1..12) {
+            Start-Sleep -Milliseconds 250
+            if ((Get-ItemProperty $key).ProxyEnable -ne 1) { throw 'UI test, kill switch: the proxy was cleared when the core died' }
+          }
+          $again = Wait-Core $core
+          Write-Host "Kill switch: the proxy stayed on and core $again replaced $core"
+          Stop-Process -Id $app.Id -Force
+          Start-Sleep -Seconds 8
+          if ((Get-ItemProperty $key).ProxyEnable -ne 0) { throw 'UI test, kill switch: the proxy was left on after the app was killed' }
+
           # The other themes, one of them in Persian to show the right-to-left layout.
-          foreach ($look in @(@('Dark', 'en'), @('Amoled', 'fa'))) {
+          foreach ($look in @(@('Dark', 'en'), @('Amoled', 'fa'), @('Light', 'az'))) {
             $theme, $language = $look
             try {
               $file = 'smoke/guiConfigs/guiNConfig.json'

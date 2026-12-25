@@ -2395,7 +2395,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>TUN did not start. Removing the old adapter and trying once more.</value>
   </data>
   <data name="GbTunFailed" xml:space="preserve">
-    <value>TUN mode could not start. Your normal network is unchanged; see Logs for details.</value>
+    <value>TUN mode could not start. See Logs for details.</value>
   </data>
   <data name="GbConnectionLost" xml:space="preserve">
     <value>The core stopped unexpectedly. The system proxy and TUN were switched off.</value>
@@ -2533,7 +2533,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>TUN and system proxy</value>
   </data>
   <data name="GbSetProxyDesc" xml:space="preserve">
-    <value>Connection mode, PAC, exceptions and adapter options</value>
+    <value>Connection mode, kill switch, PAC, exceptions and adapter options</value>
   </data>
   <data name="GbTunOptions" xml:space="preserve">
     <value>TUN options</value>
@@ -2627,5 +2627,23 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="GbSubIntervalHint" xml:space="preserve">
     <value>0 turns automatic updates off</value>
+  </data>
+  <data name="GbKillSwitch" xml:space="preserve">
+    <value>Kill switch</value>
+  </data>
+  <data name="GbKillSwitchDesc" xml:space="preserve">
+    <value>No traffic goes around the VPN while it reconnects or fails. In TUN mode everything is blocked except your local network; with the system proxy, the programs that use the proxy. If gorbeNG itself closes, the internet opens again.</value>
+  </data>
+  <data name="GbKillSwitchHolding" xml:space="preserve">
+    <value>The connection was lost. The kill switch holds the traffic until it is back.</value>
+  </data>
+  <data name="GbKillSwitchFailed" xml:space="preserve">
+    <value>The kill switch could not be turned on in Windows, so traffic is not protected:</value>
+  </data>
+  <data name="GbBlocked" xml:space="preserve">
+    <value>Internet is blocked</value>
+  </data>
+  <data name="GbAllowInternet" xml:space="preserve">
+    <value>Allow internet without VPN</value>
   </data>
 </root>

@@ -410,7 +410,7 @@ public partial class StatusBarViewModel : MyReactiveObject
 
             // When TUN changes the core restarts, and the proxy is set again only after it runs.
             await SysProxyHandler.UpdateSysProxy(_config,
-                tunChanged || CoreManager.Instance.UserStopped || !CoreManager.Instance.IsRunning,
+                tunChanged || !WantsProxy(),
                 mode == EConnectionMode.LocalOnly);
             if (tunChanged || typeChanged)
             {
@@ -471,6 +471,15 @@ public partial class StatusBarViewModel : MyReactiveObject
         NoticeManager.Instance.SendMessageAndEnqueue(ResUI.GbTunFallback);
     }
 
+    /// <summary>
+    /// Without a core only the kill switch has a reason to leave the proxy on.
+    /// </summary>
+    private bool WantsProxy()
+    {
+        return !CoreManager.Instance.UserStopped
+            && (CoreManager.Instance.IsRunning || KillSwitchHandler.IsEnabled(_config));
+    }
+
     private void RefreshMode()
     {
         var type = _config.SystemProxyItem.SysProxyType;
@@ -490,7 +499,7 @@ public partial class StatusBarViewModel : MyReactiveObject
 
     public async Task ChangeSystemProxyAsync(ESysProxyType type, bool blChange)
     {
-        await SysProxyHandler.UpdateSysProxy(_config, CoreManager.Instance.UserStopped || !CoreManager.Instance.IsRunning);
+        await SysProxyHandler.UpdateSysProxy(_config, !WantsProxy());
         RefreshMode();
         if (blChange)
         {

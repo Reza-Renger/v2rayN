@@ -1932,4 +1932,718 @@ Təyin edildikdə sertifikat sabitlənəcək və "Təhlükəsiz olmayan əlaqəy
   <data name="TransportPathTip6" xml:space="preserve">
     <value>XDRIVE uzaqdakı qovluq</value>
   </data>
+  <data name="menuCheckAndUpdate" xml:space="preserve">
+    <value>Yoxla və yenilə</value>
+  </data>
+  <data name="TbSettingsMux4RayMaxReuseTimes" xml:space="preserve">
+    <value>Xray Mux maxReuseTimes</value>
+  </data>
+  <data name="TbSettingsMux4RayXudpMaxReuseTimes" xml:space="preserve">
+    <value>Xray Mux XUDP maxReuseTimes</value>
+  </data>
+  <data name="TbRuleMatchingTips" xml:space="preserve">
+    <value>Domen + IP + Proses adı + Port + Protokol + Giriş etiketi =&gt; Çıxış</value>
+  </data>
+  <data name="MsgInsecureXrayNode" xml:space="preserve">
+    <value>Təhlükəsiz olmayan konfiqurasiya: ictimai ünvana VLESS bağlantısı TLS, REALITY və ya şifrələmədən istifadə etmir.</value>
+  </data>
+  <data name="menuAddMasqueServer" xml:space="preserve">
+    <value>[MASQUE] əlavə et</value>
+  </data>
+  <data name="TbFakeIPv6" xml:space="preserve">
+    <value>IPv6 FakeIP</value>
+  </data>
+  <data name="TbFakeIPv6Tips" xml:space="preserve">
+    <value>Saxta IPv6 ünvanları da qaytarılır. FakeIP aktiv olmalı və AAAA sorğularına icazə verilməlidir.</value>
+  </data>
+  <data name="FillCorrectFakeIPv6Range" xml:space="preserve">
+    <value>Ən azı iki ünvanı olan düzgün IPv6 CIDR aralığı daxil edin, məsələn, fc00::/18.</value>
+  </data>
+  <data name="menuShowColumns" xml:space="preserve">
+    <value>Sütunları göstər</value>
+  </data>
+  <data name="TbWarp" xml:space="preserve">
+    <value>Warp</value>
+  </data>
+  <data name="LvPreResolve" xml:space="preserve">
+    <value>Server domenlərini əvvəlcədən həll et</value>
+  </data>
+  <data name="menuFreezeToThisColumn" xml:space="preserve">
+    <value>Bu sütuna qədər sabitlə</value>
+  </data>
+  <data name="menuUnfreezeAllColumns" xml:space="preserve">
+    <value>Bütün sütunları sərbəst burax</value>
+  </data>
+  <data name="menuCurrentlyFrozenColumns" xml:space="preserve">
+    <value>Hazırda ilk {0} sütun sabitlənib</value>
+  </data>
+  <data name="menuHideThisColumn" xml:space="preserve">
+    <value>Bu sütunu gizlət</value>
+  </data>
+  <data name="TbSpeedtestSettings" xml:space="preserve">
+    <value>Sürət testi parametrləri</value>
+  </data>
+  <data name="MsgCheckUpdateViaLatest" xml:space="preserve">
+    <value>{0} yeniləmələri buraxılış yönləndirməsi ilə yoxlanılır...</value>
+  </data>
+  <data name="MsgCheckUpdateViaApi" xml:space="preserve">
+    <value>{0} yeniləmələri GitHub API ilə yoxlanılır...</value>
+  </data>
+  <data name="MsgCheckUpdateViaApiFailed" xml:space="preserve">
+    <value>{0} üçün GitHub API əlçatan deyil</value>
+  </data>
+  <data name="MsgCheckUpdateViaGitRefs" xml:space="preserve">
+    <value>{0} yeniləmələri git istinadları ilə yoxlanılır...</value>
+  </data>
+  <data name="MsgCheckUpdateViaGitRefsFailed" xml:space="preserve">
+    <value>{0} üçün git istinadları əlçatan deyil</value>
+  </data>
+  <data name="TbFinalOutboundTag" xml:space="preserve">
+    <value>Son çıxış</value>
+  </data>
+  <data name="RoutingRuleCatchAllNotAllowed" xml:space="preserve">
+    <value>Şərtsiz qaydaya icazə verilmir. Bunun əvəzinə çıxışı son çıxış kimi təyin edin.</value>
+  </data>
+  <data name="RoutingRuleCatchAllMigrated" xml:space="preserve">
+    <value>Hər şeyi əhatə edən qayda son çıxışa çevrildi.</value>
+  </data>
+  <data name="MsgFinalOutboundNodeNotFound" xml:space="preserve">
+    <value>Son çıxış düyünü {0} tapılmadı. Yalnız proksi düyünü istifadə olunur.</value>
+  </data>
+  <data name="MsgFinalOutboundNodeWarning" xml:space="preserve">
+    <value>Son çıxış düyünü {0} üzrə xəbərdarlıq: {1}</value>
+  </data>
+  <data name="MsgFinalOutboundNodeError" xml:space="preserve">
+    <value>Son çıxış düyünü {0} üzrə xəta: {1}. Yalnız proksi düyünü istifadə olunur.</value>
+  </data>
+  <data name="LvSubscriptionWorkflow" xml:space="preserve">
+    <value>Abunəlik yeniləmə ardıcıllığı</value>
+  </data>
+  <data name="LvSubscriptionWorkflowUpdateWithProxy" xml:space="preserve">
+    <value>Proksi ilə yenilə</value>
+  </data>
+  <data name="LvSubscriptionWorkflowAutoTest" xml:space="preserve">
+    <value>Yeniləmədən sonra real gecikməni yoxla</value>
+  </data>
+  <data name="LvSubscriptionWorkflowAutoRemoveInvalid" xml:space="preserve">
+    <value>Yararsızları sil</value>
+  </data>
+  <data name="LvSubscriptionWorkflowAutoSort" xml:space="preserve">
+    <value>Gecikməyə görə sırala</value>
+  </data>
+  <data name="LvSubscriptionWorkflowRun" xml:space="preserve">
+    <value>Ardıcıllığı başlat</value>
+  </data>
+  <data name="LvSubscriptionWorkflowRunTips" xml:space="preserve">
+    <value>Ardıcıllıq arxa fonda icra olunur, zəhmət olmasa gözləyin</value>
+  </data>
+  <data name="LvSubscriptionWorkflowCompleted" xml:space="preserve">
+    <value>Ardıcıllıq tamamlandı</value>
+  </data>
+  <data name="LvSubscriptionWorkflowSelectNone" xml:space="preserve">
+    <value>Zəhmət olmasa abunəlik seçin</value>
+  </data>
+  <data name="LvSubscriptionWorkflowNoSubscriptions" xml:space="preserve">
+    <value>Aktiv abunəlik yoxdur</value>
+  </data>
+  <data name="menuRemoveInsecureServer" xml:space="preserve">
+    <value>Təhlükəsiz olmayan konfiqurasiyaları sil</value>
+  </data>
+  <data name="MsgRemoveInsecureServerResult" xml:space="preserve">
+    <value>Təhlükəsiz olmayan {0} konfiqurasiya silindi</value>
+  </data>
+  <data name="TbRuleConditionHeader" xml:space="preserve">
+    <value>Uyğunluq şərtləri (VƏ)</value>
+  </data>
+  <data name="TbRuleFieldDomain" xml:space="preserve">
+    <value>Domen</value>
+  </data>
+  <data name="TbRuleFieldIp" xml:space="preserve">
+    <value>IP</value>
+  </data>
+  <data name="TbRuleFieldPort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="TbRuleFieldNetwork" xml:space="preserve">
+    <value>Şəbəkə</value>
+  </data>
+  <data name="TbRuleFieldProtocol" xml:space="preserve">
+    <value>Protokol</value>
+  </data>
+  <data name="TbRuleFieldInboundTag" xml:space="preserve">
+    <value>Giriş etiketi</value>
+  </data>
+  <data name="TbRuleFieldProcess" xml:space="preserve">
+    <value>Proses</value>
+  </data>
+  <data name="TbRuleFieldOutboundTag" xml:space="preserve">
+    <value>Çıxış etiketi</value>
+  </data>
+  <data name="TbRuleFieldAll" xml:space="preserve">
+    <value>Hamısı</value>
+  </data>
+  <data name="TbSettingsMux4Sbox" xml:space="preserve">
+    <value>sing-box Mux parametrləri</value>
+  </data>
+  <data name="TbSettingsMux4SboxMaxConnections" xml:space="preserve">
+    <value>Maksimum bağlantı</value>
+  </data>
+  <data name="TbSettingsMux4SboxMinStreams" xml:space="preserve">
+    <value>Minimum axın</value>
+  </data>
+  <data name="TbSettingsMux4SboxMaxStreams" xml:space="preserve">
+    <value>Maksimum axın</value>
+  </data>
+  <data name="TbSettingsMux4SboxPadding" xml:space="preserve">
+    <value>Doldurma</value>
+  </data>
+  <data name="MsgMuxNotSupport4Ray" xml:space="preserve">
+    <value>{0} Xray-də MUX-u dəstəkləmir, adi bağlantılardan istifadə olunur</value>
+  </data>
+  <data name="MsgMuxNotSupport4Sbox" xml:space="preserve">
+    <value>{0} sing-box-da MUX-u dəstəkləmir, adi bağlantılardan istifadə olunur</value>
+  </data>
+  <data name="MsgMuxMaxStreamsIgnored" xml:space="preserve">
+    <value>MUX max_connections rejimindədir, max_streams ({0}) nəzərə alınmayacaq</value>
+  </data>
+  <data name="MsgMuxMinStreamsRequiresMaxConnections" xml:space="preserve">
+    <value>MUX min_streams ({0}) üçün max_connections &gt; 0 olmalıdır, nəzərə alınmayacaq</value>
+  </data>
+  <data name="MsgMuxMinStreamsIgnored" xml:space="preserve">
+    <value>MUX max_streams rejimindədir, min_streams ({0}) nəzərə alınmayacaq</value>
+  </data>
+  <data name="GbNavHome" xml:space="preserve">
+    <value>Ana səhifə</value>
+  </data>
+  <data name="GbNavServers" xml:space="preserve">
+    <value>Serverlər</value>
+  </data>
+  <data name="GbNavLogs" xml:space="preserve">
+    <value>Jurnal</value>
+  </data>
+  <data name="GbConnect" xml:space="preserve">
+    <value>Qoşul</value>
+  </data>
+  <data name="GbDisconnect" xml:space="preserve">
+    <value>Bağlantını kəs</value>
+  </data>
+  <data name="GbConnected" xml:space="preserve">
+    <value>Qoşuldu</value>
+  </data>
+  <data name="GbConnecting" xml:space="preserve">
+    <value>Qoşulur…</value>
+  </data>
+  <data name="GbDisconnected" xml:space="preserve">
+    <value>Qoşulmayıb</value>
+  </data>
+  <data name="GbFailed" xml:space="preserve">
+    <value>Bağlantı alınmadı</value>
+  </data>
+  <data name="GbNoResponse" xml:space="preserve">
+    <value>Cavab yoxdur</value>
+  </data>
+  <data name="GbModeTun" xml:space="preserve">
+    <value>TUN rejimi</value>
+  </data>
+  <data name="GbModeSystemProxy" xml:space="preserve">
+    <value>Sistem proksisi</value>
+  </data>
+  <data name="GbModeLocalOnly" xml:space="preserve">
+    <value>Yalnız lokal proksi</value>
+  </data>
+  <data name="GbScanTitle" xml:space="preserve">
+    <value>Təmiz IP / CDN axtarışı</value>
+  </data>
+  <data name="GbScanDesc" xml:space="preserve">
+    <value>Şəbəkənizdən cavab verən Cloudflare ünvanlarını tapır. Əvvəlcə TUN rejimini söndürün.</value>
+  </data>
+  <data name="GbScanRanges" xml:space="preserve">
+    <value>IP aralıqları (IPv4, CIDR)</value>
+  </data>
+  <data name="GbScanHost" xml:space="preserve">
+    <value>Yoxlama domeni</value>
+  </data>
+  <data name="GbScanCount" xml:space="preserve">
+    <value>Yoxlanılacaq ünvan sayı</value>
+  </data>
+  <data name="GbScanConcurrency" xml:space="preserve">
+    <value>Paralel yoxlamalar</value>
+  </data>
+  <data name="GbScanStart" xml:space="preserve">
+    <value>Axtarışı başlat / dayandır</value>
+  </data>
+  <data name="GbScanCopy" xml:space="preserve">
+    <value>IP-ni kopyala</value>
+  </data>
+  <data name="GbScanApply" xml:space="preserve">
+    <value>Aktiv serverin surətinə əlavə et</value>
+  </data>
+  <data name="GbScanProgress" xml:space="preserve">
+    <value>{1} ünvandan {0} yoxlanıldı</value>
+  </data>
+  <data name="GbScanInvalidHost" xml:space="preserve">
+    <value>Düzgün domen adı daxil edin.</value>
+  </data>
+  <data name="GbScanTunOn" xml:space="preserve">
+    <value>TUN aktivdir, ona görə nəticələr yanlış olar. Onu söndürüb yenidən yoxlayın.</value>
+  </data>
+  <data name="GbScanApplied" xml:space="preserve">
+    <value>Serverin yeni IP ilə surəti əlavə edildi.</value>
+  </data>
+  <data name="GbScanApplyUnsupported" xml:space="preserve">
+    <value>Bu yalnız CDN arxasındakı TLS serveri üçün işləyir (WebSocket, gRPC, XHTTP və ya HTTPUpgrade).</value>
+  </data>
+  <data name="GbFailoverTitle" xml:space="preserve">
+    <value>Avtomatik server dəyişimi</value>
+  </data>
+  <data name="GbFailoverDesc" xml:space="preserve">
+    <value>Bağlantı cavab vermədikdə cari qrupun ən sürətli işlək serverinə keçir.</value>
+  </data>
+  <data name="GbFailoverInterval" xml:space="preserve">
+    <value>Yoxlama aralığı (saniyə)</value>
+  </data>
+  <data name="GbFailoverThreshold" xml:space="preserve">
+    <value>Keçiddən əvvəl uğursuz cəhd sayı</value>
+  </data>
+  <data name="GbFailoverSave" xml:space="preserve">
+    <value>Yadda saxla</value>
+  </data>
+  <data name="GbFailoverSearching" xml:space="preserve">
+    <value>Bağlantı kəsildi. İşlək server axtarılır…</value>
+  </data>
+  <data name="GbFailoverNone" xml:space="preserve">
+    <value>İşlək server tapılmadı.</value>
+  </data>
+  <data name="GbFailoverSwitched" xml:space="preserve">
+    <value>İşlək serverə keçildi.</value>
+  </data>
+  <data name="GbSpeedTitle" xml:space="preserve">
+    <value>Sürət testi</value>
+  </data>
+  <data name="GbSpeedDesc" xml:space="preserve">
+    <value>Aktiv bağlantının testi təxminən 15 MB sərf edir. Bütün serverlərin testi hər server üçün 10 MB və ya daha çox endirir.</value>
+  </data>
+  <data name="GbSpeedActive" xml:space="preserve">
+    <value>Aktiv bağlantını yoxla</value>
+  </data>
+  <data name="GbSpeedAllDelay" xml:space="preserve">
+    <value>Bütün serverlərin gecikməsi</value>
+  </data>
+  <data name="GbSpeedAll" xml:space="preserve">
+    <value>Bütün serverlərin sürəti</value>
+  </data>
+  <data name="GbSpeedStop" xml:space="preserve">
+    <value>Dayandır</value>
+  </data>
+  <data name="GbNavSubscriptions" xml:space="preserve">
+    <value>Abunəliklər</value>
+  </data>
+  <data name="GbNavRules" xml:space="preserve">
+    <value>Qaydalar</value>
+  </data>
+  <data name="GbNavSettings" xml:space="preserve">
+    <value>Parametrlər</value>
+  </data>
+  <data name="GbManual" xml:space="preserve">
+    <value>Əl ilə əlavə et</value>
+  </data>
+  <data name="GbUpdate" xml:space="preserve">
+    <value>Yenilə</value>
+  </data>
+  <data name="GbUpdateTip" xml:space="preserve">
+    <value>Bütün abunəlikləri yenilə</value>
+  </data>
+  <data name="GbUptime" xml:space="preserve">
+    <value>Müddət: {0} · IP: {1}</value>
+  </data>
+  <data name="GbMore" xml:space="preserve">
+    <value>Daha çox</value>
+  </data>
+  <data name="GbAppearance" xml:space="preserve">
+    <value>Görünüş</value>
+  </data>
+  <data name="GbDownload" xml:space="preserve">
+    <value>Endirmə</value>
+  </data>
+  <data name="GbUpload" xml:space="preserve">
+    <value>Göndərmə</value>
+  </data>
+  <data name="GbReceived" xml:space="preserve">
+    <value>Qəbul edildi: {0}</value>
+  </data>
+  <data name="GbSent" xml:space="preserve">
+    <value>Göndərildi: {0}</value>
+  </data>
+  <data name="GbFavorites" xml:space="preserve">
+    <value>Sevimlilər və sürətli keçid</value>
+  </data>
+  <data name="GbFavorite" xml:space="preserve">
+    <value>Sevimlilərə əlavə et və ya sil</value>
+  </data>
+  <data name="GbLatency" xml:space="preserve">
+    <value>Gecikmə {0} ms</value>
+  </data>
+  <data name="GbRoutingTotal" xml:space="preserve">
+    <value>Marşrut: {0} · Sessiya cəmi: {1}</value>
+  </data>
+  <data name="GbFooter" xml:space="preserve">
+    <value>{0} · DNS: {1} · Avtomatik dəyişim: {2} · Yaddaş: {3} MB</value>
+  </data>
+  <data name="GbModeActive" xml:space="preserve">
+    <value>{0} aktivdir</value>
+  </data>
+  <data name="GbModeInactive" xml:space="preserve">
+    <value>{0} aktiv deyil</value>
+  </data>
+  <data name="GbEnabled" xml:space="preserve">
+    <value>Açıq</value>
+  </data>
+  <data name="GbDisabled" xml:space="preserve">
+    <value>Bağlı</value>
+  </data>
+  <data name="GbDnsCustom" xml:space="preserve">
+    <value>Fərdi</value>
+  </data>
+  <data name="GbImport" xml:space="preserve">
+    <value>+ İdxal et</value>
+  </data>
+  <data name="GbSearchServers" xml:space="preserve">
+    <value>Server axtar</value>
+  </data>
+  <data name="GbNoServers" xml:space="preserve">
+    <value>Hələ server yoxdur</value>
+  </data>
+  <data name="GbNoServersHint" xml:space="preserve">
+    <value>Öz konfiqurasiya keçidinizi kopyalayıb Ctrl+V basın və ya "İdxal et" seçin.</value>
+  </data>
+  <data name="GbAllServers" xml:space="preserve">
+    <value>Bütün serverlər</value>
+  </data>
+  <data name="GbCopyIpInfo" xml:space="preserve">
+    <value>IP məlumatını kopyala</value>
+  </data>
+  <data name="GbName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="GbSort" xml:space="preserve">
+    <value>Sırala</value>
+  </data>
+  <data name="GbSortDelay" xml:space="preserve">
+    <value>Gecikmə</value>
+  </data>
+  <data name="GbSortSpeed" xml:space="preserve">
+    <value>Sürət</value>
+  </data>
+  <data name="GbStopTests" xml:space="preserve">
+    <value>Davam edən testləri dayandır</value>
+  </data>
+  <data name="GbGroupAdd" xml:space="preserve">
+    <value>Qrup əlavə et</value>
+  </data>
+  <data name="GbGroupEdit" xml:space="preserve">
+    <value>Cari qrupu redaktə et</value>
+  </data>
+  <data name="GbUseServer" xml:space="preserve">
+    <value>Bu serverdən istifadə et</value>
+  </data>
+  <data name="GbAddSubscription" xml:space="preserve">
+    <value>+ Abunəlik əlavə et</value>
+  </data>
+  <data name="GbNoSubscriptions" xml:space="preserve">
+    <value>Hələ abunəlik yoxdur</value>
+  </data>
+  <data name="GbNoSubscriptionsHint" xml:space="preserve">
+    <value>Serverlərin yeni qalması üçün abunəlik keçidinizi əlavə edin.</value>
+  </data>
+  <data name="GbAddRuleSet" xml:space="preserve">
+    <value>+ Qayda dəsti əlavə et</value>
+  </data>
+  <data name="GbFilterLogs" xml:space="preserve">
+    <value>Jurnalı süz</value>
+  </data>
+  <data name="GbTools" xml:space="preserve">
+    <value>Alətlər</value>
+  </data>
+  <data name="GbAutoUpdate" xml:space="preserve">
+    <value>Hər {0} dəqiqədən bir yenilənir</value>
+  </data>
+  <data name="GbAutoUpdateOff" xml:space="preserve">
+    <value>Əl ilə yenilənir</value>
+  </data>
+  <data name="GbRuleCount" xml:space="preserve">
+    <value>{0} qayda</value>
+  </data>
+  <data name="GbConnectionMode" xml:space="preserve">
+    <value>Bağlantı rejimi</value>
+  </data>
+  <data name="GbModeOff" xml:space="preserve">
+    <value>Bağlı (yalnız lokal)</value>
+  </data>
+  <data name="GbUsePac" xml:space="preserve">
+    <value>Sistem proksisi üçün PAC skriptindən istifadə et</value>
+  </data>
+  <data name="GbTunElevationAsk" xml:space="preserve">
+    <value>TUN rejimi şəbəkə adapterini yaratmaq üçün administrator hüququ tələb edir. gorbeNG indi administrator kimi yenidən başladılsın?</value>
+  </data>
+  <data name="GbElevationDeclined" xml:space="preserve">
+    <value>Administrator hüququ verilmədi. Heç nə dəyişdirilmədi.</value>
+  </data>
+  <data name="GbTunFallback" xml:space="preserve">
+    <value>Administrator hüququ olmadığı üçün TUN rejimi bağlıdır. Əvəzinə sistem proksisi istifadə olunur.</value>
+  </data>
+  <data name="GbTunRetry" xml:space="preserve">
+    <value>TUN başlamadı. Köhnə adapter silinir və bir dəfə də cəhd edilir.</value>
+  </data>
+  <data name="GbTunFailed" xml:space="preserve">
+    <value>TUN rejimi başlaya bilmədi. Ətraflı məlumat Jurnaldadır.</value>
+  </data>
+  <data name="GbConnectionLost" xml:space="preserve">
+    <value>Nüvə gözlənilmədən dayandı. Sistem proksisi və TUN söndürüldü.</value>
+  </data>
+  <data name="GbSysProxyFailed" xml:space="preserve">
+    <value>Windows sistem proksisi parametrlərini qəbul etmədi.</value>
+  </data>
+  <data name="GbChainTitle" xml:space="preserve">
+    <value>İki mərhələli bağlantı</value>
+  </data>
+  <data name="GbChainDesc" xml:space="preserve">
+    <value>Çıxış serverinə körpü server vasitəsilə qoşulun</value>
+  </data>
+  <data name="GbChainStage1" xml:space="preserve">
+    <value>Mərhələ 1 · Körpü</value>
+  </data>
+  <data name="GbChainStage2" xml:space="preserve">
+    <value>Mərhələ 2 · Çıxış</value>
+  </data>
+  <data name="GbChainChoose" xml:space="preserve">
+    <value>Server seçin</value>
+  </data>
+  <data name="GbChainNoEntry" xml:space="preserve">
+    <value>İki mərhələli bağlantı üçün körpü server seçin və ya onu söndürün.</value>
+  </data>
+  <data name="GbChainSameServer" xml:space="preserve">
+    <value>Körpü və çıxış iki fərqli server olmalıdır.</value>
+  </data>
+  <data name="GbChainUnsupported" xml:space="preserve">
+    <value>Bu iki server iki mərhələli bağlantıda birlikdə istifadə oluna bilməz.</value>
+  </data>
+  <data name="GbMoreOptions" xml:space="preserve">
+    <value>Əlavə seçimlər</value>
+  </data>
+  <data name="GbTest" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="GbCleanUp" xml:space="preserve">
+    <value>Təmizlə</value>
+  </data>
+  <data name="GbNavAdd" xml:space="preserve">
+    <value>Konfiqurasiya əlavə et</value>
+  </data>
+  <data name="GbSearchAll" xml:space="preserve">
+    <value>Server, konfiqurasiya, qayda axtar...</value>
+  </data>
+  <data name="GbSearchNone" xml:space="preserve">
+    <value>Heç nə tapılmadı</value>
+  </data>
+  <data name="GbKeyPages" xml:space="preserve">
+    <value>Səhifələr</value>
+  </data>
+  <data name="GbKeyImport" xml:space="preserve">
+    <value>İdxal</value>
+  </data>
+  <data name="GbScanQr" xml:space="preserve">
+    <value>QR kodu skan et</value>
+  </data>
+  <data name="GbScanQrDesc" xml:space="preserve">
+    <value>Ekranda görünən QR kodu oxuyur</value>
+  </data>
+  <data name="GbFromClipboard" xml:space="preserve">
+    <value>Mübadilə buferindən idxal et</value>
+  </data>
+  <data name="GbFromClipboardDesc" xml:space="preserve">
+    <value>Paylaşım keçidləri, abunəlik ünvanları və ya JSON</value>
+  </data>
+  <data name="GbFromImage" xml:space="preserve">
+    <value>Şəkildən QR kod</value>
+  </data>
+  <data name="GbFromImageDesc" xml:space="preserve">
+    <value>İçində QR kod olan şəkil faylını açır</value>
+  </data>
+  <data name="GbAddOther" xml:space="preserve">
+    <value>Qruplar və fərdi konfiqurasiyalar</value>
+  </data>
+  <data name="GbAddGroupServer" xml:space="preserve">
+    <value>Server qrupu</value>
+  </data>
+  <data name="GbAddChainServer" xml:space="preserve">
+    <value>Proksi zənciri</value>
+  </data>
+  <data name="GbAddCustom" xml:space="preserve">
+    <value>Fərdi konfiqurasiya faylı</value>
+  </data>
+  <data name="GbAddOutbound" xml:space="preserve">
+    <value>Fərdi çıxış</value>
+  </data>
+  <data name="GbActiveServer" xml:space="preserve">
+    <value>Aktiv server</value>
+  </data>
+  <data name="GbProtocol" xml:space="preserve">
+    <value>Protokol</value>
+  </data>
+  <data name="GbUptimeLabel" xml:space="preserve">
+    <value>Müddət</value>
+  </data>
+  <data name="GbTraffic" xml:space="preserve">
+    <value>Trafik və sürət</value>
+  </data>
+  <data name="GbModeSystemProxyDesc" xml:space="preserve">
+    <value>Windows proksisinə uyğun işləyən brauzer və tətbiqlər VPN-dən istifadə edir.</value>
+  </data>
+  <data name="GbModeTunDesc" xml:space="preserve">
+    <value>Bu kompüterin bütün trafiki VPN-dən keçir. Administrator hüququ tələb olunur.</value>
+  </data>
+  <data name="GbModeLocalOnlyDesc" xml:space="preserve">
+    <value>Yalnız lokal porta yönəltdiyiniz tətbiqlər VPN-dən istifadə edir.</value>
+  </data>
+  <data name="GbIpScanner" xml:space="preserve">
+    <value>Cloudflare IP axtarışı</value>
+  </data>
+  <data name="GbTestAllPings" xml:space="preserve">
+    <value>Bütün pinqləri yoxla</value>
+  </data>
+  <data name="GbRemoveDuplicates" xml:space="preserve">
+    <value>Təkrarları sil</value>
+  </data>
+  <data name="GbAppearanceDesc" xml:space="preserve">
+    <value>Tema, şrift ölçüsü və dil</value>
+  </data>
+  <data name="GbSetCore" xml:space="preserve">
+    <value>Nüvə</value>
+  </data>
+  <data name="GbSetCoreDesc" xml:space="preserve">
+    <value>Portlar, LAN girişi, Fragment, Mux və konfiqurasiya şablonları</value>
+  </data>
+  <data name="GbSetDns" xml:space="preserve">
+    <value>DNS və marşrutlaşdırma</value>
+  </data>
+  <data name="GbSetDnsDesc" xml:space="preserve">
+    <value>DNS serverləri, FakeIP, aktiv qayda dəsti və regional hazır ayarlar</value>
+  </data>
+  <data name="GbSetProxy" xml:space="preserve">
+    <value>TUN və sistem proksisi</value>
+  </data>
+  <data name="GbSetProxyDesc" xml:space="preserve">
+    <value>Bağlantı rejimi, Kill Switch, PAC, istisnalar və adapter seçimləri</value>
+  </data>
+  <data name="GbTunOptions" xml:space="preserve">
+    <value>TUN seçimləri</value>
+  </data>
+  <data name="GbProxyOptions" xml:space="preserve">
+    <value>Sistem proksisi seçimləri</value>
+  </data>
+  <data name="GbAppOptions" xml:space="preserve">
+    <value>Başlanğıc və davranış</value>
+  </data>
+  <data name="GbSetApp" xml:space="preserve">
+    <value>Tətbiq və başlanğıc</value>
+  </data>
+  <data name="GbSetAppDesc" xml:space="preserve">
+    <value>Windows ilə başlatma, qısayol düymələri və nüvə yeniləmələri</value>
+  </data>
+  <data name="GbSetBackup" xml:space="preserve">
+    <value>Ehtiyat nüsxə</value>
+  </data>
+  <data name="GbSetBackupDesc" xml:space="preserve">
+    <value>Bütün parametrləri lokal və ya WebDAV ilə saxlayın və bərpa edin</value>
+  </data>
+  <data name="GbSetAbout" xml:space="preserve">
+    <value>Haqqında</value>
+  </data>
+  <data name="GbSetAboutDesc" xml:space="preserve">
+    <value>Vəziyyət və gorbeNG-nin istifadə etdiyi açıq mənbəli layihələr</value>
+  </data>
+  <data name="GbChecking" xml:space="preserve">
+    <value>Yoxlanılır…</value>
+  </data>
+  <data name="GbCoreExited" xml:space="preserve">
+    <value>Nüvə dayandı (çıxış kodu {0}): {1}</value>
+  </data>
+  <data name="GbPortBusy" xml:space="preserve">
+    <value>Lokal port {0} artıq başqa proqram tərəfindən istifadə olunur. Həmin proqramı (çox vaxt başqa VPN) bağlayın və ya portu Parametrlər, Nüvə bölməsində dəyişin.</value>
+  </data>
+  <data name="GbPortNotReady" xml:space="preserve">
+    <value>Nüvə lokal port {0}-ni {1} saniyə ərzində açmadı.</value>
+  </data>
+  <data name="GbTunNoAdapter" xml:space="preserve">
+    <value>TUN adapteri {0} saniyə ərzində işə düşmədi.</value>
+  </data>
+  <data name="GbOtherVpn" xml:space="preserve">
+    <value>Bu kompüterin trafiki başqa VPN-dən ({0}) keçir. Onun yanında TUN rejimi adətən işləmir, əvvəlcə onu ayırın.</value>
+  </data>
+  <data name="GbServerNoAnswer" xml:space="preserve">
+    <value>Nüvə işləyir, amma “{0}” serveri cavab vermir. Başqa server yoxlayın.</value>
+  </data>
+  <data name="GbEntryNoAnswer" xml:space="preserve">
+    <value>Nüvə işləyir, amma körpü server “{0}” cavab vermir, ona görə iki mərhələli bağlantı işləyə bilməz. Başqa körpü server seçin.</value>
+  </data>
+  <data name="GbChainPairNoAnswer" xml:space="preserve">
+    <value>“{0}” və “{1}” ayrı-ayrılıqda cavab verir, birlikdə isə yox. Eyni ünvanlı iki server çox vaxt zəncirlənmir; başqa körpü server seçin.</value>
+  </data>
+  <data name="GbChainSameAddress" xml:space="preserve">
+    <value>Hər iki mərhələ eyni ünvandadır. Belə cüt adətən qoşulmur; başqa ünvanlı körpü seçin.</value>
+  </data>
+  <data name="GbChainPickExit" xml:space="preserve">
+    <value>İkinci serveri seçin (çıxış)</value>
+  </data>
+  <data name="GbChainPickEntry" xml:space="preserve">
+    <value>Birinci serveri seçin (körpü)</value>
+  </data>
+  <data name="GbUpdateAll" xml:space="preserve">
+    <value>Hamısını yenilə</value>
+  </data>
+  <data name="GbSubAddManual" xml:space="preserve">
+    <value>Əlavə seçimlərlə əlavə et…</value>
+  </data>
+  <data name="GbSubLinkPlaceholder" xml:space="preserve">
+    <value>Abunəlik keçidinizi bura yapışdırın</value>
+  </data>
+  <data name="GbSubLinkHint" xml:space="preserve">
+    <value>Keçidi artıq kopyalamısınız? Sadəcə düyməni basın. Serverlər dərhal yüklənir.</value>
+  </data>
+  <data name="GbSubLinkMissing" xml:space="preserve">
+    <value>Abunəlik keçidi tapılmadı. https:// ilə başlayan keçidi kopyalayıb yenidən cəhd edin.</value>
+  </data>
+  <data name="GbSubUpdating" xml:space="preserve">
+    <value>Serverlər yüklənir…</value>
+  </data>
+  <data name="GbSubReady" xml:space="preserve">
+    <value>Hazırdır: {0} server istifadəyə hazırdır.</value>
+  </data>
+  <data name="GbSubFailed" xml:space="preserve">
+    <value>Yenilənmədi: {0}. Keçidi və interneti yoxlayın; səbəb Jurnaldadır.</value>
+  </data>
+  <data name="GbSubNameHint" xml:space="preserve">
+    <value>İstəyə bağlı; keçiddən götürülür</value>
+  </data>
+  <data name="GbSubIntervalHint" xml:space="preserve">
+    <value>0 avtomatik yeniləməni söndürür</value>
+  </data>
+  <data name="GbKillSwitch" xml:space="preserve">
+    <value>Kill Switch</value>
+  </data>
+  <data name="GbKillSwitchDesc" xml:space="preserve">
+    <value>VPN yenidən qoşularkən və ya işləmədikdə heç bir trafik ondan kənar çıxmır. TUN rejimində lokal şəbəkədən başqa hər şey bağlanır; sistem proksisi ilə isə proksidən istifadə edən proqramlar. gorbeNG özü bağlansa, internet yenidən açılır.</value>
+  </data>
+  <data name="GbKillSwitchHolding" xml:space="preserve">
+    <value>Bağlantı kəsildi. O qayıdana qədər Kill Switch trafiki saxlayır.</value>
+  </data>
+  <data name="GbKillSwitchFailed" xml:space="preserve">
+    <value>Kill Switch Windows-da işə düşmədi, trafik qorunmur:</value>
+  </data>
+  <data name="GbBlocked" xml:space="preserve">
+    <value>İnternet bağlıdır</value>
+  </data>
+  <data name="GbAllowInternet" xml:space="preserve">
+    <value>İnterneti VPN-siz aç</value>
+  </data>
 </root>

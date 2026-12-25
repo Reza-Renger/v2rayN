@@ -30,6 +30,8 @@ public partial class HomeViewModel : MyReactiveObject
 
     /// <summary>The core runs and an answer came back through the server.</summary>
     [Reactive] public partial bool IsOnline { get; set; }
+    /// <summary>The kill switch holds the traffic because there is no connection.</summary>
+    [Reactive] public partial bool IsBlocked { get; set; }
     [Reactive] public partial string DelayText { get; set; }
     [Reactive] public partial string ExitIpText { get; set; }
     [Reactive] public partial string StatusLine { get; set; }
@@ -252,6 +254,14 @@ public partial class HomeViewModel : MyReactiveObject
         }
     }
 
+    /// <summary>
+    /// Gives up the connection and lets traffic out without the VPN.
+    /// </summary>
+    public async Task AllowInternetAsync()
+    {
+        await _main.DisconnectAsync();
+    }
+
     public async Task SwitchServerAsync(string? indexId)
     {
         if (indexId.IsNotEmpty() && indexId != _config?.IndexId)
@@ -395,6 +405,11 @@ public partial class HomeViewModel : MyReactiveObject
     {
         var mode = GetModeText();
         ModeText = mode;
+        IsBlocked = State == EConnectionState.Failed && KillSwitchHandler.IsHolding(_config);
+        if (State == EConnectionState.Failed)
+        {
+            StateText = IsBlocked ? ResUI.GbBlocked : ResUI.GbFailed;
+        }
         StatusLine = IsConnected ? $"{StateText} · {mode}" : StateText;
         DurationText = _connectedAt is { } start ? FormatDuration(DateTime.UtcNow - start) : "00:00:00";
         DetailLine = IsConnected ? string.Format(ResUI.GbUptime, DurationText, ExitIpText) : string.Empty;

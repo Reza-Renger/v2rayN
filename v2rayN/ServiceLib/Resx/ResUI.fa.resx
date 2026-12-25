@@ -2356,7 +2356,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>TUN شروع نشد. کارت شبکه قبلی حذف می‌شود و یک بار دیگر تلاش می‌کنیم.</value>
   </data>
   <data name="GbTunFailed" xml:space="preserve">
-    <value>حالت TUN شروع نشد. شبکه عادی شما تغییری نکرده است؛ جزئیات در بخش لاگ‌ها است.</value>
+    <value>حالت TUN شروع نشد. جزئیات در گزارش‌هاست.</value>
   </data>
   <data name="GbConnectionLost" xml:space="preserve">
     <value>هسته ناگهان متوقف شد. پروکسی سیستم و TUN خاموش شدند.</value>
@@ -2494,7 +2494,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
     <value>TUN و پروکسی سیستم</value>
   </data>
   <data name="GbSetProxyDesc" xml:space="preserve">
-    <value>حالت اتصال، PAC، استثناها و تنظیمات کارت شبکه</value>
+    <value>حالت اتصال، کیل سوییچ، PAC، استثناها و گزینه‌های کارت شبکه</value>
   </data>
   <data name="GbTunOptions" xml:space="preserve">
     <value>تنظیمات TUN</value>
@@ -2588,5 +2588,62 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   </data>
   <data name="GbSubIntervalHint" xml:space="preserve">
     <value>عدد ۰ یعنی به‌روزرسانی خودکار خاموش است</value>
+  </data>
+  <data name="GbKillSwitch" xml:space="preserve">
+    <value>کیل سوییچ</value>
+  </data>
+  <data name="GbKillSwitchDesc" xml:space="preserve">
+    <value>وقتی VPN قطع شود یا دوباره وصل شود، ترافیکی بدون VPN بیرون نمی‌رود. در حالت TUN همه‌چیز جز شبکه محلی بسته می‌شود؛ با پروکسی سیستم، فقط برنامه‌هایی که از پروکسی استفاده می‌کنند. اگر خود gorbeNG بسته شود، اینترنت دوباره باز می‌شود.</value>
+  </data>
+  <data name="GbKillSwitchHolding" xml:space="preserve">
+    <value>اتصال قطع شد. کیل سوییچ تا برگشتن آن جلوی ترافیک را گرفته است.</value>
+  </data>
+  <data name="GbKillSwitchFailed" xml:space="preserve">
+    <value>کیل سوییچ در ویندوز فعال نشد و ترافیک محافظت نمی‌شود:</value>
+  </data>
+  <data name="GbBlocked" xml:space="preserve">
+    <value>اینترنت بسته است</value>
+  </data>
+  <data name="GbAllowInternet" xml:space="preserve">
+    <value>باز کردن اینترنت بدون VPN</value>
+  </data>
+  <data name="TbSettingsMux4RayMaxReuseTimes" xml:space="preserve">
+    <value>حداکثر استفاده مجدد Mux در Xray</value>
+  </data>
+  <data name="TbSettingsMux4RayXudpMaxReuseTimes" xml:space="preserve">
+    <value>حداکثر استفاده مجدد XUDP Mux در Xray</value>
+  </data>
+  <data name="TbRuleFieldAll" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="TbSettingsMux4Sbox" xml:space="preserve">
+    <value>تنظیمات Mux در sing-box</value>
+  </data>
+  <data name="TbSettingsMux4SboxMaxConnections" xml:space="preserve">
+    <value>حداکثر اتصال</value>
+  </data>
+  <data name="TbSettingsMux4SboxMinStreams" xml:space="preserve">
+    <value>حداقل جریان</value>
+  </data>
+  <data name="TbSettingsMux4SboxMaxStreams" xml:space="preserve">
+    <value>حداکثر جریان</value>
+  </data>
+  <data name="TbSettingsMux4SboxPadding" xml:space="preserve">
+    <value>Padding</value>
+  </data>
+  <data name="MsgMuxNotSupport4Ray" xml:space="preserve">
+    <value>{0} در Xray از Mux پشتیبانی نمی‌کند و اتصال عادی استفاده می‌شود</value>
+  </data>
+  <data name="MsgMuxNotSupport4Sbox" xml:space="preserve">
+    <value>{0} در sing-box از Mux پشتیبانی نمی‌کند و اتصال عادی استفاده می‌شود</value>
+  </data>
+  <data name="MsgMuxMaxStreamsIgnored" xml:space="preserve">
+    <value>Mux در حالت max_connections است و max_streams ({0}) نادیده گرفته می‌شود</value>
+  </data>
+  <data name="MsgMuxMinStreamsRequiresMaxConnections" xml:space="preserve">
+    <value>min_streams ({0}) در Mux به max_connections &gt; 0 نیاز دارد و نادیده گرفته می‌شود</value>
+  </data>
+  <data name="MsgMuxMinStreamsIgnored" xml:space="preserve">
+    <value>Mux در حالت max_streams است و min_streams ({0}) نادیده گرفته می‌شود</value>
   </data>
 </root>

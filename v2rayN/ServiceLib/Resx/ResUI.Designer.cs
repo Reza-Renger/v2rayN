@@ -7586,5 +7586,59 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("GbSubIntervalHint", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kill switch.
+        /// </summary>
+        public static string GbKillSwitch {
+            get {
+                return ResourceManager.GetString("GbKillSwitch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No traffic goes around the VPN while it reconnects or fails. In TUN mode everything is blocked except your local network; with the system proxy, the programs that use the proxy. If gorbeNG itself closes, the internet opens again..
+        /// </summary>
+        public static string GbKillSwitchDesc {
+            get {
+                return ResourceManager.GetString("GbKillSwitchDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection was lost. The kill switch holds the traffic until it is back..
+        /// </summary>
+        public static string GbKillSwitchHolding {
+            get {
+                return ResourceManager.GetString("GbKillSwitchHolding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The kill switch could not be turned on in Windows, so traffic is not protected:.
+        /// </summary>
+        public static string GbKillSwitchFailed {
+            get {
+                return ResourceManager.GetString("GbKillSwitchFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Internet is blocked.
+        /// </summary>
+        public static string GbBlocked {
+            get {
+                return ResourceManager.GetString("GbBlocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow internet without VPN.
+        /// </summary>
+        public static string GbAllowInternet {
+            get {
+                return ResourceManager.GetString("GbAllowInternet", resourceCulture);
+            }
+        }
     }
 }

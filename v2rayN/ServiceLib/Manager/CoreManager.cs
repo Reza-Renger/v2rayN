@@ -235,6 +235,10 @@ public class CoreManager
                 ?? string.Format(ResUI.GbTunNoAdapter, Global.CoreStartTimeout.TotalSeconds);
             return false;
         }
+        if (isTun)
+        {
+            KillSwitchHandler.AllowTunnel();
+        }
         if (!IsRunning)
         {
             LastError = await DescribeCrashAsync();
@@ -554,7 +558,7 @@ public class CoreManager
         }
     }
 
-    private static bool IsOwnTun(string name)
+    internal static bool IsOwnTun(string name)
     {
         return name.StartsWith("singbox_tun") || name.StartsWith("xray_tun");
     }

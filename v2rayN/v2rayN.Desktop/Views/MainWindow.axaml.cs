@@ -560,7 +560,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
             (EPage.Settings, ResUI.GbNavSettings, "IconSettings"),
         };
         var results = pages
-            .Where(t => t.Title.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+            .Where(t => t.Title.Contains(text, StringComparison.OrdinalIgnoreCase))
             .Select(t => new SearchResult(t.Title, ResUI.GbKeyPages, GetIcon(t.Icon), () => SelectPage(t.Page)))
             .ToList();
 
@@ -570,7 +570,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
 
         var rules = await ConfigDbQuery.RoutingItems() ?? [];
         results.AddRange(rules
-            .Where(t => $"{t.Remarks} {t.RuleSet}".Contains(text, StringComparison.CurrentCultureIgnoreCase))
+            .Where(t => $"{t.Remarks} {t.RuleSet}".Contains(text, StringComparison.OrdinalIgnoreCase))
             .Take(MaxRuleResults)
             .Select(t => new SearchResult(t.Remarks, ResUI.GbNavRules, GetIcon("IconRules"), () => ShowRuleSet(t.Id))));
         return results;

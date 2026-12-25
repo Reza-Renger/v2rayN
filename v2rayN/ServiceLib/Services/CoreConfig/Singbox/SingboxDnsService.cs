@@ -673,11 +673,11 @@ public partial class CoreConfigSingboxService
         }
         else
         {
-            // server.type = scheme.ToLower();
+            // server.type = scheme.ToLowerInvariant();
 
             // remove "+local" suffix
             // TODO: "+local" suffix decide server.detour = "direct" ?
-            server.type = scheme.Replace("+local", "", StringComparison.OrdinalIgnoreCase).ToLower();
+            server.type = scheme.Replace("+local", "", StringComparison.OrdinalIgnoreCase).ToLowerInvariant();
         }
 
         server.server = domain;

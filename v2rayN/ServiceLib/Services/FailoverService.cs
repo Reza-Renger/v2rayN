@@ -85,7 +85,8 @@ public class FailoverService(Config config, Func<bool> isActive, Func<string, Ta
 
         // Servers that worked before come first, fastest first; untested ones follow, known failures last.
         var candidates = (await ConfigDbQuery.ProfileItems(config.SubIndexId) ?? [])
-            .Where(t => t.IndexId != currentId && t.IndexId != chainEntryId && !t.IsComplex() && t.Port > 0)
+            // Notices of a subscription look like servers but have port 1.
+            .Where(t => t.IndexId != currentId && t.IndexId != chainEntryId && !t.IsComplex() && t.Port > 1)
             .OrderBy(t => knownDelays.GetValueOrDefault(t.IndexId) switch
             {
                 > 0 => 0,
@@ -109,7 +110,15 @@ public class FailoverService(Config config, Func<bool> isActive, Func<string, Ta
             }
             return Task.CompletedTask;
         });
-        await tester.RunLoop(ESpeedActionType.Realping, candidates, ct);
+        KillSwitchHandler.OpenDns();
+        try
+        {
+            await tester.RunLoop(ESpeedActionType.Realping, candidates, ct);
+        }
+        finally
+        {
+            KillSwitchHandler.CloseDns();
+        }
 
         return FailoverPolicy.PickBest(results, currentId);
     }

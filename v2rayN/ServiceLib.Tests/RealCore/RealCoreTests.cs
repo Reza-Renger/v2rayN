@@ -61,6 +61,60 @@ public class RealCoreTests
     }
 
     /// <summary>
+    /// The real Windows firewall: only allowed programs, this computer and the tunnel get through.
+    /// </summary>
+    [Test]
+    public async Task KillSwitch_BlocksEverythingElse()
+    {
+        if (!PrepareCores() || !OperatingSystem.IsWindows())
+        {
+            return;
+        }
+        var curl = Path.Combine(Environment.SystemDirectory, "curl.exe");
+        await (await CanConnectAsync(443)).Should().BeTrue();
+
+        using (var killSwitch = WindowsKillSwitch.Open([curl]))
+        {
+            await (await CanConnectAsync(443)).Should().BeFalse();
+            using var program = Process.Start(new ProcessStartInfo(curl, "-s -k -o NUL --max-time 20 https://1.1.1.1/") { CreateNoWindow = true })!;
+            await program.WaitForExitAsync();
+            await program.ExitCode.Should().BeEqualTo(0);
+
+            using var local = new TcpListener(IPAddress.Loopback, 0);
+            local.Start();
+            await CoreManager.IsPortOpen(((IPEndPoint)local.LocalEndpoint).Port).Should().BeTrue();
+
+            await (await CanConnectAsync(53)).Should().BeFalse();
+            killSwitch.AllowDns(true);
+            await (await CanConnectAsync(53)).Should().BeTrue();
+            killSwitch.AllowDns(false);
+            await (await CanConnectAsync(53)).Should().BeFalse();
+
+            killSwitch.AllowAdapters(System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().Select(t => t.Name));
+            await (await CanConnectAsync(443)).Should().BeTrue();
+            killSwitch.AllowAdapters([]);
+            await (await CanConnectAsync(443)).Should().BeFalse();
+        }
+
+        await (await CanConnectAsync(443)).Should().BeTrue();
+    }
+
+    private static async Task<bool> CanConnectAsync(int port)
+    {
+        using var client = new TcpClient();
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(8));
+        try
+        {
+            await client.ConnectAsync(IPAddress.Parse("1.1.1.1"), port, timeout.Token);
+            return true;
+        }
+        catch (Exception ex) when (ex is SocketException or OperationCanceledException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
     /// The way the app connects: the core starts, opens its port and carries traffic. With a chain
     /// the traffic has to stop when the entry server is gone.
     /// </summary>

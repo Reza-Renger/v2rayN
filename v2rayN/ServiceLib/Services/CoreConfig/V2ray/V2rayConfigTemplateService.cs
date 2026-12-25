@@ -221,7 +221,7 @@ public partial class CoreConfigV2rayService
         var coreConfigOutboundsNode = coreConfigNode?["outbounds"] as JsonArray ?? [];
         foreach (var outbound in coreConfigOutboundsNode)
         {
-            if (outbound?["protocol"]?.ToString()?.ToLower() is "blackhole" or "dns" or "freedom")
+            if (outbound?["protocol"]?.ToString()?.ToLowerInvariant() is "blackhole" or "dns" or "freedom")
             {
                 if (fullConfigTemplate.AddProxyOnly == true)
                 {

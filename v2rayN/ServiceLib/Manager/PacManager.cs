@@ -49,7 +49,7 @@ public class PacManager
         }
 
         var pacText = await File.ReadAllTextAsync(fileName);
-        pacText = pacText.Replace("__PROXY__", $"PROXY 127.0.0.1:{httpPort};DIRECT;");
+        pacText = pacText.Replace("__PROXY__", $"PROXY 127.0.0.1:{httpPort};{(KillSwitchHandler.IsEnabled(ConfigTextHandler.Config) ? string.Empty : "DIRECT;")}");
 
         var sb = new StringBuilder();
         sb.AppendLine("HTTP/1.0 200 OK");

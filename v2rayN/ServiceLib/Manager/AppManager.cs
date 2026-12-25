@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace ServiceLib.Manager;
 
 public sealed class AppManager
@@ -72,6 +74,7 @@ public sealed class AppManager
             return false;
         }
         Thread.CurrentThread.CurrentUICulture = new(CurrentConfig.UiItem.CurrentLanguage);
+        CultureInfo.DefaultThreadCurrentUICulture = Thread.CurrentThread.CurrentUICulture;
 
         //Under Win10
         if (Utils.IsWindows() && Environment.OSVersion.Version.Major < 10)
@@ -141,6 +144,11 @@ public sealed class AppManager
         });
         await RunExitStep(() => ConfigTextHandler.SaveConfig());
         await RunExitStep(() => CoreManager.Instance.CoreStop());
+        await RunExitStep(() =>
+        {
+            KillSwitchHandler.Release();
+            return Task.CompletedTask;
+        });
         await RunExitStep(() => ProfileExManager.Instance.SaveTo());
         await RunExitStep(() => StatisticsManager.Instance.SaveTo());
         await RunExitStep(() =>

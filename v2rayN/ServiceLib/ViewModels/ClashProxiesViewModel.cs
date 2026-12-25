@@ -175,7 +175,7 @@ public partial class ClashProxiesViewModel : MyReactiveObject
         var globalName = "GLOBAL";
         foreach (var kv in _clashItem.Proxies)
         {
-            if (!Global.allowSelectType.Contains(kv.Value.type?.ToLower()))
+            if (!Global.allowSelectType.Contains(kv.Value.type?.ToLowerInvariant()))
             {
                 continue;
             }

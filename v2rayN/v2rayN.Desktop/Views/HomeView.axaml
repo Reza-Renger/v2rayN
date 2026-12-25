@@ -47,6 +47,11 @@
                                 TextAlignment="Center"
                                 TextTrimming="CharacterEllipsis" />
                         </StackPanel>
+                        <Button
+                            x:Name="btnAllowInternet"
+                            HorizontalAlignment="Center"
+                            Content="{x:Static resx:ResUI.GbAllowInternet}"
+                            IsVisible="{Binding IsBlocked}" />
                     </StackPanel>
                 </Border>
                 <Border Grid.Column="2" Classes="card">

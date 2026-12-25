@@ -24,6 +24,7 @@ public class Config
     public HappyEyeballs4RayItem HappyEyeballs4RayItem { get; set; }
     public HysteriaItem HysteriaItem { get; set; }
     public KcpItem KcpItem { get; set; }
+    public KillSwitchItem? KillSwitchItem { get; set; }
     public Mux4RayUIItem Mux4RayUIItem { get; set; }
     public Mux4SboxUIItem Mux4SboxUIItem { get; set; }
     public MsgUIItem MsgUIItem { get; set; }

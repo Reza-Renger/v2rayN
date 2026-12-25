@@ -252,6 +252,25 @@
                         <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.GbUsePac}" />
                         <ToggleSwitch Grid.Column="1" IsChecked="{Binding StatusBarViewModel.UsePac}" />
                     </Grid>
+                    <Grid
+                        MinHeight="52"
+                        Margin="14,8"
+                        ColumnDefinitions="*,Auto"
+                        IsVisible="{Binding BlIsWindows}">
+                        <StackPanel Margin="0,0,24,0" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="{x:Static resx:ResUI.GbKillSwitch}" />
+                            <TextBlock
+                                Classes="caption"
+                                Text="{x:Static resx:ResUI.GbKillSwitchDesc}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            x:Name="togKillSwitch"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Static resx:ResUI.GbKillSwitch}"
+                            IsChecked="{Binding KillSwitchEnabled}" />
+                    </Grid>
                     <Button
                         x:Name="btnTunOptions"
                         Command="{Binding OptionSettingCmd}"

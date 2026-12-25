@@ -286,7 +286,7 @@ public class InnerFmt : BaseFmt
         RemoveEmptyJson(jsonObj);
         var jsonStr = JsonUtils.Serialize(jsonObj, false);
         var encodedStr = Utils.Base64Encode(jsonStr).Replace('+', '-').Replace('/', '_').Replace("=", "");
-        return $"{Global.InnerUriProtocol}{item.ConfigType.ToString().ToLower()}/{encodedStr}";
+        return $"{Global.InnerUriProtocol}{item.ConfigType.ToString().ToLowerInvariant()}/{encodedStr}";
     }
 
     private static string GetReproducibleExportId(string originalIndexId)

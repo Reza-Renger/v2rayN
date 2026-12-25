@@ -1217,7 +1217,7 @@ public class Utils
 
         if (coreType != null)
         {
-            tempPath = Path.Combine(tempPath, coreType.ToLower().ToString());
+            tempPath = Path.Combine(tempPath, coreType.ToLowerInvariant().ToString());
             if (!Directory.Exists(tempPath))
             {
                 Directory.CreateDirectory(tempPath);
