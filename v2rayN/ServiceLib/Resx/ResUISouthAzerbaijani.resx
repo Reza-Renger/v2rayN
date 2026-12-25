@@ -1,0 +1,2700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime ائنجودئد serialized .NET Framework اوبژئجت]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime ائنجودئد string representing a byte array form اوف the .NET Framework اوبژئجت]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BatchExportURLSuccessfully" xml:space="preserve">
+    <value>پایلاشیم کئچیدی موبادیله بوفئرینه اوغورلا ایخراج ائدیلدی</value>
+  </data>
+  <data name="CheckServerSettings" xml:space="preserve">
+    <value>کونفیقوراسیا یانلیشدیر، یوخلایین و یا یئنیدن سئچین</value>
+  </data>
+  <data name="ConfigurationFormatIncorrect" xml:space="preserve">
+    <value>کونفیقوراسیا فورماتی یانلیشدیر.</value>
+  </data>
+  <data name="CustomServerTips" xml:space="preserve">
+    <value>خصوصی کونفیقوراسیا تامامیله سیزین وئردیگینیز کونفیقوراسیایا اساسلانیر و بوتون پارامترلرله ایشله‌میر. سیستم پروکسیسیندن ایستیفاده ائتمک ایسته‌ییرسینیزسه، دینله‌مه پورتونو ال ایله دییشدیرین.</value>
+  </data>
+  <data name="Downloading" xml:space="preserve">
+    <value>ائندیریلیر...</value>
+  </data>
+  <data name="FailedConversionConfiguration" xml:space="preserve">
+    <value>کونفیقوراسیا فایلینی چئویرمک مومکون اولمادی</value>
+  </data>
+  <data name="FailedGenDefaultConfiguration" xml:space="preserve">
+    <value>ایستاندارد کونفیقوراسیا فایلینی یاراتماق مومکون اولمادی</value>
+  </data>
+  <data name="FailedGetDefaultConfiguration" xml:space="preserve">
+    <value>ایستاندارد کونفیقوراسیانی الده ائتمک مومکون اولمادی</value>
+  </data>
+  <data name="FailedImportedCustomServer" xml:space="preserve">
+    <value>کونفیقوراسیانی ایدخال ائتمک مومکون اولمادی</value>
+  </data>
+  <data name="FailedReadConfiguration" xml:space="preserve">
+    <value>کونفیقوراسیا فایلینی اوخوماق مومکون اولمادی</value>
+  </data>
+  <data name="FillCorrectServerPort" xml:space="preserve">
+    <value>پورتو دوزگون فورماتدا داخیل ائدین.</value>
+  </data>
+  <data name="FillLocalListeningPort" xml:space="preserve">
+    <value>یئرلی دینله‌مه پورتونو داخیل ائدین.</value>
+  </data>
+  <data name="FillPassword" xml:space="preserve">
+    <value>شیفره‌نی داخیل ائدین.</value>
+  </data>
+  <data name="FillServerAddress" xml:space="preserve">
+    <value>عونوانی داخیل ائدین.</value>
+  </data>
+  <data name="FillUUID" xml:space="preserve">
+    <value>ایستیفاده‌چی شیناسهونو داخیل ائدین.</value>
+  </data>
+  <data name="Incorrectconfiguration" xml:space="preserve">
+    <value>کونفیقوراسیا دوزگون دئییل، یوخلایین</value>
+  </data>
+  <data name="InitialConfiguration" xml:space="preserve">
+    <value>ایلکین کونفیقوراسیا</value>
+  </data>
+  <data name="IsLatestCore" xml:space="preserve">
+    <value>{0} {1} آرتیق یئنیدیر.</value>
+  </data>
+  <data name="IsLatestN" xml:space="preserve">
+    <value>{0} {1} آرتیق یئنیدیر.</value>
+  </data>
+  <data name="LvAddress" xml:space="preserve">
+    <value>عونوان</value>
+  </data>
+  <data name="LvEncryptionMethod" xml:space="preserve">
+    <value>تهلوکه‌سیزلیک</value>
+  </data>
+  <data name="LvPort" xml:space="preserve">
+    <value>پورت</value>
+  </data>
+  <data name="LvServiceType" xml:space="preserve">
+    <value>نؤوع</value>
+  </data>
+  <data name="LvSubscription" xml:space="preserve">
+    <value>ابونه‌لیک قروپو</value>
+  </data>
+  <data name="LvTodayDownloadDataAmount" xml:space="preserve">
+    <value>بو گون ائندیریلن ترافیک</value>
+  </data>
+  <data name="LvTodayUploadDataAmount" xml:space="preserve">
+    <value>بو گون گؤندریلن ترافیک</value>
+  </data>
+  <data name="LvTotalDownloadDataAmount" xml:space="preserve">
+    <value>عومومی ائندیریلن ترافیک</value>
+  </data>
+  <data name="LvTotalUploadDataAmount" xml:space="preserve">
+    <value>عومومی گؤندریلن ترافیک</value>
+  </data>
+  <data name="LvTransportProtocol" xml:space="preserve">
+    <value>اؤتورمه</value>
+  </data>
+  <data name="MsgDownloadV2rayCoreSuccessfully" xml:space="preserve">
+    <value>نووه اوغورلا ائندیریلدی</value>
+  </data>
+  <data name="MsgFailedImportSubscription" xml:space="preserve">
+    <value>ابونه‌لیک مضمونونو ایدخال ائتمک مومکون اولمادی</value>
+  </data>
+  <data name="MsgGetSubscriptionSuccessfully" xml:space="preserve">
+    <value>ابونه‌لیک مضمونو اوغورلا الده ائدیلدی</value>
+  </data>
+  <data name="MsgNoValidSubscription" xml:space="preserve">
+    <value>اعتبارلی ابونه‌لیک تعیین ائدیلمه‌ییب</value>
+  </data>
+  <data name="MsgParsingSuccessfully" xml:space="preserve">
+    <value>{0} اوغورلا حل ائدیلدی</value>
+  </data>
+  <data name="MsgStartGettingSubscriptions" xml:space="preserve">
+    <value>ابونه‌لیکلرین الده ائدیلمه‌سینه باشلانیلدی</value>
+  </data>
+  <data name="MsgStartUpdating" xml:space="preserve">
+    <value>{0} اوچون یئنیله‌مه باشلادیلیر...</value>
+  </data>
+  <data name="MsgSubscriptionDecodingFailed" xml:space="preserve">
+    <value>ابونه‌لیک مضمونو یانلیشدیر</value>
+  </data>
+  <data name="MsgUnpacking" xml:space="preserve">
+    <value>آرشیو آچیلیر...</value>
+  </data>
+  <data name="MsgUpdateSubscriptionEnd" xml:space="preserve">
+    <value>ابونه‌لیگین یئنیلنمه‌سی باشا چاتدی</value>
+  </data>
+  <data name="MsgUpdateSubscriptionStart" xml:space="preserve">
+    <value>ابونه‌لیگین یئنیلنمه‌سی باشلادی</value>
+  </data>
+  <data name="MsgUpdateV2rayCoreSuccessfully" xml:space="preserve">
+    <value>نووه اوغورلا یئنیلندی</value>
+  </data>
+  <data name="MsgUpdateV2rayCoreSuccessfullyMore" xml:space="preserve">
+    <value>نووه اوغورلا یئنیلندی! خیدمت یئنیدن باشلادیلیر...</value>
+  </data>
+  <data name="NonvmessOrssProtocol" xml:space="preserve">
+    <value>VMess و یا SS اولمایان پروتوکول</value>
+  </data>
+  <data name="NotFoundCore" xml:space="preserve">
+    <value>نووه فایلی (فایل آدی: {1}) قوولوقدا ({0}) تاپیلمادی. فایلی ائندیریب همین قوولوغا یئرلشدیرین. ائندیرمه عونوانی: {2}</value>
+  </data>
+  <data name="NoValidQRcodeFound" xml:space="preserve">
+    <value>اسکن تاماملاندی، اعتبارلی QR کود تاپیلمادی</value>
+  </data>
+  <data name="OperationFailed" xml:space="preserve">
+    <value>عملیات اوغورسوز اولدو، یوخلایین و یئنیدن جهد ائدین</value>
+  </data>
+  <data name="PleaseFillRemarks" xml:space="preserve">
+    <value>قئیدلری دولدورون</value>
+  </data>
+  <data name="PleaseSelectEncryption" xml:space="preserve">
+    <value>شیفره‌له‌مه اوصولونو سئچین</value>
+  </data>
+  <data name="PleaseSelectProtocol" xml:space="preserve">
+    <value>پروتوکول سئچین</value>
+  </data>
+  <data name="PleaseSelectServer" xml:space="preserve">
+    <value>اولجه کونفیقوراسیانی سئچین</value>
+  </data>
+  <data name="RemoveDuplicateServerResult" xml:space="preserve">
+    <value>تکرارلانان کونفیقوراسیالار سیلیندی. اول: {0}, سونرا: {1}.</value>
+  </data>
+  <data name="RemoveServer" xml:space="preserve">
+    <value>سیلمک ایسته‌دیگینیزه امینسینیز؟</value>
+  </data>
+  <data name="SaveClientConfigurationIn" xml:space="preserve">
+    <value>موشتری کونفیقوراسیا فایلی بورادا یاددا ساخلانیلیب: {0}</value>
+  </data>
+  <data name="StartService" xml:space="preserve">
+    <value>خیدمت باشلادیلیر ({0})...</value>
+  </data>
+  <data name="SuccessfulConfiguration" xml:space="preserve">
+    <value>اوغورلا کونفیقوراسیا ائدیلیب. {0}</value>
+  </data>
+  <data name="SuccessfullyImportedCustomServer" xml:space="preserve">
+    <value>خصوصی کونفیقوراسیا اوغورلا ایدخال ائدیلدی</value>
+  </data>
+  <data name="SuccessfullyImportedServerViaClipboard" xml:space="preserve">
+    <value>{0} کونفیقوراسیا موبادیله بوفئریندن ایدخال ائدیلدی</value>
+  </data>
+  <data name="SuccessfullyImportedServerViaScan" xml:space="preserve">
+    <value>پایلاشیم کئچیدی اوغورلا اسکن و ایدخال ائدیلدی</value>
+  </data>
+  <data name="TestMeOutput" xml:space="preserve">
+    <value>گئجیکمه: {0} ms, {1}</value>
+  </data>
+  <data name="OperationSuccess" xml:space="preserve">
+    <value>عملیات اوغورلا تاماملاندی</value>
+  </data>
+  <data name="PleaseSelectRules" xml:space="preserve">
+    <value>قایدالاری سئچین</value>
+  </data>
+  <data name="RemoveRules" xml:space="preserve">
+    <value>قایدالاری سیلمک ایسته‌دیگینیزه امینسینیز؟</value>
+  </data>
+  <data name="RoutingRuleDetailRequiredTips" xml:space="preserve">
+    <value>{0} مجبوری ساحه‌لردن بیریدیر.</value>
+  </data>
+  <data name="LvRemarks" xml:space="preserve">
+    <value>قئیدلر</value>
+  </data>
+  <data name="LvUrl" xml:space="preserve">
+    <value>URL (ایسته‌یه باغلی)</value>
+  </data>
+  <data name="LvCount" xml:space="preserve">
+    <value>سای</value>
+  </data>
+  <data name="MsgNeedUrl" xml:space="preserve">
+    <value>URL داخیل ائدین</value>
+  </data>
+  <data name="AddBatchRoutingRulesYesNo" xml:space="preserve">
+    <value>قایدالاری علاوه ائتمک ایسته‌ییرسینیز؟ علاوه ائتمک اوچون بلی، عوض ائتمک اوچون خئیر سئچین.</value>
+  </data>
+  <data name="MsgDownloadGeoFileSuccessfully" xml:space="preserve">
+    <value>Geo فایلی اوغورلا ائندیریلدی: {0}</value>
+  </data>
+  <data name="MsgInformationTitle" xml:space="preserve">
+    <value>معلومات</value>
+  </data>
+  <data name="LvCustomIcon" xml:space="preserve">
+    <value>خصوصی نیشان</value>
+  </data>
+  <data name="FillCorrectDNSText" xml:space="preserve">
+    <value>دوزگون خصوصی DNS داخیل ائدین</value>
+  </data>
+  <data name="TransportPathTip1" xml:space="preserve">
+    <value>*ws/http upgrade/xhttp یولو</value>
+  </data>
+  <data name="TransportPathTip2" xml:space="preserve">
+    <value>*h2 یولو</value>
+  </data>
+  <data name="TransportPathTip3" xml:space="preserve">
+    <value>*QUIC آچاری/KCP باشلانغیج دَیری</value>
+  </data>
+  <data name="TransportPathTip4" xml:space="preserve">
+    <value>gRPC خیدمت آدی</value>
+  </data>
+  <data name="TransportRequestHostTip1" xml:space="preserve">
+    <value>*http هوستلاری ویرگولله (,) آیریلیر</value>
+  </data>
+  <data name="TransportRequestHostTip2" xml:space="preserve">
+    <value>*ws/http upgrade/xhttp هوستو</value>
+  </data>
+  <data name="TransportRequestHostTip3" xml:space="preserve">
+    <value>*h2 هوستلاری ویرگولله (,) آیریلیر</value>
+  </data>
+  <data name="TransportRequestHostTip4" xml:space="preserve">
+    <value>*QUIC تهلوکه‌سیزلیگی</value>
+  </data>
+  <data name="TransportHeaderType1" xml:space="preserve">
+    <value>raw ماسکالاما نؤوعو</value>
+  </data>
+  <data name="TransportHeaderType2" xml:space="preserve">
+    <value>kcp ماسکالاما نؤوعو</value>
+  </data>
+  <data name="TransportHeaderType3" xml:space="preserve">
+    <value>QUIC ماسکالاما نؤوعو</value>
+  </data>
+  <data name="TransportHeaderType4" xml:space="preserve">
+    <value>gRPC رژیمی</value>
+  </data>
+  <data name="LvTLS" xml:space="preserve">
+    <value>TLS</value>
+  </data>
+  <data name="TransportPathTip5" xml:space="preserve">
+    <value>*kcp باشلانغیج دَیری</value>
+  </data>
+  <data name="RegisterGlobalHotkeyFailed" xml:space="preserve">
+    <value>قلوبال {0} کلاویاتورا قیسایولونو قئیدیاتا آلماق مومکون اولمادی، سبب: {1}</value>
+  </data>
+  <data name="RegisterGlobalHotkeySuccessfully" xml:space="preserve">
+    <value>قلوبال {0} کلاویاتورا قیسایولو اوغورلا قئیدیاتا آلیندی</value>
+  </data>
+  <data name="AllGroupServers" xml:space="preserve">
+    <value>هامیسی</value>
+  </data>
+  <data name="FillServerAddressCustom" xml:space="preserve">
+    <value>کونفیقوراسیانی ایدخال ائتمک اوچون فایل سئچین</value>
+  </data>
+  <data name="Speedtesting" xml:space="preserve">
+    <value>یوخلانیلیر...</value>
+  </data>
+  <data name="LabLAN" xml:space="preserve">
+    <value>LAN</value>
+  </data>
+  <data name="LabLocal" xml:space="preserve">
+    <value>یئرلی</value>
+  </data>
+  <data name="MsgServerTitle" xml:space="preserve">
+    <value>سوزگج، تطبیق ائتمک اوچون Enter دویمه‌سینی باسین</value>
+  </data>
+  <data name="menuCheckUpdate" xml:space="preserve">
+    <value>یئنیله‌مه‌لری یوخلا</value>
+  </data>
+  <data name="menuClose" xml:space="preserve">
+    <value>باغلا</value>
+  </data>
+  <data name="menuExit" xml:space="preserve">
+    <value>چیخ</value>
+  </data>
+  <data name="menuGlobalHotkeySetting" xml:space="preserve">
+    <value>قلوبال کلاویاتورا قیسایولو پارامترلری</value>
+  </data>
+  <data name="menuHelp" xml:space="preserve">
+    <value>کؤمک</value>
+  </data>
+  <data name="menuOptionSetting" xml:space="preserve">
+    <value>سئچیم پارامترلری</value>
+  </data>
+  <data name="menuPromotion" xml:space="preserve">
+    <value>تانیتیم</value>
+  </data>
+  <data name="menuReload" xml:space="preserve">
+    <value>یئنیدن یوکله</value>
+  </data>
+  <data name="menuRoutingSetting" xml:space="preserve">
+    <value>مارشروتلاشدیرما پارامترلری</value>
+  </data>
+  <data name="menuServers" xml:space="preserve">
+    <value>کونفیقوراسیا</value>
+  </data>
+  <data name="menuSetting" xml:space="preserve">
+    <value>پارامترلر</value>
+  </data>
+  <data name="menuSubGroupUpdate" xml:space="preserve">
+    <value>جاری ابونه‌لیگی پروکسیسیز یئنیله</value>
+  </data>
+  <data name="menuSubGroupUpdateViaProxy" xml:space="preserve">
+    <value>جاری ابونه‌لیگی پروکسی ایله یئنیله</value>
+  </data>
+  <data name="menuSubscription" xml:space="preserve">
+    <value>ابونه‌لیک قروپو</value>
+  </data>
+  <data name="menuSubSetting" xml:space="preserve">
+    <value>ابونه‌لیک قروپو پارامترلری</value>
+  </data>
+  <data name="menuSubUpdate" xml:space="preserve">
+    <value>ابونه‌لیکلری پروکسیسیز یئنیله</value>
+  </data>
+  <data name="menuSubUpdateViaProxy" xml:space="preserve">
+    <value>ابونه‌لیکلری پروکسی ایله یئنیله</value>
+  </data>
+  <data name="menuSystemproxy" xml:space="preserve">
+    <value>سیستم پروکسیسی</value>
+  </data>
+  <data name="menuSystemProxyClear" xml:space="preserve">
+    <value>سیستم پروکسیسینی تمیزله</value>
+  </data>
+  <data name="menuSystemProxyNothing" xml:space="preserve">
+    <value>سیستم پروکسیسینی دییشمه</value>
+  </data>
+  <data name="menuSystemProxyPac" xml:space="preserve">
+    <value>PAC رژیمی</value>
+  </data>
+  <data name="menuSystemProxySet" xml:space="preserve">
+    <value>سیستم پروکسیسینی تعیین ائت</value>
+  </data>
+  <data name="TbSettingsColor" xml:space="preserve">
+    <value>رنگ</value>
+  </data>
+  <data name="TbSettingsLanguage" xml:space="preserve">
+    <value>دیل (یئنیدن باشلاتما)</value>
+  </data>
+  <data name="menuAddServerViaClipboard" xml:space="preserve">
+    <value>پایلاشیم کئچیدلرینی موبادیله بوفئریندن ایدخال ائت</value>
+  </data>
+  <data name="menuAddServerViaScan" xml:space="preserve">
+    <value>ائکرانداکی QR کودو اسکن ائت</value>
+  </data>
+  <data name="menuCopyServer" xml:space="preserve">
+    <value>سئچیلنین صورتینی یارات</value>
+  </data>
+  <data name="menuRemoveDuplicateServer" xml:space="preserve">
+    <value>تکرارلانانلاری سیل</value>
+  </data>
+  <data name="menuRemoveServer" xml:space="preserve">
+    <value>سئچیلنلری سیل</value>
+  </data>
+  <data name="menuSetDefaultServer" xml:space="preserve">
+    <value>آکتیو اولاراق تعیین ائت</value>
+  </data>
+  <data name="menuClearServerStatistics" xml:space="preserve">
+    <value>بوتون خیدمت ایستاتیستیکاسینی تمیزله</value>
+  </data>
+  <data name="menuRealPingServer" xml:space="preserve">
+    <value>Real گئجیکمه‌نی یوخلا</value>
+  </data>
+  <data name="menuSortServerResult" xml:space="preserve">
+    <value>یوخلاما نتیجه‌سینه گؤره سیرالا</value>
+  </data>
+  <data name="menuSpeedServer" xml:space="preserve">
+    <value>ائندیرمه سرعتینی یوخلا</value>
+  </data>
+  <data name="menuTcpingServer" xml:space="preserve">
+    <value>tcping یوخلاماسی آپار</value>
+  </data>
+  <data name="menuExport2ClientConfig" xml:space="preserve">
+    <value>سئچیلنلری تام کونفیقوراسیا کیمی ایخراج ائت</value>
+  </data>
+  <data name="menuExport2ShareUrl" xml:space="preserve">
+    <value>پایلاشیم کئچیدینی موبادیله بوفئرینه ایخراج ائت</value>
+  </data>
+  <data name="menuAddCustomServer" xml:space="preserve">
+    <value>خصوصی کونفیقوراسیا علاوه ائت</value>
+  </data>
+  <data name="menuAddShadowsocksServer" xml:space="preserve">
+    <value>[Shadowsocks] علاوه ائت</value>
+  </data>
+  <data name="menuAddSocksServer" xml:space="preserve">
+    <value>[SOCKS] علاوه ائت</value>
+  </data>
+  <data name="menuAddTrojanServer" xml:space="preserve">
+    <value>[Trojan] علاوه ائت</value>
+  </data>
+  <data name="menuAddVlessServer" xml:space="preserve">
+    <value>[VLESS] علاوه ائت</value>
+  </data>
+  <data name="menuAddVmessServer" xml:space="preserve">
+    <value>[VMess] علاوه ائت</value>
+  </data>
+  <data name="menuSelectAll" xml:space="preserve">
+    <value>هامیسینی سئچ</value>
+  </data>
+  <data name="menuMsgViewClear" xml:space="preserve">
+    <value>هامیسینی تمیزله</value>
+  </data>
+  <data name="menuMsgViewCopy" xml:space="preserve">
+    <value>کوپیالا</value>
+  </data>
+  <data name="menuMsgViewCopyAll" xml:space="preserve">
+    <value>هامیسینی کوپیالا</value>
+  </data>
+  <data name="menuMsgViewSelectAll" xml:space="preserve">
+    <value>هامیسینی سئچ</value>
+  </data>
+  <data name="menuSubAdd" xml:space="preserve">
+    <value>علاوه ائت</value>
+  </data>
+  <data name="menuSubDelete" xml:space="preserve">
+    <value>سیل</value>
+  </data>
+  <data name="menuSubEdit" xml:space="preserve">
+    <value>رئداکته ائت</value>
+  </data>
+  <data name="menuSubShare" xml:space="preserve">
+    <value>پایلاش</value>
+  </data>
+  <data name="LvEnabled" xml:space="preserve">
+    <value>یئنیله‌مه‌نین آکتیولیگی</value>
+  </data>
+  <data name="LvSort" xml:space="preserve">
+    <value>سیرا</value>
+  </data>
+  <data name="LvUserAgent" xml:space="preserve">
+    <value>ایستیفاده‌چی عامیلی</value>
+  </data>
+  <data name="TbCancel" xml:space="preserve">
+    <value>لغو ائت</value>
+  </data>
+  <data name="TbConfirm" xml:space="preserve">
+    <value>تصدیق ائت</value>
+  </data>
+  <data name="GbTransport" xml:space="preserve">
+    <value>اؤتورمه</value>
+  </data>
+  <data name="TbAddress" xml:space="preserve">
+    <value>عونوان</value>
+  </data>
+  <data name="TbAllowInsecure" xml:space="preserve">
+    <value>تهلوکه‌سیز اولمایان علاقه‌یه ایجازه وئر</value>
+  </data>
+  <data name="TbAlpn" xml:space="preserve">
+    <value>ALPN</value>
+  </data>
+  <data name="TbAlterId" xml:space="preserve">
+    <value>آلترناتیو شیناسه</value>
+  </data>
+  <data name="TbFingerprint" xml:space="preserve">
+    <value>بارماق ایزی</value>
+  </data>
+  <data name="TbHeaderType" xml:space="preserve">
+    <value>ماسکالاما نؤوعو</value>
+  </data>
+  <data name="TbId" xml:space="preserve">
+    <value>UUID(id)</value>
+  </data>
+  <data name="TbNetwork" xml:space="preserve">
+    <value>اؤتورمه پروتوکولو (شبکه)</value>
+  </data>
+  <data name="TbPath" xml:space="preserve">
+    <value>یول</value>
+  </data>
+  <data name="TbPort" xml:space="preserve">
+    <value>پورت</value>
+  </data>
+  <data name="TbRemarks" xml:space="preserve">
+    <value>لقب (قئیدلر)</value>
+  </data>
+  <data name="TbSecurity" xml:space="preserve">
+    <value>شیفره‌له‌مه اوصولو (تهلوکه‌سیزلیک)</value>
+  </data>
+  <data name="TbSNI" xml:space="preserve">
+    <value>SNI</value>
+  </data>
+  <data name="TbStreamSecurity" xml:space="preserve">
+    <value>TLS</value>
+  </data>
+  <data name="TipNetwork" xml:space="preserve">
+    <value>*ایستاندارد دَیر raw</value>
+  </data>
+  <data name="TbCoreType" xml:space="preserve">
+    <value>نووه نؤوعو</value>
+  </data>
+  <data name="TbFlow5" xml:space="preserve">
+    <value>آخین</value>
+  </data>
+  <data name="TbGUID" xml:space="preserve">
+    <value>یارات</value>
+  </data>
+  <data name="TbId3" xml:space="preserve">
+    <value>شیفره</value>
+  </data>
+  <data name="TbId4" xml:space="preserve">
+    <value>شیفره (ایسته‌یه باغلی)</value>
+  </data>
+  <data name="TbId5" xml:space="preserve">
+    <value>UUID(id)</value>
+  </data>
+  <data name="TbSecurity3" xml:space="preserve">
+    <value>شیفره‌له‌مه</value>
+  </data>
+  <data name="TbSecurity4" xml:space="preserve">
+    <value>ایستیفاده‌چی (ایسته‌یه باغلی)</value>
+  </data>
+  <data name="TbSecurity5" xml:space="preserve">
+    <value>شیفره‌له‌مه</value>
+  </data>
+  <data name="TbPreSocksPort" xml:space="preserve">
+    <value>SOCKS پورتو</value>
+  </data>
+  <data name="TipPreSocksPort" xml:space="preserve">
+    <value>* بو دَیر تعیین ائدیلدیکدن سونرا سرعتین گؤستریلمه‌سی کیمی فونکسیالاری تامین ائتمک اوچون Xray/sing-box(Tun) واسیطه‌سیله SOCKS خیدمتی باشلادیلاجاق</value>
+  </data>
+  <data name="TbBrowse" xml:space="preserve">
+    <value>فایل سئچ</value>
+  </data>
+  <data name="TbEdit" xml:space="preserve">
+    <value>رئداکته ائت</value>
+  </data>
+  <data name="TbSettingsAdvancedProtocol" xml:space="preserve">
+    <value>علاوه پروکسی پارامترلری، پروتوکول سئچیمی (ایسته‌یه باغلی)</value>
+  </data>
+  <data name="TbSettingsAllowLAN" xml:space="preserve">
+    <value>LAN شبکه‌سیندن علاقه‌لره ایجازه وئر</value>
+  </data>
+  <data name="TbSettingsAutoHideStartup" xml:space="preserve">
+    <value>باشلانغیجدا اوتوماتیک گیزلت</value>
+  </data>
+  <data name="TbSettingsAutoUpdateInterval" xml:space="preserve">
+    <value>Geo فایللارینین اوتوماتیک یئنیلنمه اینتروالی (ساعات)</value>
+  </data>
+  <data name="TbSettingsCore" xml:space="preserve">
+    <value>نووه: اساس پارامترلر</value>
+  </data>
+  <data name="TbCustomDnsRay" xml:space="preserve">
+    <value>V2ray اوچون خصوصی DNS</value>
+  </data>
+  <data name="TbSettingsCoreKcp" xml:space="preserve">
+    <value>نووه: KCP پارامترلری</value>
+  </data>
+  <data name="TbSettingsCoreType" xml:space="preserve">
+    <value>نووه نؤوعو پارامترلری</value>
+  </data>
+  <data name="TbSettingsDefAllowInsecure" xml:space="preserve">
+    <value>تهلوکه‌سیز اولمایان علاقه‌یه ایجازه وئر</value>
+  </data>
+  <data name="TbSettingsDomainStrategy4Freedom" xml:space="preserve">
+    <value>Freedom چیخیشی اوچون دومئن ایستراتژیاسی</value>
+  </data>
+  <data name="TbSettingsEnableAutoAdjustMainLvColWidth" xml:space="preserve">
+    <value>ابونه‌لیک یئنیلندیکدن سونرا سوتون ائنینی اوتوماتیک تنظیمله</value>
+  </data>
+  <data name="TbSettingsEnableCheckPreReleaseUpdate" xml:space="preserve">
+    <value>ایلکین بوراخیلیشلاری یوخلا</value>
+  </data>
+  <data name="TbSettingsEnableUpdateViaProxy" xml:space="preserve">
+    <value>پروکسی واسیطه‌سیله یئنیله</value>
+  </data>
+  <data name="TbSettingsException" xml:space="preserve">
+    <value>ایستیثنا</value>
+  </data>
+  <data name="TbSettingsExceptionTip" xml:space="preserve">
+    <value>ایستیثنالار: آشاغیداکیلارلا باشلایان عونوانلار اوچون پروکسی سروردن ایستیفاده ائتمه‌یین. گیریشلری نؤقطه‌لی ویرگولله (;) آییرین.</value>
+  </data>
+  <data name="TbSettingsDisplayRealTimeSpeed" xml:space="preserve">
+    <value>سرعتی real واختدا گؤستر (یئنیدن باشلاتما طلب اولونور)</value>
+  </data>
+  <data name="TbSettingsKeepOlderDedupl" xml:space="preserve">
+    <value>تکرارلانانلاری سیلرکن کؤهنه گیریشلری ساخلا</value>
+  </data>
+  <data name="TbSettingsLogEnabled" xml:space="preserve">
+    <value>ژورنالی آکتیو ائت</value>
+  </data>
+  <data name="TbSettingsLogLevel" xml:space="preserve">
+    <value>ژورنال سویه‌سی</value>
+  </data>
+  <data name="TbSettingsMuxEnabled" xml:space="preserve">
+    <value>Mux مولتیپلکسلشدیرمه‌سینی آکتیو ائت</value>
+  </data>
+  <data name="TbSettingsN" xml:space="preserve">
+    <value>gorbeNG پارامترلری</value>
+  </data>
+  <data name="TbSettingsPass" xml:space="preserve">
+    <value>دوغرولاما شیفره‌سی</value>
+  </data>
+  <data name="TbSettingsSetUWP" xml:space="preserve">
+    <value>Win10 UWP گئری دؤوره گیریشینی تعیین ائت</value>
+  </data>
+  <data name="TbSettingsSniffingEnabled" xml:space="preserve">
+    <value>ترافیک آشکارلاماسینی آکتیو ائت</value>
+  </data>
+  <data name="TbSettingsSocksPort" xml:space="preserve">
+    <value>قاریشیق پورت</value>
+  </data>
+  <data name="TbSettingsStartBoot" xml:space="preserve">
+    <value>سیستم آچیلارکن باشلات</value>
+  </data>
+  <data name="TbSettingsStatistics" xml:space="preserve">
+    <value>ترافیک ایستاتیستیکاسینی آکتیو ائت (یئنیدن باشلاتما طلب اولونور)</value>
+  </data>
+  <data name="TbSettingsSubConvert" xml:space="preserve">
+    <value>ابونه‌لیگین چئوریلمه‌سی اوچون URL</value>
+  </data>
+  <data name="TbSettingsSystemproxy" xml:space="preserve">
+    <value>سیستم پروکسیسی پارامترلری</value>
+  </data>
+  <data name="TbSettingsUdpEnabled" xml:space="preserve">
+    <value>UDP-نی آکتیو ائت</value>
+  </data>
+  <data name="TbSettingsUser" xml:space="preserve">
+    <value>دوغرولاما ایستیفاده‌چیسی</value>
+  </data>
+  <data name="TbClearSystemProxy" xml:space="preserve">
+    <value>سیستم پروکسیسینی تمیزله</value>
+  </data>
+  <data name="TbDisplayGUI" xml:space="preserve">
+    <value>قرافیک اینترفیسی گؤستر</value>
+  </data>
+  <data name="TbGlobalHotkeySetting" xml:space="preserve">
+    <value>قلوبال کلاویاتورا قیسایولو پارامترلری</value>
+  </data>
+  <data name="TbGlobalHotkeySettingTip" xml:space="preserve">
+    <value>کلاویاتورا دویمه‌لرینی باساراق بیرباشا تعیین ائدین؛ یئنیدن باشلادیلدیقدان سونرا قووه‌یه مینیر</value>
+  </data>
+  <data name="TbNotChangeSystemProxy" xml:space="preserve">
+    <value>سیستم پروکسیسینی دییشمه</value>
+  </data>
+  <data name="TbReset" xml:space="preserve">
+    <value>صیفیرلا</value>
+  </data>
+  <data name="TbSetSystemProxy" xml:space="preserve">
+    <value>سیستم پروکسیسینی تعیین ائت</value>
+  </data>
+  <data name="TbSystemProxyPac" xml:space="preserve">
+    <value>PAC رژیمی</value>
+  </data>
+  <data name="menuShareServer" xml:space="preserve">
+    <value>پایلاش</value>
+  </data>
+  <data name="menuRouting" xml:space="preserve">
+    <value>مارشروتلاشدیرما</value>
+  </data>
+  <data name="NotRunAsAdmin" xml:space="preserve">
+    <value>مودیر کیمی باشلادیلماییب</value>
+  </data>
+  <data name="RunAsAdmin" xml:space="preserve">
+    <value>مودیر کیمی باشلات</value>
+  </data>
+  <data name="menuMoveBottom" xml:space="preserve">
+    <value>ان آشاغییا کؤچور</value>
+  </data>
+  <data name="menuMoveDown" xml:space="preserve">
+    <value>آشاغی کؤچور</value>
+  </data>
+  <data name="menuMoveTop" xml:space="preserve">
+    <value>ان یوخارییا کؤچور</value>
+  </data>
+  <data name="menuMoveUp" xml:space="preserve">
+    <value>یوخاری کؤچور</value>
+  </data>
+  <data name="MsgFilterTitle" xml:space="preserve">
+    <value>سوزگج، مونتظم ایفاده‌لری دستکله‌ییر</value>
+  </data>
+  <data name="menuWebsiteItem" xml:space="preserve">
+    <value>{0} وبسایتی</value>
+  </data>
+  <data name="menuRoutingAdvancedAdd" xml:space="preserve">
+    <value>علاوه ائت</value>
+  </data>
+  <data name="menuRoutingAdvancedImportRules" xml:space="preserve">
+    <value>قایدالاری ایدخال ائت</value>
+  </data>
+  <data name="menuRoutingAdvancedRemove" xml:space="preserve">
+    <value>سئچیلنلری سیل</value>
+  </data>
+  <data name="menuRoutingAdvancedSetDefault" xml:space="preserve">
+    <value>آکتیو قایدا اولاراق تعیین ائت</value>
+  </data>
+  <data name="TbdomainStrategy" xml:space="preserve">
+    <value>دومئن ایستراتژیاسی</value>
+  </data>
+  <data name="TbRoutingTabRuleList" xml:space="preserve">
+    <value>اولجه‌دن تعیین ائدیلمیش قایدا دستلرینین سیاهیسی</value>
+  </data>
+  <data name="TbRoutingTips" xml:space="preserve">
+    <value>*قایدالاری ویرگولله (,) آییرین؛ ویرگولون اؤزونو یازماق اوچون &lt;COMMA&gt; ایشاره‌سیندن ایستیفاده ائدین؛ قایدانی نظره آلماماق اوچون اولینه # علاوه ائدین</value>
+  </data>
+  <data name="menuImportRulesFromClipboard" xml:space="preserve">
+    <value>قایدالاری موبادیله بوفئریندن ایدخال ائت</value>
+  </data>
+  <data name="menuImportRulesFromFile" xml:space="preserve">
+    <value>قایدالاری فایلدان ایدخال ائت</value>
+  </data>
+  <data name="menuImportRulesFromUrl" xml:space="preserve">
+    <value>قایدالاری ابونه‌لیک URL-ایندن ایدخال ائت</value>
+  </data>
+  <data name="menuRoutingRuleSetting" xml:space="preserve">
+    <value>قایدا پارامترلری</value>
+  </data>
+  <data name="menuRuleAdd" xml:space="preserve">
+    <value>قایدا علاوه ائت</value>
+  </data>
+  <data name="menuRuleExportSelected" xml:space="preserve">
+    <value>سئچیلمیش قایدالاری ایخراج ائت</value>
+  </data>
+  <data name="menuRuleList" xml:space="preserve">
+    <value>قایدا سیاهیسی</value>
+  </data>
+  <data name="menuRuleRemove" xml:space="preserve">
+    <value>قایدانی سیل</value>
+  </data>
+  <data name="menuRoutingRuleDetailsSetting" xml:space="preserve">
+    <value>مارشروتلاشدیرما قایداسینین تفرعات پارامترلری</value>
+  </data>
+  <data name="TbAutoSort" xml:space="preserve">
+    <value>یاددا ساخلانارکن دومئن، IP و پروسس اوتوماتیک سیرالانیر</value>
+  </data>
+  <data name="TbRuleobjectDoc" xml:space="preserve">
+    <value>قایدا اوبیئکتی سندلری</value>
+  </data>
+  <data name="TbDnsObjectDoc" xml:space="preserve">
+    <value>DNS اوبیئکتینی دولدورون؛ سندلره باخماق اوچون کلیکله‌یین</value>
+  </data>
+  <data name="SubUrlTips" xml:space="preserve">
+    <value>قروپ اوچون بورانی بوش ساخلایین</value>
+  </data>
+  <data name="TipChangeRouting" xml:space="preserve">
+    <value>مارشروتلاشدیرما پارامتری دییشدیریلدی</value>
+  </data>
+  <data name="TipChangeSystemProxy" xml:space="preserve">
+    <value>سیستم پروکسیسی پارامتری دییشدیریلدی</value>
+  </data>
+  <data name="TbSettingsRouteOnly" xml:space="preserve">
+    <value>یالنیز مارشروتلاشدیرما</value>
+  </data>
+  <data name="TbSettingsNotProxyLocalAddress" xml:space="preserve">
+    <value>یئرلی (intranet) عونوانلار اوچون پروکسی سرورلردن ایستیفاده ائتمه</value>
+  </data>
+  <data name="menuMixedTestServer" xml:space="preserve">
+    <value>بیر کلیکله گئجیکمه و سرعت اوزره چوخسایلی یوخلاما آپار (Ctrl+E)</value>
+  </data>
+  <data name="LvTestDelay" xml:space="preserve">
+    <value>گئجیکمه (ms)</value>
+  </data>
+  <data name="LvTestSpeed" xml:space="preserve">
+    <value>سرعت (MB/s)</value>
+  </data>
+  <data name="FailedToRunCore" xml:space="preserve">
+    <value>نووه‌نی باشلاتماق مومکون اولمادی، بیلدیریشده‌کی معلوماتی یوخلایین</value>
+  </data>
+  <data name="LvFilter" xml:space="preserve">
+    <value>قئیدلر اوچون مونتظم ایفاده سوزگجی</value>
+  </data>
+  <data name="TbDisplayLog" xml:space="preserve">
+    <value>ژورنالی گؤستر</value>
+  </data>
+  <data name="TbEnableTunAs" xml:space="preserve">
+    <value>Tun رژیمینی آکتیو ائت</value>
+  </data>
+  <data name="TbSettingsNewPort4LAN" xml:space="preserve">
+    <value>LAN اوچون یئنی پورت</value>
+  </data>
+  <data name="TbSettingsTunMode" xml:space="preserve">
+    <value>Tun رژیمی پارامترلری</value>
+  </data>
+  <data name="menuMoveToGroup" xml:space="preserve">
+    <value>قروپا کؤچور</value>
+  </data>
+  <data name="TbSettingsEnableDragDropSort" xml:space="preserve">
+    <value>کونفیقوراسیالاری سوروکله‌ییب بوراخماقلا سیرالاماغی آکتیو ائت (یئنیدن باشلاتما طلب اولونور)</value>
+  </data>
+  <data name="TbAutoRefresh" xml:space="preserve">
+    <value>اوتوماتیک یئنیله</value>
+  </data>
+  <data name="SpeedtestingSkip" xml:space="preserve">
+    <value>یوخلامانی اؤتور</value>
+  </data>
+  <data name="menuEditServer" xml:space="preserve">
+    <value>پروفایلی رئداکته ائت </value>
+  </data>
+  <data name="TbSettingsDoubleClick2Activate" xml:space="preserve">
+    <value>کونفیقوراسیایا ایکی دفعه کلیکله‌دیکده اونو آکتیو ائت</value>
+  </data>
+  <data name="SpeedtestingCompleted" xml:space="preserve">
+    <value>یوخلاما تاماملاندی</value>
+  </data>
+  <data name="TbSettingsDefFingerprint" xml:space="preserve">
+    <value>ایستاندارد TLS بارماق ایزی</value>
+  </data>
+  <data name="TbSettingsDefUserAgent" xml:space="preserve">
+    <value>ایستیفاده‌چی عامیلی</value>
+  </data>
+  <data name="TbSettingsDefUserAgentTips" xml:space="preserve">
+    <value>بو پارامتر یالنیز raw/http, ws, gRPC و xhttp اوچون تطبیق اولونور</value>
+  </data>
+  <data name="TbSettingsCurrentFontFamily" xml:space="preserve">
+    <value>قلم عاییله‌سی (یئنیدن باشلاتما طلب اولونور)</value>
+  </data>
+  <data name="TbSettingsCurrentFontFamilyTip" xml:space="preserve">
+    <value>قلمین TTF/TTC فایلینی gui Fonts قوولوغونا کوپیالایین؛ پارامترلر پنجره‌سینی یئنیدن آچین</value>
+  </data>
+  <data name="TbSettingsSocksPortTip" xml:space="preserve">
+    <value>PAC پورتو = +3; Xray API پورتو = +4; mihomo API پورتو = +5;</value>
+  </data>
+  <data name="TbSettingsStartBootTip" xml:space="preserve">
+    <value>بونو مودیر صلاحیتلری ایله تعیین ائدین، باشلانغیجدان سونرا مودیر صلاحیتلری الده ائدیلیر</value>
+  </data>
+  <data name="TbSettingsFontSize" xml:space="preserve">
+    <value>قلم اؤلچوسو</value>
+  </data>
+  <data name="TbSettingsSpeedTestTimeout" xml:space="preserve">
+    <value>سرعت یوخلاماسیندا هر سیناق اوچون گؤزله‌مه مودتی</value>
+  </data>
+  <data name="TbSettingsSpeedTestUrl" xml:space="preserve">
+    <value>سرعت یوخلاماسی URL-ی</value>
+  </data>
+  <data name="menuMoveTo" xml:space="preserve">
+    <value>یوخاری و آشاغی کؤچور</value>
+  </data>
+  <data name="TbPublicKey" xml:space="preserve">
+    <value>آچیق آچار</value>
+  </data>
+  <data name="TbShortId" xml:space="preserve">
+    <value>قیسا شیناسه</value>
+  </data>
+  <data name="TbSpiderX" xml:space="preserve">
+    <value>Spider X</value>
+  </data>
+  <data name="TbSettingsEnableHWA" xml:space="preserve">
+    <value>آپارات سرعتلندیرمه‌سینی آکتیو ائت (یئنیدن باشلاتما طلب اولونور)</value>
+  </data>
+  <data name="SpeedtestingWait" xml:space="preserve">
+    <value>گؤزله‌نیلیر...</value>
+  </data>
+  <data name="SpeedtestingPressEscToExit" xml:space="preserve">
+    <value>یوخلامانی دایاندیرماق اوچون ESC دویمه‌سینی باسین</value>
+  </data>
+  <data name="TipDisplayLog" xml:space="preserve">
+    <value>گؤزله‌نیلمز علاقه کسیلمه‌سی باش وئردیکده سؤندورون</value>
+  </data>
+  <data name="MsgSkipSubscriptionUpdate" xml:space="preserve">
+    <value>یئنیله‌مه‌لر آکتیو دئییل، بو ابونه‌لیک اؤتورولور</value>
+  </data>
+  <data name="menuRebootAsAdmin" xml:space="preserve">
+    <value>مودیر کیمی یئنیدن باشلات</value>
+  </data>
+  <data name="LvMoreUrl" xml:space="preserve">
+    <value>علاوه URL-لری ویرگولله آییرین؛ ابونه‌لیگین چئوریلمه‌سی ایشله‌مه‌یه‌جک</value>
+  </data>
+  <data name="SpeedDisplayText" xml:space="preserve">
+    <value>{0} : {1}/s↑ | {2}/s↓</value>
+  </data>
+  <data name="LvAutoUpdateInterval" xml:space="preserve">
+    <value>اوتوماتیک یئنیلنمه اینتروالی (دقیقه)</value>
+  </data>
+  <data name="TbSettingsLogEnabledToFile" xml:space="preserve">
+    <value>فایلا ژورنال یازیلماسینی آکتیو ائت</value>
+  </data>
+  <data name="LvConvertTarget" xml:space="preserve">
+    <value>چئوریلمه‌نین هدف نؤوعو</value>
+  </data>
+  <data name="LvConvertTargetTip" xml:space="preserve">
+    <value>چئوریلمه طلب اولونمورسا، بوش ساخلایین</value>
+  </data>
+  <data name="menuDNSSetting" xml:space="preserve">
+    <value>DNS پارامترلری</value>
+  </data>
+  <data name="TbCustomDnsSingbox" xml:space="preserve">
+    <value>sing-box اوچون خصوصی DNS</value>
+  </data>
+  <data name="TbDnsSingboxObjectDoc" xml:space="preserve">
+    <value>DNS قورولوشونو دولدورون؛ سنده باخماق اوچون کلیکله‌یین</value>
+  </data>
+  <data name="TbSettingDnsImportDefConfig" xml:space="preserve">
+    <value>ایستاندارد DNS کونفیقوراسیاسینی ایدخال ائتمک اوچون کلیکله</value>
+  </data>
+  <data name="TbdomainStrategy4Singbox" xml:space="preserve">
+    <value>sing-box دومئن ایستراتژیاسی</value>
+  </data>
+  <data name="TbSettingsMux4SboxProtocol" xml:space="preserve">
+    <value>sing-box Mux پروتوکولو</value>
+  </data>
+  <data name="TbSettingsMux4RayConcurrency" xml:space="preserve">
+    <value>Xray Mux پارالللیک سایی</value>
+  </data>
+  <data name="TbSettingsMux4RayXudpConcurrency" xml:space="preserve">
+    <value>Xray Mux XUDP پارالللیک سایی</value>
+  </data>
+  <data name="TbSettingsMux4RayXudpProxyUDP443" xml:space="preserve">
+    <value>Xray Mux XUDP پروکسی UDP443</value>
+  </data>
+  <data name="TbRoutingRuleProcess" xml:space="preserve">
+    <value>پروسس (Linux/ویندوز)</value>
+  </data>
+  <data name="TbRoutingRuleIP" xml:space="preserve">
+    <value>IP و یا IP CIDR</value>
+  </data>
+  <data name="TbRoutingRuleDomain" xml:space="preserve">
+    <value>دومئن</value>
+  </data>
+  <data name="menuAddHysteria2Server" xml:space="preserve">
+    <value>[Hysteria2] علاوه ائت</value>
+  </data>
+  <data name="TbSettingsHysteriaBandwidth" xml:space="preserve">
+    <value>Hysteria ماکسیموم اؤتورمه قابیلیتی (گؤندرمه/ائندیرمه)</value>
+  </data>
+  <data name="TbSettingsUseSystemHosts" xml:space="preserve">
+    <value>سیستمین hosts فایلیندان ایستیفاده ائت</value>
+  </data>
+  <data name="menuAddTuicServer" xml:space="preserve">
+    <value>[TUIC] علاوه ائت</value>
+  </data>
+  <data name="TbHeaderType8" xml:space="preserve">
+    <value>شبکه سیخلیغینا نظارت</value>
+  </data>
+  <data name="TbHttpOutboundHeaders" xml:space="preserve">
+    <value>HTTP باشلیقلاری</value>
+  </data>
+  <data name="TipHttpOutboundHeaders" xml:space="preserve">
+    <value>چیخان HTTP سورغولارینین خصوصی باشلیقلاری، دَیرلری سطیر و یا سطیر ماسیوی اولان JSON اوبیئکتی شکلینده.</value>
+  </data>
+  <data name="LvPrevProfile" xml:space="preserve">
+    <value>اولکی پروکسینین قئیدلری</value>
+  </data>
+  <data name="LvNextProfile" xml:space="preserve">
+    <value>نؤوبه‌تی پروکسینین قئیدلری</value>
+  </data>
+  <data name="LvPrevProfileTip" xml:space="preserve">
+    <value>کونفیقوراسیا قئیدلرینین مؤوجود و یگانه اولدوغونا امین اولون</value>
+  </data>
+  <data name="TbSettingsTunAutoRoute" xml:space="preserve">
+    <value>اوتوماتیک مارشروتلاشدیرما</value>
+  </data>
+  <data name="TbSettingsTunStrictRoute" xml:space="preserve">
+    <value>سرت مارشروتلاشدیرما</value>
+  </data>
+  <data name="TbSettingsTunStack" xml:space="preserve">
+    <value>استک</value>
+  </data>
+  <data name="TbSettingsTunDnsMode" xml:space="preserve">
+    <value>DNS رژیمی</value>
+  </data>
+  <data name="TbMtu" xml:space="preserve">
+    <value>MTU</value>
+  </data>
+  <data name="TbSettingsEnableIPv6Address" xml:space="preserve">
+    <value>IPv6 عونوانینی آکتیو ائت</value>
+  </data>
+  <data name="menuAddWireguardServer" xml:space="preserve">
+    <value>[WireGuard] علاوه ائت</value>
+  </data>
+  <data name="TbPrivateKey" xml:space="preserve">
+    <value>مخفی آچار</value>
+  </data>
+  <data name="TbReserved" xml:space="preserve">
+    <value>احتیاطدا ساخلانیلمیش</value>
+  </data>
+  <data name="TbLocalAddress" xml:space="preserve">
+    <value>عونوان (IPv4, IPv6)</value>
+  </data>
+  <data name="TbPath7" xml:space="preserve">
+    <value>obfs شیفره‌سی</value>
+  </data>
+  <data name="TbAutoScrollToEnd" xml:space="preserve">
+    <value>اوتوماتیک سونا سوروشدور</value>
+  </data>
+  <data name="TbSettingsSpeedPingTestUrl" xml:space="preserve">
+    <value>سرعتلی پینگ یوخلاماسی URL-ی</value>
+  </data>
+  <data name="SpeedtestingStop" xml:space="preserve">
+    <value>یوخلاما دایاندیریلیر...</value>
+  </data>
+  <data name="TransportRequestHostTip5" xml:space="preserve">
+    <value>gRPC خیدمت عونوانی</value>
+  </data>
+  <data name="menuAddHttpServer" xml:space="preserve">
+    <value>[HTTP] علاوه ائت</value>
+  </data>
+  <data name="TbSettingsEnableFragment" xml:space="preserve">
+    <value>فراقمئنتلشدیرمه‌نی آکتیو ائت</value>
+  </data>
+  <data name="TbSettingsFragmentPackets" xml:space="preserve">
+    <value>فراقمئنتلشدیریله‌جک پاکتلر</value>
+  </data>
+  <data name="TbSettingsFragmentPacketsTip" xml:space="preserve">
+    <value>فراقمئنتلشدیریله‌جک پاکتلر: tlshello (TLS ClientHello) و یا 1-1 ایله 1-5 آراسی (ایلک N TCP پاکتی)</value>
+  </data>
+  <data name="TbSettingsFragmentLength" xml:space="preserve">
+    <value>فراقمئنت اوزونلوغو</value>
+  </data>
+  <data name="TbSettingsFragmentLengthTip" xml:space="preserve">
+    <value>بایتلا فراقمئنت اؤلچوسو آرالیغی (مثلاً، 50-100). بیرینجی دَیر &lt;= ایکینجی دَیر اولمالیدیر. بوش = ایستاندارد.</value>
+  </data>
+  <data name="TbSettingsFragmentInterval" xml:space="preserve">
+    <value>فراقمئنت اینتروالی</value>
+  </data>
+  <data name="TbSettingsFragmentIntervalTip" xml:space="preserve">
+    <value>فراقمئنتلر آراسیندا ms ایله گئجیکمه (مثلاً، 10-20). آرالیق 1-100. بیرینجی دَیر &lt;= ایکینجی دَیر اولمالیدیر. بوش = ایستاندارد.</value>
+  </data>
+  <data name="TbSettingsFragmentMaxSplit" xml:space="preserve">
+    <value>ماکسیموم بؤلونمه سایی</value>
+  </data>
+  <data name="TbSettingsFragmentMaxSplitTip" xml:space="preserve">
+    <value>هر پاکت اوچون ماکسیموم فراقمئنت سایی (0-10000, 0 = محدودیتسیز). یالنیز Xray. بوش = ایستاندارد.</value>
+  </data>
+  <data name="TbSettingsFragmentFallbackDelay" xml:space="preserve">
+    <value>احتیاط گئجیکمه</value>
+  </data>
+  <data name="TbSettingsFragmentFallbackDelayTip" xml:space="preserve">
+    <value>ACK آشکارلاماسی مومکون اولمادیقدا احتیاط گئجیکمه (مثلاً، 500ms). یالنیز sing-box. بوش = ایستاندارد.</value>
+  </data>
+  <data name="FillFragmentParameterError" xml:space="preserve">
+    <value>آرالیق فورماتی یانلیشدیر. 'باشلانغیجسون' فورماتیندان ایستیفاده ائدین (مثلاً، 50-100).</value>
+  </data>
+  <data name="TbSettingsEnableCacheFile4Sbox" xml:space="preserve">
+    <value>sing-box اوچون کش فایلینی آکتیو ائت (قایدا دستی فایللاری)</value>
+  </data>
+  <data name="LvCustomRulesetPath4Singbox" xml:space="preserve">
+    <value>sing-box اوچون خصوصی قایدا دستی</value>
+  </data>
+  <data name="NeedRebootTips" xml:space="preserve">
+    <value>عملیات اوغورلا تاماملاندی. تطبیقی یئنیدن باشلاتماق اوچون پارامترلر منوسونا کلیکله‌یین.</value>
+  </data>
+  <data name="menuOpenTheFileLocation" xml:space="preserve">
+    <value>ساخلاما یئرینی آچ</value>
+  </data>
+  <data name="TbSorting" xml:space="preserve">
+    <value>سیرالاما</value>
+  </data>
+  <data name="TbSortingChain" xml:space="preserve">
+    <value>زنجیر</value>
+  </data>
+  <data name="TbSortingDefault" xml:space="preserve">
+    <value>ایستاندارد</value>
+  </data>
+  <data name="TbSortingDelay" xml:space="preserve">
+    <value>گئجیکمه</value>
+  </data>
+  <data name="TbSortingDownSpeed" xml:space="preserve">
+    <value>ائندیرمه سرعتی</value>
+  </data>
+  <data name="TbSortingDownTraffic" xml:space="preserve">
+    <value>ائندیرمه ترافیکی</value>
+  </data>
+  <data name="TbSortingHost" xml:space="preserve">
+    <value>هوست</value>
+  </data>
+  <data name="TbSortingName" xml:space="preserve">
+    <value>آد</value>
+  </data>
+  <data name="TbSortingNetwork" xml:space="preserve">
+    <value>شبکه</value>
+  </data>
+  <data name="TbSortingTime" xml:space="preserve">
+    <value>واخت</value>
+  </data>
+  <data name="TbSortingType" xml:space="preserve">
+    <value>نؤوع</value>
+  </data>
+  <data name="TbSortingUpSpeed" xml:space="preserve">
+    <value>گؤندرمه سرعتی</value>
+  </data>
+  <data name="TbSortingUpTraffic" xml:space="preserve">
+    <value>گؤندرمه ترافیکی</value>
+  </data>
+  <data name="TbConnections" xml:space="preserve">
+    <value>علاقه‌لر</value>
+  </data>
+  <data name="menuConnectionClose" xml:space="preserve">
+    <value>علاقه‌نی باغلا</value>
+  </data>
+  <data name="menuConnectionCloseAll" xml:space="preserve">
+    <value>بوتون علاقه‌لری باغلا</value>
+  </data>
+  <data name="TbProxies" xml:space="preserve">
+    <value>پروکسیلر</value>
+  </data>
+  <data name="menuRulemode" xml:space="preserve">
+    <value>قایدا رژیمی</value>
+  </data>
+  <data name="menuModeDirect" xml:space="preserve">
+    <value>بیرباشا</value>
+  </data>
+  <data name="menuModeGlobal" xml:space="preserve">
+    <value>قلوبال</value>
+  </data>
+  <data name="menuModeNothing" xml:space="preserve">
+    <value>دییشمه</value>
+  </data>
+  <data name="menuModeRule" xml:space="preserve">
+    <value>قایدا</value>
+  </data>
+  <data name="menuDelaytest" xml:space="preserve">
+    <value>گئجیکمه‌نی یوخلا</value>
+  </data>
+  <data name="menuProxiesDelaytestPart" xml:space="preserve">
+    <value>دویونلرین بیر حیصه‌سینین گئجیکمه‌سینی یوخلا</value>
+  </data>
+  <data name="menuProxiesReload" xml:space="preserve">
+    <value>پروکسیلری یئنیله</value>
+  </data>
+  <data name="menuProxiesSelectActivity" xml:space="preserve">
+    <value>آکتیو دویونو سئچ</value>
+  </data>
+  <data name="TbSettingsDomainStrategy4Out" xml:space="preserve">
+    <value>چیخیش اوچون ایستاندارد دومئن ایستراتژیاسی</value>
+  </data>
+  <data name="TbSettingsMainGirdOrientation" xml:space="preserve">
+    <value>اساس دوزومون ایستیقامتی (یئنیدن باشلاتما طلب اولونور)</value>
+  </data>
+  <data name="TbSettingsDomainDNSAddress" xml:space="preserve">
+    <value>چیخیش DNS عونوانی</value>
+  </data>
+  <data name="menuProfileAutofitColumnWidth" xml:space="preserve">
+    <value>سوتون ائنینی اوتوماتیک تنظیمله</value>
+  </data>
+  <data name="menuExport2ShareUrlBase64" xml:space="preserve">
+    <value>Base64 ایله کودلاشدیریلمیش پایلاشیم کئچیدلرینی موبادیله بوفئرینه ایخراج ائت</value>
+  </data>
+  <data name="menuExport2ClientConfigClipboard" xml:space="preserve">
+    <value>سئچیلنلری تام کونفیقوراسیا کیمی موبادیله بوفئرینه ایخراج ائت</value>
+  </data>
+  <data name="menuShowOrHideMainWindow" xml:space="preserve">
+    <value>اساس پنجره‌نی گؤستر و یا گیزلت</value>
+  </data>
+  <data name="TbPreSocksPort4Sub" xml:space="preserve">
+    <value>خصوصی کونفیقوراسیانین SOCKS پورتو</value>
+  </data>
+  <data name="menuBackupAndRestore" xml:space="preserve">
+    <value>احتیاط نوسخه و برپا</value>
+  </data>
+  <data name="menuLocalBackup" xml:space="preserve">
+    <value>یئرلی احتیاط نوسخه یارات</value>
+  </data>
+  <data name="menuLocalRestore" xml:space="preserve">
+    <value>یئرلی نوسخه‌دن برپا ائت</value>
+  </data>
+  <data name="menuRemoteBackup" xml:space="preserve">
+    <value>اوزاق سرورده احتیاط نوسخه یارات (WebDAV)</value>
+  </data>
+  <data name="menuRemoteRestore" xml:space="preserve">
+    <value>اوزاق سروردن برپا ائت (WebDAV)</value>
+  </data>
+  <data name="menuLocalBackupAndRestore" xml:space="preserve">
+    <value>یئرلی</value>
+  </data>
+  <data name="menuRemoteBackupAndRestore" xml:space="preserve">
+    <value>اوزاق سرور (WebDAV)</value>
+  </data>
+  <data name="LvWebDavUrl" xml:space="preserve">
+    <value>WebDAV URL-ی</value>
+  </data>
+  <data name="LvWebDavUserName" xml:space="preserve">
+    <value>WebDAV ایستیفاده‌چی آدی</value>
+  </data>
+  <data name="LvWebDavPassword" xml:space="preserve">
+    <value>WebDAV شیفره‌سی</value>
+  </data>
+  <data name="LvWebDavCheck" xml:space="preserve">
+    <value>WebDAV خیدمتینی یوخلا</value>
+  </data>
+  <data name="LvWebDavDirName" xml:space="preserve">
+    <value>اوزاق قوولوغون آدی (ایسته‌یه باغلی)</value>
+  </data>
+  <data name="LocalRestoreInvalidZipTips" xml:space="preserve">
+    <value>احتیاط نوسخه فایلی یانلیشدیر</value>
+  </data>
+  <data name="ConnectionsHostFilterTitle" xml:space="preserve">
+    <value>هوست سوزگجی</value>
+  </data>
+  <data name="TipActiveServer" xml:space="preserve">
+    <value>آکتیو</value>
+  </data>
+  <data name="TbSettingsGeoFilesSource" xml:space="preserve">
+    <value>Geo فایللارینین منبعی (ایسته‌یه باغلی)</value>
+  </data>
+  <data name="TbSettingsSrsFilesSource" xml:space="preserve">
+    <value>sing-box قایدا دستی فایللارینین منبعی (ایسته‌یه باغلی)</value>
+  </data>
+  <data name="UpgradeAppNotExistTip" xml:space="preserve">
+    <value>یئنیله‌مه تطبیقی مؤوجود دئییل</value>
+  </data>
+  <data name="TbSettingsRoutingRulesSource" xml:space="preserve">
+    <value>مارشروتلاشدیرما قایدالارینین منبعی (ایسته‌یه باغلی)</value>
+  </data>
+  <data name="menuRegionalPresets" xml:space="preserve">
+    <value>رئگیونال حاضیر پارامتر دستلری</value>
+  </data>
+  <data name="menuRegionalPresetsDefault" xml:space="preserve">
+    <value>ایستاندارد</value>
+  </data>
+  <data name="menuRegionalPresetsRussia" xml:space="preserve">
+    <value>روسیه</value>
+  </data>
+  <data name="menuRegionalPresetsIran" xml:space="preserve">
+    <value>ایران</value>
+  </data>
+  <data name="TbSettingsChinaUserTip" xml:space="preserve">
+    <value>چین رئگیونونداکی ایستیفاده‌چیلر بو بندی نظره آلمایا بیلرلر</value>
+  </data>
+  <data name="menuAddServerViaImage" xml:space="preserve">
+    <value>شکیلده‌کی QR کودو اسکن ائت</value>
+  </data>
+  <data name="InvalidUrlTip" xml:space="preserve">
+    <value>عونوان (URL) یانلیشدیر</value>
+  </data>
+  <data name="InsecureUrlProtocol" xml:space="preserve">
+    <value>تهلوکه‌سیز اولمایان HTTP پروتوکوللو ابونه‌لیک عونوانیندان ایستیفاده ائتمه‌یین</value>
+  </data>
+  <data name="TbSettingsCurrentFontFamilyLinuxTip" xml:space="preserve">
+    <value>قلمی سیستمه قوراشدیرین، قلم آدینی سئچین و یا داخیل ائدین، پارامترلری یئنیدن آچین</value>
+  </data>
+  <data name="menuExitTips" xml:space="preserve">
+    <value>چیخماق ایسته‌دیگینیزه امینسینیز؟</value>
+  </data>
+  <data name="LvMemo" xml:space="preserve">
+    <value>علاوه قئیدلر</value>
+  </data>
+  <data name="TbSettingsLinuxSudoPassword" xml:space="preserve">
+    <value>سیستمین sudo شیفره‌سی</value>
+  </data>
+  <data name="TbSettingsLinuxSudoPasswordTip" xml:space="preserve">
+    <value>شیفره امر سطری واسیطه‌سیله یوخلانیلاجاق. دوغرولاما خطاسی تطبیقین ایشینی پوزارسا، تطبیقی یئنیدن باشلادین. شیفره ساخلانیلمایاجاق و هر یئنیدن باشلاتمادان سونرا تکرار داخیل ائدیلمه‌لیدیر.</value>
+  </data>
+  <data name="TransportHeaderType5" xml:space="preserve">
+    <value>xhttp رژیمی</value>
+  </data>
+  <data name="TransportExtraTip" xml:space="preserve">
+    <value>اعمال ائدیلمه‌میش JSON, فورمات: { XHTTP obyekti }</value>
+  </data>
+  <data name="TbSettingsHide2TrayWhenClose" xml:space="preserve">
+    <value>پنجره‌نی باغلایارکن سیستم پانلینده گیزلت</value>
+  </data>
+  <data name="TbSettingsMixedConcurrencyCount" xml:space="preserve">
+    <value>چوخسایلی یوخلاما زمانی پارالل سیناقلارین سایی</value>
+  </data>
+  <data name="TbSettingsExceptionTip2" xml:space="preserve">
+    <value>ایستیثنالار: آشاغیداکی عونوانلار اوچون پروکسی سروردن ایستیفاده ائتمه‌یین. گیریشلری ویرگولله (,) آییرین.</value>
+  </data>
+  <data name="TbSettingsDestOverride" xml:space="preserve">
+    <value>ترافیک آشکارلاماسی نؤوعو</value>
+  </data>
+  <data name="TbSettingsSecondLocalPortEnabled" xml:space="preserve">
+    <value>ایکینجی قاریشیق پورتو آکتیو ائت</value>
+  </data>
+  <data name="TbRoutingInboundTagTips" xml:space="preserve">
+    <value>tun: TUN گیریشی، socks: یئرلی پورت، socks2: ایکینجی یئرلی پورت، socks3: LAN پورتو</value>
+  </data>
+  <data name="TbSettingsTheme" xml:space="preserve">
+    <value>مؤوضوع</value>
+  </data>
+  <data name="menuCopyProxyCmdToClipboard" xml:space="preserve">
+    <value>پروکسی امرینی موبادیله بوفئرینه کوپیالا</value>
+  </data>
+  <data name="SpeedtestingTestFailedPart" xml:space="preserve">
+    <value>اوغورسوز حیصه‌لرین تکرار یوخلانماسینا باشلانیلیر، {0} قالیب. دایاندیرماق اوچون ESC دویمه‌سینی باسین...</value>
+  </data>
+  <data name="menuTestServerResult" xml:space="preserve">
+    <value>یوخلاما نتیجه‌سینه گؤره</value>
+  </data>
+  <data name="menuRemoveInvalidServerResult" xml:space="preserve">
+    <value>یوخلاما نتیجه‌لرینه گؤره یارارسیزلاری سیل</value>
+  </data>
+  <data name="RemoveInvalidServerResultTip" xml:space="preserve">
+    <value>{0} یارارسیز یوخلاما نتیجه‌سی سیلیندی.</value>
+  </data>
+  <data name="TbPorts7" xml:space="preserve">
+    <value>کونفیقوراسیانین پورت آرالیغی</value>
+  </data>
+  <data name="TbPorts7Tips" xml:space="preserve">
+    <value>پورتون یئرینه تطبیق ائدیله‌جک، ویرگولله (,) آییرین</value>
+  </data>
+  <data name="menuExportConfig" xml:space="preserve">
+    <value>ایخراج ائت</value>
+  </data>
+  <data name="TbSettingsIPAPIUrl" xml:space="preserve">
+    <value>جاری علاقه معلوماتینین یوخلانماسی اوچون URL</value>
+  </data>
+  <data name="TbRuleOutboundTagTip" xml:space="preserve">
+    <value>کونفیقوراسیا قئیدلرینی داخیل ائده بیلرسینیز، اونلارین مؤوجود و یگانه اولدوغونا امین اولون</value>
+  </data>
+  <data name="SudoIncorrectPasswordTip" xml:space="preserve">
+    <value>شیفره یانلیشدیر، یئنیدن جهد ائدین.</value>
+  </data>
+  <data name="TbMldsa65Verify" xml:space="preserve">
+    <value>Mldsa65Verify</value>
+  </data>
+  <data name="menuAddAnytlsServer" xml:space="preserve">
+    <value>[Anytls] علاوه ائت</value>
+  </data>
+  <data name="TbRemoteDNS" xml:space="preserve">
+    <value>اوزاق DNS</value>
+  </data>
+  <data name="TbDomesticDNS" xml:space="preserve">
+    <value>داخیلی DNS</value>
+  </data>
+  <data name="TbDirectResolveStrategy" xml:space="preserve">
+    <value>بیرباشا هدفین حلی ایستراتژیاسی</value>
+  </data>
+  <data name="TbRemoteResolveStrategy" xml:space="preserve">
+    <value>پروکسی هدفینین حلی ایستراتژیاسی</value>
+  </data>
+  <data name="TbAddCommonDNSHosts" xml:space="preserve">
+    <value>گئنیش ایستیفاده اولونان DNS هوستلارینی علاوه ائت</value>
+  </data>
+  <data name="TbFakeIP" xml:space="preserve">
+    <value>FakeIP</value>
+  </data>
+  <data name="TbBlockSVCBHTTPSQueries" xml:space="preserve">
+    <value>SVCB و HTTPS سورغولارینی بلوکلا</value>
+  </data>
+  <data name="TbDNSHostsConfig" xml:space="preserve">
+    <value>DNS هوستلاری: (هر سطیرده "domain1 ip1 ip2")</value>
+  </data>
+  <data name="ThBasicDNSSettings" xml:space="preserve">
+    <value>اساس DNS پارامترلری</value>
+  </data>
+  <data name="ThAdvancedDNSSettings" xml:space="preserve">
+    <value>علاوه DNS پارامترلری</value>
+  </data>
+  <data name="TbValidateDirectExpectedIPs" xml:space="preserve">
+    <value>رئگیونال دومئن IP-لرینی یوخلا</value>
+  </data>
+  <data name="TbValidateDirectExpectedIPsDesc" xml:space="preserve">
+    <value>کونفیقوراسیا ائدیلیبسه، رئگیونال دومئنلر اوچون قایتاریلان IP-لری یوخلاییر (مثلاً، geosite:cn اوچون geoip:cn) و یالنیز گؤزله‌نیلن IP-لری قایتاریر</value>
+  </data>
+  <data name="TbCustomDNSEnable" xml:space="preserve">
+    <value>خصوصی DNS-ی آکتیو ائت</value>
+  </data>
+  <data name="TbCustomDNSEnabledPageInvalid" xml:space="preserve">
+    <value>خصوصی DNS آکتیودیر، بو صحیفه‌نین پارامترلری تطبیق اولونمور</value>
+  </data>
+  <data name="TbBlockSVCBHTTPSQueriesTips" xml:space="preserve">
+    <value>آکتیو اولدوقدا ECH و HTTP/3 مؤوجودلوق یوخلامالارینی بلوکلاییر. Xray-ده همیشه آکتیودیر</value>
+  </data>
+  <data name="FillCorrectConfigTemplateText" xml:space="preserve">
+    <value>دوزگون کونفیقوراسیا شابلونو داخیل ائدین</value>
+  </data>
+  <data name="menuFullConfigTemplate" xml:space="preserve">
+    <value>تام کونفیقوراسیا شابلونو پارامترلری</value>
+  </data>
+  <data name="TbFullConfigTemplateEnable" xml:space="preserve">
+    <value>تام کونفیقوراسیا شابلونونو آکتیو ائت</value>
+  </data>
+  <data name="TbRayFullConfigTemplate" xml:space="preserve">
+    <value>v2ray تام کونفیقوراسیا شابلونو</value>
+  </data>
+  <data name="TbRayFullConfigTemplateDesc" xml:space="preserve">
+    <value>یالنیز چیخیش کونفیقوراسیاسینی، routing.balancers و routing.rules.outboundTag پارامترلرینی علاوه ائدین؛ سنده باخماق اوچون کلیکله‌یین</value>
+  </data>
+  <data name="TbAddProxyProtocolOutboundOnly" xml:space="preserve">
+    <value>پروکسی اولمایان پروتوکول چیخیشینی علاوه ائتمه</value>
+  </data>
+  <data name="TbSetUpstreamProxyDetour" xml:space="preserve">
+    <value>یوخاری سویه‌لی پروکسی ائتیکئتینی تعیین ائت</value>
+  </data>
+  <data name="TbSBFullConfigTemplate" xml:space="preserve">
+    <value>sing-box تام کونفیقوراسیا شابلونو</value>
+  </data>
+  <data name="TbSBFullConfigTemplateDesc" xml:space="preserve">
+    <value>یالنیز چیخیش و سون نؤقطه کونفیقوراسیاسینی علاوه ائدین؛ سنده باخماق اوچون کلیکله‌یین</value>
+  </data>
+  <data name="TbFullConfigTemplateDesc" xml:space="preserve">
+    <value>بو فونکسیا تجروبه‌لی و خصوصی طلبلری اولان ایستیفاده‌چیلر اوچون نظرده توتولوب. آکتیو ائدیلدیکده نووه‌نین اساس پارامترلری، DNS پارامترلری و مارشروتلاشدیرما پارامترلری نظره آلینمایاجاق. سیستم پروکسیسی پورتونون، ترافیک ایستاتیستیکاسینین و دیگر علاقه‌لی کونفیقوراسیالارین دوزگون تعیین ائدیلدیگینه امین اولمالیسینیز. بوتون کونفیقوراسیانی اؤزونوز قوراجاقسینیز.</value>
+  </data>
+  <data name="MsgStartParsingSubscription" xml:space="preserve">
+    <value>ابونه‌لیک مضمونونون تحلیلینه و اعمالینا باشلانیلیر</value>
+  </data>
+  <data name="TbSelectProfile" xml:space="preserve">
+    <value>پروفایل سئچ</value>
+  </data>
+  <data name="TbFakeIPTips" xml:space="preserve">
+    <value>ایستاندارد اولاراق قلوبال تطبیق ائدیلیر و داخیلی FakeIP سوزگجی یالنیز sing-box-دا مؤوجوددور.</value>
+  </data>
+  <data name="PleaseAddAtLeastOneServer" xml:space="preserve">
+    <value>ان آزی بیر کونفیقوراسیا علاوه ائدین</value>
+  </data>
+  <data name="TbConfigTypePolicyGroup" xml:space="preserve">
+    <value>سیاست قروپو</value>
+  </data>
+  <data name="TbConfigTypeProxyChain" xml:space="preserve">
+    <value>پروکسی زنجیری</value>
+  </data>
+  <data name="TbLeastPing" xml:space="preserve">
+    <value>ان آشاغی گئجیکمه</value>
+  </data>
+  <data name="TbRandom" xml:space="preserve">
+    <value>تصادوفی</value>
+  </data>
+  <data name="TbRoundRobin" xml:space="preserve">
+    <value>نؤوبه‌لی سئچیم</value>
+  </data>
+  <data name="TbLeastLoad" xml:space="preserve">
+    <value>ان ثابیت</value>
+  </data>
+  <data name="TbPolicyGroupType" xml:space="preserve">
+    <value>سیاست قروپونون نؤوعو</value>
+  </data>
+  <data name="menuAddPolicyGroupServer" xml:space="preserve">
+    <value>سیاست قروپو علاوه ائت</value>
+  </data>
+  <data name="menuAddProxyChainServer" xml:space="preserve">
+    <value>پروکسی زنجیری علاوه ائت</value>
+  </data>
+  <data name="menuAddChildServer" xml:space="preserve">
+    <value>آلت عونصور علاوه ائت</value>
+  </data>
+  <data name="menuRemoveChildServer" xml:space="preserve">
+    <value>آلت عونصوری سیل </value>
+  </data>
+  <data name="menuServerList" xml:space="preserve">
+    <value>کونفیقوراسیا عونصوری 1, ابونه‌لیک قروپوندان اوتوماتیک علاوه ائتمه</value>
+  </data>
+  <data name="TbFallback" xml:space="preserve">
+    <value>احتیاط سئچیم</value>
+  </data>
+  <data name="MsgCoreNotSupportNetwork" xml:space="preserve">
+    <value>'{0}' نووه‌سی '{1}' شبکه نؤوعونو دستکله‌میر</value>
+  </data>
+  <data name="MsgCoreNotSupportProtocolTransport" xml:space="preserve">
+    <value>'{0}' نووه‌سی '{1}' پروتوکولونو '{2}' اؤتورمه پروتوکولو ایله دستکله‌میر</value>
+  </data>
+  <data name="MsgCoreNotSupportProtocol" xml:space="preserve">
+    <value>'{0}' نووه‌سی '{1}' پروتوکولونو دستکله‌میر</value>
+  </data>
+  <data name="MsgInvalidProperty" xml:space="preserve">
+    <value>{0} خاصه‌سی یانلیشدیر، یوخلایین</value>
+  </data>
+  <data name="MsgNotSupportProtocol" xml:space="preserve">
+    <value>'{0}' پروتوکولو دستکلنمیر</value>
+  </data>
+  <data name="TbSettingsHide2TrayWhenCloseTip" xml:space="preserve">
+    <value>سیستمده سیستم پانلی فونکسیاسی یوخدورسا، بونو آکتیو ائتمه‌یین</value>
+  </data>
+  <data name="TbRuleTypeTips" xml:space="preserve">
+    <value>مارشروتلاشدیرما و DNS اوچون آیری قایدالار تعیین ائده و یا هر ایکیسینه تطبیق ائتمک اوچون "all" سئچه بیلرسینیز</value>
+  </data>
+  <data name="TbRuleType" xml:space="preserve">
+    <value>قایدا نؤوعو</value>
+  </data>
+  <data name="TbBootstrapDNS" xml:space="preserve">
+    <value>ایلکین DNS</value>
+  </data>
+  <data name="TbBootstrapDNSTips" xml:space="preserve">
+    <value>DNS سرورلرینین دومئنلرینی حل ائدیر، IP طلب اولونور</value>
+  </data>
+  <data name="menuFastRealPing" xml:space="preserve">
+    <value>Real گئجیکمه‌نی یوخلا</value>
+  </data>
+  <data name="TbPolicyGroupSubChildTip" xml:space="preserve">
+    <value>ابونه‌لیک قروپلاریندان سوزگجدن کئچیریلمیش کونفیقوراسیالاری اوتوماتیک علاوه ائت</value>
+  </data>
+  <data name="TbCertPinning" xml:space="preserve">
+    <value>سرتیفیکاتین ثابیتلنمه‌سی</value>
+  </data>
+  <data name="TbCertPinningTips" xml:space="preserve">
+    <value>ثابیتلنمیش سرتیفیکات (واریانتلاردان بیرینی دولدورون)
+تعیین ائدیلدیکده سرتیفیکات ثابیتله‌نه‌جک و "تهلوکه‌سیز اولمایان علاقه‌یه ایجازه وئر" سؤندوروله‌جک.
+
+اؤزونون ایمضالادیغی سرتیفیکاتدان ایستیفاده ائدیلیرسه و یا سیستمده اعتبارسیز و یا ضررلی سرتیفیکات مرکزی (CA) وارسا، "سرتیفیکاتی الده ائت" عملیاتی اوغورسوز اولا بیلر.</value>
+  </data>
+  <data name="TbFetchCert" xml:space="preserve">
+    <value>سرتیفیکاتی الده ائت</value>
+  </data>
+  <data name="TbFetchCertChain" xml:space="preserve">
+    <value>سرتیفیکات زنجیرینی الده ائت</value>
+  </data>
+  <data name="ServerNameMustBeValidDomain" xml:space="preserve">
+    <value>اعتبارلی دومئن تعیین ائدین</value>
+  </data>
+  <data name="CertNotSet" xml:space="preserve">
+    <value>سرتیفیکات تعیین ائدیلمه‌ییب</value>
+  </data>
+  <data name="CertSet" xml:space="preserve">
+    <value>سرتیفیکات تعیین ائدیلیب</value>
+  </data>
+  <data name="TbSettingsCustomSystemProxyPacPath" xml:space="preserve">
+    <value>خصوصی PAC فایلینین یولو</value>
+  </data>
+  <data name="TbSettingsCustomSystemProxyScriptPath" xml:space="preserve">
+    <value>خصوصی سیستم پروکسیسی اسکریپت فایلینین یولو</value>
+  </data>
+  <data name="TbSettingsMacOSShowInDock" xml:space="preserve">
+    <value>macOS سیستمینده Dock پانلینده گؤستر (یئنیدن باشلاتما طلب اولونور)</value>
+  </data>
+  <data name="menuServerList2" xml:space="preserve">
+    <value>کونفیقوراسیا عونصوری 2, اؤز یاراتدیقلارینیزدان سئچیب علاوه ائتمه</value>
+  </data>
+  <data name="TbEchConfigList" xml:space="preserve">
+    <value>EchConfigList</value>
+  </data>
+  <data name="TbVerifyPeerCertByName" xml:space="preserve">
+    <value>قارشی طرفین سرتیفیکاتینی آدا گؤره یوخلا</value>
+  </data>
+  <data name="TbFullCertTips" xml:space="preserve">
+    <value>تام سرتیفیکات (زنجیری)، PEM فورماتی</value>
+  </data>
+  <data name="TbCertSha256Tips" xml:space="preserve">
+    <value>سرتیفیکاتین بارماق ایزی (SHA-256)</value>
+  </data>
+  <data name="TbServeStale" xml:space="preserve">
+    <value>کؤهنلمیش کشدن جواب وئر</value>
+  </data>
+  <data name="TbParallelQuery" xml:space="preserve">
+    <value>پارالل سورغو</value>
+  </data>
+  <data name="TbDomesticDNSTips" xml:space="preserve">
+    <value>ایستاندارد اولاراق یالنیز مارشروتلاشدیرما زمانی حل اوچون چاغیریلیر</value>
+  </data>
+  <data name="TbRemoteDNSTips" xml:space="preserve">
+    <value>ایستاندارد اولاراق یالنیز مارشروتلاشدیرما زمانی حل اوچون چاغیریلیر؛ اوزاق سرورین بو DNS-ه چاتا بیلدیگینه امین اولون</value>
+  </data>
+  <data name="TbDirectResolveStrategyTips" xml:space="preserve">
+    <value>تعیین ائدیلمه‌ییبسه و یا "AsIs" سئچیلیبسه، DNS حلی سیستم DNS-ایندن ایستیفاده ائدیر؛ عکس حالدا داخیلی DNS مودولو ایستیفاده اولونور.</value>
+  </data>
+  <data name="TbRemoteResolveStrategyTips" xml:space="preserve">
+    <value>تعیین ائدیلمه‌ییبسه و یا "AsIs" سئچیلیبسه، DNS حلی اوزاق سرورین DNS-ی طرفیندن آپاریلیر؛ عکس حالدا داخیلی DNS مودولو ایستیفاده اولونور.</value>
+  </data>
+  <data name="TbHopInt7" xml:space="preserve">
+    <value>پورت دییشمه اینتروالی</value>
+  </data>
+  <data name="menuServerListPreview" xml:space="preserve">
+    <value>کونفیقوراسیا عونصورینین اؤن‌باخیشی</value>
+  </data>
+  <data name="TbFinalmask" xml:space="preserve">
+    <value>Finalmask</value>
+  </data>
+  <data name="MsgRoutingRuleOutboundNodeWarning" xml:space="preserve">
+    <value>مارشروتلاشدیرما قایداسی {0}, چیخیش دویونو {1} اوچون خبردارلیق: {2}</value>
+  </data>
+  <data name="MsgRoutingRuleOutboundNodeError" xml:space="preserve">
+    <value>مارشروتلاشدیرما قایداسی {0}, چیخیش دویونو {1} اوچون خطا: {2}. احتیاط اولاراق یالنیز پروکسی دویونو ایستیفاده ائدیله‌جک.</value>
+  </data>
+  <data name="MsgGroupCycleDependency" xml:space="preserve">
+    <value>{0} قروپونون {1} آلت دویونو ایله دؤوری آسیلیلیغی وار. بو دویون اؤتورولور.</value>
+  </data>
+  <data name="MsgGroupChildNodeWarning" xml:space="preserve">
+    <value>{0} قروپو، {1} آلت دویونو اوچون خبردارلیق: {2}</value>
+  </data>
+  <data name="MsgGroupChildNodeError" xml:space="preserve">
+    <value>{0} قروپو، {1} آلت دویونو اوچون خطا: {2}. بو دویون اؤتورولور.</value>
+  </data>
+  <data name="MsgGroupChildGroupNodeWarning" xml:space="preserve">
+    <value>{0} قروپو، {1} آلت قروپ دویونو اوچون خبردارلیق: {2}</value>
+  </data>
+  <data name="MsgGroupChildGroupNodeError" xml:space="preserve">
+    <value>{0} قروپو، {1} آلت قروپ دویونو اوچون خطا: {2}. بو دویون اؤتورولور.</value>
+  </data>
+  <data name="MsgGroupNoValidChildNode" xml:space="preserve">
+    <value>{0} قروپوندا اعتبارلی آلت دویون یوخدور.</value>
+  </data>
+  <data name="MsgRoutingRuleEmptyOutboundTag" xml:space="preserve">
+    <value>{0} مارشروتلاشدیرما قایداسینین چیخیش ائتیکئتی بوشدور. احتیاط اولاراق یالنیز پروکسی دویونو ایستیفاده ائدیله‌جک.</value>
+  </data>
+  <data name="MsgRoutingRuleOutboundNodeNotFound" xml:space="preserve">
+    <value>{0} مارشروتلاشدیرما قایداسینین {1} چیخیش دویونو تاپیلمادی. احتیاط اولاراق یالنیز پروکسی دویونو ایستیفاده ائدیله‌جک.</value>
+  </data>
+  <data name="MsgSubscriptionPrevProfileNotFound" xml:space="preserve">
+    <value>ابونه‌لیگین اولکی پروکسیسی {0} تاپیلمادی. اؤتورولور.</value>
+  </data>
+  <data name="MsgSubscriptionNextProfileNotFound" xml:space="preserve">
+    <value>ابونه‌لیگین نؤوبه‌تی پروکسیسی {0} تاپیلمادی. اؤتورولور.</value>
+  </data>
+  <data name="menuGenGroupServer" xml:space="preserve">
+    <value>سیاست قروپو یارات</value>
+  </data>
+  <data name="menuAllServers" xml:space="preserve">
+    <value>بوتون کونفیقوراسیالار</value>
+  </data>
+  <data name="menuGenRegionGroup" xml:space="preserve">
+    <value>رئگیونا گؤره قروپلاشدیر</value>
+  </data>
+  <data name="menuEditCopy" xml:space="preserve">
+    <value>کوپیالا</value>
+  </data>
+  <data name="menuEditSelectAll" xml:space="preserve">
+    <value>هامیسینی سئچ</value>
+  </data>
+  <data name="menuEditPaste" xml:space="preserve">
+    <value>یاپیشدیر</value>
+  </data>
+  <data name="menuEditFormat" xml:space="preserve">
+    <value>فورماتلا</value>
+  </data>
+  <data name="TbUot" xml:space="preserve">
+    <value>TCP اوزریندن UDP</value>
+  </data>
+  <data name="menuAddNaiveServer" xml:space="preserve">
+    <value>[NaïveProxy] علاوه ائت</value>
+  </data>
+  <data name="TbInsecureConcurrency" xml:space="preserve">
+    <value>تهلوکه‌سیز اولمایان پارالللیک</value>
+  </data>
+  <data name="TbUsername" xml:space="preserve">
+    <value>ایستیفاده‌چی آدی</value>
+  </data>
+  <data name="TbIcmpRoutingPolicy" xml:space="preserve">
+    <value>ICMP مارشروتلاشدیرما سیاستی</value>
+  </data>
+  <data name="TbLegacyProtect" xml:space="preserve">
+    <value>کؤهنه TUN قوروماسی</value>
+  </data>
+  <data name="TbCamouflageDomain" xml:space="preserve">
+    <value>ماسکالاما دومئنی</value>
+  </data>
+  <data name="TbHost" xml:space="preserve">
+    <value>هوست</value>
+  </data>
+  <data name="TransportExtra" xml:space="preserve">
+    <value>XHTTP علاوه پارامترلری</value>
+  </data>
+  <data name="menuUdpTestServer" xml:space="preserve">
+    <value>کونفیقوراسیالارین UDP گئجیکمه‌سینی یوخلا</value>
+  </data>
+  <data name="TbSettingsUdpTestUrl" xml:space="preserve">
+    <value>UDP یوخلاماسی URL-ی</value>
+  </data>
+  <data name="TbSettingsSendThrough" xml:space="preserve">
+    <value>یئرلی چیخیش عونوانی (SendThrough)</value>
+  </data>
+  <data name="TbSettingsSendThroughTip" xml:space="preserve">
+    <value>بیر نئچه شبکه اینترفیسی اولان موحیطلرده یئرلی کامپیوترین IPv4 عونوانینی داخیل ائدین</value>
+  </data>
+  <data name="TbSettingsBindInterface" xml:space="preserve">
+    <value>باغلاناجاق اینترفیس</value>
+  </data>
+  <data name="TbSettingsBindInterfaceTip" xml:space="preserve">
+    <value>بیر نئچه شبکه اینترفیسی اولان موحیطلرده چیخیش علاقه‌لری اوچون اینترفیس آدینی داخیل ائدین. Linux/macOS سیستملرینده یالنیز TUN رژیمی آکتیو اولدوقدا ایشله‌ییر.</value>
+  </data>
+  <data name="TbPreSharedKey" xml:space="preserve">
+    <value>اولجه‌دن پایلاشیلمیش آچار</value>
+  </data>
+  <data name="menuExport2InnerUri" xml:space="preserve">
+    <value>v2rayN داخیلی پایلاشیم کئچیدینی موبادیله بوفئرینه ایخراج ائت</value>
+  </data>
+  <data name="MsgCheckUpdateHasNewVersion" xml:space="preserve">
+    <value>{0} اوچون یئنی وئرسیا مؤوجوددور: {1}</value>
+  </data>
+  <data name="menuCheckOnly" xml:space="preserve">
+    <value>یالنیز یوخلا</value>
+  </data>
+  <data name="MsgNotSupport" xml:space="preserve">
+    <value>دستکلنمیر</value>
+  </data>
+  <data name="LvTestIpInfo" xml:space="preserve">
+    <value>IP معلوماتی</value>
+  </data>
+  <data name="menuNewUpdate" xml:space="preserve">
+    <value>یئنی یئنیله‌مه</value>
+  </data>
+  <data name="MsgAllowInsecureDeprecated" xml:space="preserve">
+    <value>جاری دویون شیفره‌له‌نمه‌میش علاقه‌دن ایستیفاده ائدیر. بو، رابیطه‌نیزین آوتوریتار حؤکومتلرین نظارتینده اولان شبکه واسیطه‌چیلری طرفیندن بیرباشا ایزلنه بیله‌جگی دئمکدیر. تهلوکه‌سیزلیک سببیله بو نؤوع دویونلر Xray-core 26.2.6 و داها یئنی وئرسیالار واسیطه‌سیله قوشولا بیلمیر. دویونو اؤزونوز قورموسونوزسا، TLS و یا باشقا تهلوکه‌سیز شیفره‌له‌مه‌نی آکتیو ائدین، یاخود pinSHA256 واسیطه‌سیله سرتیفیکاتی ثابیتله‌یین. دویون پروکسی خیدمتی پرووایدرینه مخصوصدورسا، تکنیکی یئنیله‌مه اوچون خیدمت پرووایدرینیزله علاقه ساخلایین. پرووایدر امکداشلیقدان ایمتیناع ائدرسه، ایستیفاده‌چی تهلوکه‌سیزلیگینه اوستونلوک وئرن خیدمت پرووایدرینه کئچمک تؤوصیه اولونور. اطرافلی معلومات اوچون https://github.com/2dust/v2rayN/discussions/9460 صحیفه‌سینه باخین.</value>
+  </data>
+  <data name="TbRouteExcludeAddress" xml:space="preserve">
+    <value>مارشروتلاشدیرمادان ایستیثنا ائدیلن عونوان</value>
+  </data>
+  <data name="TbRouteExcludeAddressTip" xml:space="preserve">
+    <value>آییرماق اوچون ویرگولدن (,) ایستیفاده ائدین.</value>
+  </data>
+  <data name="MsgTunRouteExcludeInvalidAddress" xml:space="preserve">
+    <value>TUN مارشروتلاشدیرما ایستیثنالاری سیاهیسیندا یانلیش عونوان: {0}</value>
+  </data>
+  <data name="MsgOptionsConflict" xml:space="preserve">
+    <value>{0} و {1} آراسیندا ضیدیت وار</value>
+  </data>
+  <data name="TbEnableFinalFragment" xml:space="preserve">
+    <value>سون حیصه‌نین فراقمئنتلشدیریلمه‌سینی آکتیو ائت</value>
+  </data>
+  <data name="TbEnableFinalFragmentTip" xml:space="preserve">
+    <value>پاکتلرین سون حیصه‌سینی داها کیچیک فراقمئنتلره بؤلور. بو، اؤتورمه قابیلیتینه و گئجیکمه‌یه تاثیر ائده بیلر.</value>
+  </data>
+  <data name="TbEnabletDnsViaProxy" xml:space="preserve">
+    <value>کؤرپو واسیطه‌سیله DNS</value>
+  </data>
+  <data name="MsgInsecureConfiguration" xml:space="preserve">
+    <value>تهلوکه‌سیز اولمایان کونفیقوراسیا آشکارلاندی: AllowInsecure آکتیودیر، لاکین سرتیفیکات وئریلمه‌ییب. بو، آرایا گیرن واسیطه‌چی (MITM) هوجوملارینا سبب اولا بیلر.</value>
+  </data>
+  <data name="TbHy2RealmUrl" xml:space="preserve">
+    <value>Realm URL-ی</value>
+  </data>
+  <data name="InvalidHy2RealmUrl" xml:space="preserve">
+    <value>Realm URL-ی یانلیشدیر.</value>
+  </data>
+  <data name="InvalidHttpOutboundHeaders" xml:space="preserve">
+    <value>HTTP سورغو باشلیقلارینی دوزگون JSON فورماتیندا داخیل ائدین.</value>
+  </data>
+  <data name="TbHy2RealmUrlTip" xml:space="preserve">
+    <value>فورمات: realm://&lt;token&gt;@&lt;rendezvous-هوست&gt;[:پورت]/&lt;realm-name&gt;?stun=&lt;stun-هوست&gt;[:پورت]</value>
+  </data>
+  <data name="TbGeckoPacketSize" xml:space="preserve">
+    <value>Gecko پاکت اؤلچوسو (min/ماکس)</value>
+  </data>
+  <data name="TbLegacyProtectTip" xml:space="preserve">
+    <value>آکتیو اولدوقدا sing-box TUN, عکس حالدا xray TUN ایستیفاده ائدیلیر.</value>
+  </data>
+  <data name="TbRootCertificateProvider" xml:space="preserve">
+    <value>کؤک سرتیفیکات تامیناتچیسی</value>
+  </data>
+  <data name="TbRootCertificateProviderTip" xml:space="preserve">
+    <value>یالنیز gorbeNG قرافیک اینترفیسینین ائندیرمه‌لرینه و شبکه سورغولارینا تطبیق ائدیلیر. نووه‌نین سرتیفیکات یوخلاماسینا تاثیر ائتمیر.</value>
+  </data>
+  <data name="TbProxyDialResolveStrategy" xml:space="preserve">
+    <value>پروکسییه قوشولارکن عونوانین حلی ایستراتژیاسی</value>
+  </data>
+  <data name="TbProxyDialResolveStrategyTip" xml:space="preserve">
+    <value>تؤوصیه ائدیلمیر؛ مارشروتلاشدیرما دؤورلرینه سبب اولا بیلر.</value>
+  </data>
+  <data name="TbEnableHappyEyeballs" xml:space="preserve">
+    <value>Happy Eyeballs فونکسیاسینی آکتیو ائت</value>
+  </data>
+  <data name="TbEnableHappyEyeballsTip" xml:space="preserve">
+    <value>UseIP ایستراتژیاسی طلب اولونور. آکتیو اولدوقدا IPv4 و IPv6 علاقه‌لرینی عینی واختدا قورماغا جهد ائدیر و مؤوجود یوللاردان داها سرعتلیسینی اوتوماتیک سئچیر.</value>
+  </data>
+  <data name="TbIpv6Address" xml:space="preserve">
+    <value>IPv6 عونوانی</value>
+  </data>
+  <data name="TbIpv4Address" xml:space="preserve">
+    <value>IPv4 عونوانی</value>
+  </data>
+  <data name="menuAddCustomOutboundServer" xml:space="preserve">
+    <value>خصوصی چیخیش علاوه ائت</value>
+  </data>
+  <data name="MsgCustomOutboundFileNotFound" xml:space="preserve">
+    <value>خصوصی چیخیشین {0} فایلی تاپیلمادی: {1}</value>
+  </data>
+  <data name="TbCustomOutboundTip" xml:space="preserve">
+    <value>xray/sing-box اوچون یالنیز بیر چیخیش/سون نؤقطه دستکله‌نیر</value>
+  </data>
+  <data name="LvCustomCoreType" xml:space="preserve">
+    <value>خصوصی کونفیقوراسیانین نووه‌سی</value>
+  </data>
+  <data name="TbXrayOnly" xml:space="preserve">
+    <value>یالنیز Xray</value>
+  </data>
+  <data name="TbBlockAAAAQueries" xml:space="preserve">
+    <value>AAAA سورغولارینی بلوکلا</value>
+  </data>
+  <data name="TbBlockAAAAQueriesTips" xml:space="preserve">
+    <value>آکتیو اولدوقدا IPv6 سورغولارینی بلوکلاییر</value>
+  </data>
+  <data name="TbDNS" xml:space="preserve">
+    <value>DNS</value>
+  </data>
+  <data name="TbSettingsMux4Ray" xml:space="preserve">
+    <value>Xray Mux پارامترلری</value>
+  </data>
+  <data name="LvRequestHeaders" xml:space="preserve">
+    <value>HTTP باشلیقلاری (JSON)</value>
+  </data>
+  <data name="SubRequestHeadersTips" xml:space="preserve">
+    <value>ایسته‌یه باغلیدیر. نومونه: {"X-hwid": "my_device"}. دَیرلر ابونه‌لیک چئویرمه خیدمتی ده داخیل اولماقلا، بو قروپداکی بوتون URL-لر اوچون ایستاندارد باشلیقلاری عوض ائدیر.</value>
+  </data>
+  <data name="SubRequestHeadersInvalid" xml:space="preserve">
+    <value>HTTP باشلیقلاری یانلیشدیر. یگانه باشلیق آدلاری و سطیر دَیرلری اولان JSON اوبیئکتیندن ایستیفاده ائدین. باشلیق آدلاریندا و دَیرلرینده سطیرسونو سیموللاری اولمامالیدیر.</value>
+  </data>
+  <data name="TbSortingProcess" xml:space="preserve">
+    <value>پروسس</value>
+  </data>
+  <data name="XdriveProvider" xml:space="preserve">
+    <value>تعیین اولونموش تجهیزاتچی</value>
+  </data>
+  <data name="XdriveService" xml:space="preserve">
+    <value>ساخلاما خیدمتی (service)</value>
+  </data>
+  <data name="XdriveRemoteFolder" xml:space="preserve">
+    <value>اوزاقداکی قوولوق (remoteFolder)</value>
+  </data>
+  <data name="XdriveSecrets" xml:space="preserve">
+    <value>گیریش آچارلاری (AK,SK / OAuth)</value>
+  </data>
+  <data name="XdriveS3Endpoint" xml:space="preserve">
+    <value>S3 سون نؤقطه‌سی (Endpoint)</value>
+  </data>
+  <data name="XdriveS3Region" xml:space="preserve">
+    <value>S3 رئگیونو (رئگیون)</value>
+  </data>
+  <data name="XdriveS3Bucket" xml:space="preserve">
+    <value>S3 سبدی (Bucket)</value>
+  </data>
+  <data name="XdriveS3PathStyle" xml:space="preserve">
+    <value>S3 عونوانلاما رژیمی (PathStyle)</value>
+  </data>
+  <data name="XdriveExtra" xml:space="preserve">
+    <value>XDRIVE علاوه پارامترلری</value>
+  </data>
+  <data name="XdriveExtraTip" xml:space="preserve">
+    <value>اعمال ائدیلمه‌میش JSON, فورمات: { Xdrive obyekti }</value>
+  </data>
+  <data name="TransportHeaderType6" xml:space="preserve">
+    <value>XDRIVE خیدمتی</value>
+  </data>
+  <data name="TransportPathTip6" xml:space="preserve">
+    <value>XDRIVE اوزاقداکی قوولوق</value>
+  </data>
+  <data name="menuCheckAndUpdate" xml:space="preserve">
+    <value>یوخلا و یئنیله</value>
+  </data>
+  <data name="TbSettingsMux4RayMaxReuseTimes" xml:space="preserve">
+    <value>Xray Mux maxReuseTimes</value>
+  </data>
+  <data name="TbSettingsMux4RayXudpMaxReuseTimes" xml:space="preserve">
+    <value>Xray Mux XUDP maxReuseTimes</value>
+  </data>
+  <data name="TbRuleMatchingTips" xml:space="preserve">
+    <value>دومئن + IP + پروسس آدی + پورت + پروتوکول + گیریش ائتیکئتی =&gt; چیخیش</value>
+  </data>
+  <data name="MsgInsecureXrayNode" xml:space="preserve">
+    <value>تهلوکه‌سیز اولمایان کونفیقوراسیا: ایجتیماعی عونوانا VLESS باغلانتیسی TLS, REALITY و یا شیفره‌له‌مه‌دن ایستیفاده ائتمیر.</value>
+  </data>
+  <data name="menuAddMasqueServer" xml:space="preserve">
+    <value>[MASQUE] علاوه ائت</value>
+  </data>
+  <data name="TbFakeIPv6" xml:space="preserve">
+    <value>IPv6 FakeIP</value>
+  </data>
+  <data name="TbFakeIPv6Tips" xml:space="preserve">
+    <value>ساختا IPv6 عونوانلاری دا قایتاریلیر. FakeIP آکتیو اولمالی و AAAA سورغولارینا ایجازه وئریلمه‌لیدیر.</value>
+  </data>
+  <data name="FillCorrectFakeIPv6Range" xml:space="preserve">
+    <value>ان آزی ایکی عونوانی اولان دوزگون IPv6 CIDR آرالیغی داخیل ائدین، مثلاً، fc00::/18.</value>
+  </data>
+  <data name="menuShowColumns" xml:space="preserve">
+    <value>سوتونلاری گؤستر</value>
+  </data>
+  <data name="TbWarp" xml:space="preserve">
+    <value>Warp</value>
+  </data>
+  <data name="LvPreResolve" xml:space="preserve">
+    <value>سرور دومئنلرینی اولجه‌دن حل ائت</value>
+  </data>
+  <data name="menuFreezeToThisColumn" xml:space="preserve">
+    <value>بو سوتونا قدر ثابیتله</value>
+  </data>
+  <data name="menuUnfreezeAllColumns" xml:space="preserve">
+    <value>بوتون سوتونلاری سربست بوراخ</value>
+  </data>
+  <data name="menuCurrentlyFrozenColumns" xml:space="preserve">
+    <value>حاضیردا ایلک {0} سوتون ثابیتله‌نیب</value>
+  </data>
+  <data name="menuHideThisColumn" xml:space="preserve">
+    <value>بو سوتونو گیزلت</value>
+  </data>
+  <data name="TbSpeedtestSettings" xml:space="preserve">
+    <value>سرعت تستی پارامترلری</value>
+  </data>
+  <data name="MsgCheckUpdateViaLatest" xml:space="preserve">
+    <value>{0} یئنیله‌مه‌لری بوراخیلیش یؤنلندیرمه‌سی ایله یوخلانیلیر...</value>
+  </data>
+  <data name="MsgCheckUpdateViaApi" xml:space="preserve">
+    <value>{0} یئنیله‌مه‌لری GitHub API ایله یوخلانیلیر...</value>
+  </data>
+  <data name="MsgCheckUpdateViaApiFailed" xml:space="preserve">
+    <value>{0} اوچون GitHub API الچاتان دئییل</value>
+  </data>
+  <data name="MsgCheckUpdateViaGitRefs" xml:space="preserve">
+    <value>{0} یئنیله‌مه‌لری git ایستینادلاری ایله یوخلانیلیر...</value>
+  </data>
+  <data name="MsgCheckUpdateViaGitRefsFailed" xml:space="preserve">
+    <value>{0} اوچون git ایستینادلاری الچاتان دئییل</value>
+  </data>
+  <data name="TbFinalOutboundTag" xml:space="preserve">
+    <value>سون چیخیش</value>
+  </data>
+  <data name="RoutingRuleCatchAllNotAllowed" xml:space="preserve">
+    <value>شرطسیز قایدایا ایجازه وئریلمیر. بونون عوضینه چیخیشی سون چیخیش کیمی تعیین ائدین.</value>
+  </data>
+  <data name="RoutingRuleCatchAllMigrated" xml:space="preserve">
+    <value>هر شئیی احاطه ائدن قایدا سون چیخیشا چئوریلدی.</value>
+  </data>
+  <data name="MsgFinalOutboundNodeNotFound" xml:space="preserve">
+    <value>سون چیخیش دویونو {0} تاپیلمادی. یالنیز پروکسی دویونو ایستیفاده اولونور.</value>
+  </data>
+  <data name="MsgFinalOutboundNodeWarning" xml:space="preserve">
+    <value>سون چیخیش دویونو {0} اوزره خبردارلیق: {1}</value>
+  </data>
+  <data name="MsgFinalOutboundNodeError" xml:space="preserve">
+    <value>سون چیخیش دویونو {0} اوزره خطا: {1}. یالنیز پروکسی دویونو ایستیفاده اولونور.</value>
+  </data>
+  <data name="LvSubscriptionWorkflow" xml:space="preserve">
+    <value>ابونه‌لیک یئنیله‌مه آردیجیللیغی</value>
+  </data>
+  <data name="LvSubscriptionWorkflowUpdateWithProxy" xml:space="preserve">
+    <value>پروکسی ایله یئنیله</value>
+  </data>
+  <data name="LvSubscriptionWorkflowAutoTest" xml:space="preserve">
+    <value>یئنیله‌مه‌دن سونرا real گئجیکمه‌نی یوخلا</value>
+  </data>
+  <data name="LvSubscriptionWorkflowAutoRemoveInvalid" xml:space="preserve">
+    <value>یارارسیزلاری سیل</value>
+  </data>
+  <data name="LvSubscriptionWorkflowAutoSort" xml:space="preserve">
+    <value>گئجیکمه‌یه گؤره سیرالا</value>
+  </data>
+  <data name="LvSubscriptionWorkflowRun" xml:space="preserve">
+    <value>آردیجیللیغی باشلات</value>
+  </data>
+  <data name="LvSubscriptionWorkflowRunTips" xml:space="preserve">
+    <value>آردیجیللیق آرخا آرخاپلاندا ایجرا اولونور، زحمت اولماسا گؤزله‌یین</value>
+  </data>
+  <data name="LvSubscriptionWorkflowCompleted" xml:space="preserve">
+    <value>آردیجیللیق تاماملاندی</value>
+  </data>
+  <data name="LvSubscriptionWorkflowSelectNone" xml:space="preserve">
+    <value>زحمت اولماسا ابونه‌لیک سئچین</value>
+  </data>
+  <data name="LvSubscriptionWorkflowNoSubscriptions" xml:space="preserve">
+    <value>آکتیو ابونه‌لیک یوخدور</value>
+  </data>
+  <data name="menuRemoveInsecureServer" xml:space="preserve">
+    <value>تهلوکه‌سیز اولمایان کونفیقوراسیالاری سیل</value>
+  </data>
+  <data name="MsgRemoveInsecureServerResult" xml:space="preserve">
+    <value>تهلوکه‌سیز اولمایان {0} کونفیقوراسیا سیلیندی</value>
+  </data>
+  <data name="TbRuleConditionHeader" xml:space="preserve">
+    <value>اویغونلوق شرطلری (و)</value>
+  </data>
+  <data name="TbRuleFieldDomain" xml:space="preserve">
+    <value>دومئن</value>
+  </data>
+  <data name="TbRuleFieldIp" xml:space="preserve">
+    <value>IP</value>
+  </data>
+  <data name="TbRuleFieldPort" xml:space="preserve">
+    <value>پورت</value>
+  </data>
+  <data name="TbRuleFieldNetwork" xml:space="preserve">
+    <value>شبکه</value>
+  </data>
+  <data name="TbRuleFieldProtocol" xml:space="preserve">
+    <value>پروتوکول</value>
+  </data>
+  <data name="TbRuleFieldInboundTag" xml:space="preserve">
+    <value>گیریش ائتیکئتی</value>
+  </data>
+  <data name="TbRuleFieldProcess" xml:space="preserve">
+    <value>پروسس</value>
+  </data>
+  <data name="TbRuleFieldOutboundTag" xml:space="preserve">
+    <value>چیخیش ائتیکئتی</value>
+  </data>
+  <data name="TbRuleFieldAll" xml:space="preserve">
+    <value>هامیسی</value>
+  </data>
+  <data name="TbSettingsMux4Sbox" xml:space="preserve">
+    <value>sing-box Mux پارامترلری</value>
+  </data>
+  <data name="TbSettingsMux4SboxMaxConnections" xml:space="preserve">
+    <value>ماکسیموم باغلانتی</value>
+  </data>
+  <data name="TbSettingsMux4SboxMinStreams" xml:space="preserve">
+    <value>مینیموم آخین</value>
+  </data>
+  <data name="TbSettingsMux4SboxMaxStreams" xml:space="preserve">
+    <value>ماکسیموم آخین</value>
+  </data>
+  <data name="TbSettingsMux4SboxPadding" xml:space="preserve">
+    <value>دولدورما</value>
+  </data>
+  <data name="MsgMuxNotSupport4Ray" xml:space="preserve">
+    <value>{0} Xray-ده MUX-و دستکله‌میر، آدی باغلانتیلاردان ایستیفاده اولونور</value>
+  </data>
+  <data name="MsgMuxNotSupport4Sbox" xml:space="preserve">
+    <value>{0} sing-box-دا MUX-و دستکله‌میر، آدی باغلانتیلاردان ایستیفاده اولونور</value>
+  </data>
+  <data name="MsgMuxMaxStreamsIgnored" xml:space="preserve">
+    <value>MUX max_connections رژیمینده‌دیر، max_streams ({0}) نظره آلینمایاجاق</value>
+  </data>
+  <data name="MsgMuxMinStreamsRequiresMaxConnections" xml:space="preserve">
+    <value>MUX min_streams ({0}) اوچون max_connections &gt; 0 اولمالیدیر، نظره آلینمایاجاق</value>
+  </data>
+  <data name="MsgMuxMinStreamsIgnored" xml:space="preserve">
+    <value>MUX max_streams رژیمینده‌دیر، min_streams ({0}) نظره آلینمایاجاق</value>
+  </data>
+  <data name="GbNavHome" xml:space="preserve">
+    <value>آنا صحیفه</value>
+  </data>
+  <data name="GbNavServers" xml:space="preserve">
+    <value>سرورلر</value>
+  </data>
+  <data name="GbNavLogs" xml:space="preserve">
+    <value>ژورنال</value>
+  </data>
+  <data name="GbConnect" xml:space="preserve">
+    <value>قوشول</value>
+  </data>
+  <data name="GbDisconnect" xml:space="preserve">
+    <value>باغلانتینی کس</value>
+  </data>
+  <data name="GbConnected" xml:space="preserve">
+    <value>قوشولدو</value>
+  </data>
+  <data name="GbConnecting" xml:space="preserve">
+    <value>قوشولور…</value>
+  </data>
+  <data name="GbDisconnected" xml:space="preserve">
+    <value>قوشولماییب</value>
+  </data>
+  <data name="GbFailed" xml:space="preserve">
+    <value>باغلانتی آلینمادی</value>
+  </data>
+  <data name="GbNoResponse" xml:space="preserve">
+    <value>جواب یوخدور</value>
+  </data>
+  <data name="GbModeTun" xml:space="preserve">
+    <value>TUN رژیمی</value>
+  </data>
+  <data name="GbModeSystemProxy" xml:space="preserve">
+    <value>سیستم پروکسیسی</value>
+  </data>
+  <data name="GbModeLocalOnly" xml:space="preserve">
+    <value>یالنیز لوکال پروکسی</value>
+  </data>
+  <data name="GbScanTitle" xml:space="preserve">
+    <value>تمیز IP / CDN آختاریشی</value>
+  </data>
+  <data name="GbScanDesc" xml:space="preserve">
+    <value>شبکه‌نیزدن جواب وئرن Cloudflare عونوانلارینی تاپیر. اولجه TUN رژیمینی سؤندورون.</value>
+  </data>
+  <data name="GbScanRanges" xml:space="preserve">
+    <value>IP آرالیقلاری (IPv4, CIDR)</value>
+  </data>
+  <data name="GbScanHost" xml:space="preserve">
+    <value>یوخلاما دومئنی</value>
+  </data>
+  <data name="GbScanCount" xml:space="preserve">
+    <value>یوخلانیلاجاق عونوان سایی</value>
+  </data>
+  <data name="GbScanConcurrency" xml:space="preserve">
+    <value>پارالل یوخلامالار</value>
+  </data>
+  <data name="GbScanStart" xml:space="preserve">
+    <value>آختاریشی باشلات / دایاندیر</value>
+  </data>
+  <data name="GbScanCopy" xml:space="preserve">
+    <value>IP-نی کوپیالا</value>
+  </data>
+  <data name="GbScanApply" xml:space="preserve">
+    <value>آکتیو سرورین صورتینه علاوه ائت</value>
+  </data>
+  <data name="GbScanProgress" xml:space="preserve">
+    <value>{1} عونواندان {0} یوخلانیلدی</value>
+  </data>
+  <data name="GbScanInvalidHost" xml:space="preserve">
+    <value>دوزگون دومئن آدی داخیل ائدین.</value>
+  </data>
+  <data name="GbScanTunOn" xml:space="preserve">
+    <value>TUN آکتیودیر، اونا گؤره نتیجه‌لر یانلیش اولار. اونو سؤندوروب یئنیدن یوخلایین.</value>
+  </data>
+  <data name="GbScanApplied" xml:space="preserve">
+    <value>سرورین یئنی IP ایله صورتی علاوه ائدیلدی.</value>
+  </data>
+  <data name="GbScanApplyUnsupported" xml:space="preserve">
+    <value>بو یالنیز CDN آرخاسینداکی TLS سروری اوچون ایشله‌ییر (WebSocket, gRPC, XHTTP و یا HTTPUpgrade).</value>
+  </data>
+  <data name="GbFailoverTitle" xml:space="preserve">
+    <value>اوتوماتیک سرور دییشیمی</value>
+  </data>
+  <data name="GbFailoverDesc" xml:space="preserve">
+    <value>باغلانتی جواب وئرمه‌دیکده جاری قروپون ان سرعتلی ایشله‌ک سرورینه کئچیر.</value>
+  </data>
+  <data name="GbFailoverInterval" xml:space="preserve">
+    <value>یوخلاما آرالیغی (ثانیه)</value>
+  </data>
+  <data name="GbFailoverThreshold" xml:space="preserve">
+    <value>کئچیددن اول اوغورسوز جهد سایی</value>
+  </data>
+  <data name="GbFailoverSave" xml:space="preserve">
+    <value>یاددا ساخلا</value>
+  </data>
+  <data name="GbFailoverSearching" xml:space="preserve">
+    <value>باغلانتی کسیلدی. ایشله‌ک سرور آختاریلیر…</value>
+  </data>
+  <data name="GbFailoverNone" xml:space="preserve">
+    <value>ایشله‌ک سرور تاپیلمادی.</value>
+  </data>
+  <data name="GbFailoverSwitched" xml:space="preserve">
+    <value>ایشله‌ک سروره کئچیلدی.</value>
+  </data>
+  <data name="GbSpeedTitle" xml:space="preserve">
+    <value>سرعت تستی</value>
+  </data>
+  <data name="GbSpeedDesc" xml:space="preserve">
+    <value>آکتیو باغلانتینین تستی تخمیناً 15 MB صرف ائدیر. بوتون سرورلرین تستی هر سرور اوچون 10 MB و یا داها چوخ ائندیریر.</value>
+  </data>
+  <data name="GbSpeedActive" xml:space="preserve">
+    <value>آکتیو باغلانتینی یوخلا</value>
+  </data>
+  <data name="GbSpeedAllDelay" xml:space="preserve">
+    <value>بوتون سرورلرین گئجیکمه‌سی</value>
+  </data>
+  <data name="GbSpeedAll" xml:space="preserve">
+    <value>بوتون سرورلرین سرعتی</value>
+  </data>
+  <data name="GbSpeedStop" xml:space="preserve">
+    <value>دایاندیر</value>
+  </data>
+  <data name="GbNavSubscriptions" xml:space="preserve">
+    <value>ابونه‌لیکلر</value>
+  </data>
+  <data name="GbNavRules" xml:space="preserve">
+    <value>قایدالار</value>
+  </data>
+  <data name="GbNavSettings" xml:space="preserve">
+    <value>پارامترلر</value>
+  </data>
+  <data name="GbManual" xml:space="preserve">
+    <value>ال ایله علاوه ائت</value>
+  </data>
+  <data name="GbUpdate" xml:space="preserve">
+    <value>یئنیله</value>
+  </data>
+  <data name="GbUpdateTip" xml:space="preserve">
+    <value>بوتون ابونه‌لیکلری یئنیله</value>
+  </data>
+  <data name="GbUptime" xml:space="preserve">
+    <value>مودت: {0} · IP: {1}</value>
+  </data>
+  <data name="GbMore" xml:space="preserve">
+    <value>داها چوخ</value>
+  </data>
+  <data name="GbAppearance" xml:space="preserve">
+    <value>گؤرونوش</value>
+  </data>
+  <data name="GbDownload" xml:space="preserve">
+    <value>ائندیرمه</value>
+  </data>
+  <data name="GbUpload" xml:space="preserve">
+    <value>گؤندرمه</value>
+  </data>
+  <data name="GbReceived" xml:space="preserve">
+    <value>قبول ائدیلدی: {0}</value>
+  </data>
+  <data name="GbSent" xml:space="preserve">
+    <value>گؤندریلدی: {0}</value>
+  </data>
+  <data name="GbFavorites" xml:space="preserve">
+    <value>سئویملیلر و سرعتلی کئچید</value>
+  </data>
+  <data name="GbFavorite" xml:space="preserve">
+    <value>سئویملیلره علاوه ائت و یا سیل</value>
+  </data>
+  <data name="GbLatency" xml:space="preserve">
+    <value>گئجیکمه {0} ms</value>
+  </data>
+  <data name="GbRoutingTotal" xml:space="preserve">
+    <value>مارشروت: {0} · سئسیا جمعی: {1}</value>
+  </data>
+  <data name="GbFooter" xml:space="preserve">
+    <value>{0} · DNS: {1} · اوتوماتیک دییشیم: {2} · یادداش: {3} MB</value>
+  </data>
+  <data name="GbModeActive" xml:space="preserve">
+    <value>{0} آکتیودیر</value>
+  </data>
+  <data name="GbModeInactive" xml:space="preserve">
+    <value>{0} آکتیو دئییل</value>
+  </data>
+  <data name="GbEnabled" xml:space="preserve">
+    <value>آچیق</value>
+  </data>
+  <data name="GbDisabled" xml:space="preserve">
+    <value>باغلی</value>
+  </data>
+  <data name="GbDnsCustom" xml:space="preserve">
+    <value>فردی</value>
+  </data>
+  <data name="GbImport" xml:space="preserve">
+    <value>+ ایدخال ائت</value>
+  </data>
+  <data name="GbSearchServers" xml:space="preserve">
+    <value>سرور آختار</value>
+  </data>
+  <data name="GbNoServers" xml:space="preserve">
+    <value>هله سرور یوخدور</value>
+  </data>
+  <data name="GbNoServersHint" xml:space="preserve">
+    <value>اؤز کونفیقوراسیا کئچیدینیزی کوپیالاییب Ctrl+V باسین و یا "ایدخال ائت" سئچین.</value>
+  </data>
+  <data name="GbAllServers" xml:space="preserve">
+    <value>بوتون سرورلر</value>
+  </data>
+  <data name="GbCopyIpInfo" xml:space="preserve">
+    <value>IP معلوماتینی کوپیالا</value>
+  </data>
+  <data name="GbName" xml:space="preserve">
+    <value>آد</value>
+  </data>
+  <data name="GbSort" xml:space="preserve">
+    <value>سیرالا</value>
+  </data>
+  <data name="GbSortDelay" xml:space="preserve">
+    <value>گئجیکمه</value>
+  </data>
+  <data name="GbSortSpeed" xml:space="preserve">
+    <value>سرعت</value>
+  </data>
+  <data name="GbStopTests" xml:space="preserve">
+    <value>داوام ائدن تستلری دایاندیر</value>
+  </data>
+  <data name="GbGroupAdd" xml:space="preserve">
+    <value>قروپ علاوه ائت</value>
+  </data>
+  <data name="GbGroupEdit" xml:space="preserve">
+    <value>جاری قروپو رئداکته ائت</value>
+  </data>
+  <data name="GbUseServer" xml:space="preserve">
+    <value>بو سروردن ایستیفاده ائت</value>
+  </data>
+  <data name="GbAddSubscription" xml:space="preserve">
+    <value>+ ابونه‌لیک علاوه ائت</value>
+  </data>
+  <data name="GbNoSubscriptions" xml:space="preserve">
+    <value>هله ابونه‌لیک یوخدور</value>
+  </data>
+  <data name="GbNoSubscriptionsHint" xml:space="preserve">
+    <value>سرورلرین یئنی قالماسی اوچون ابونه‌لیک کئچیدینیزی علاوه ائدین.</value>
+  </data>
+  <data name="GbAddRuleSet" xml:space="preserve">
+    <value>+ قایدا دستی علاوه ائت</value>
+  </data>
+  <data name="GbFilterLogs" xml:space="preserve">
+    <value>ژورنالی سوز</value>
+  </data>
+  <data name="GbTools" xml:space="preserve">
+    <value>آلتلر</value>
+  </data>
+  <data name="GbAutoUpdate" xml:space="preserve">
+    <value>هر {0} دقیقه‌دن بیر یئنیلنیر</value>
+  </data>
+  <data name="GbAutoUpdateOff" xml:space="preserve">
+    <value>ال ایله یئنیلنیر</value>
+  </data>
+  <data name="GbRuleCount" xml:space="preserve">
+    <value>{0} قایدا</value>
+  </data>
+  <data name="GbConnectionMode" xml:space="preserve">
+    <value>باغلانتی رژیمی</value>
+  </data>
+  <data name="GbModeOff" xml:space="preserve">
+    <value>باغلی (یالنیز لوکال)</value>
+  </data>
+  <data name="GbUsePac" xml:space="preserve">
+    <value>سیستم پروکسیسی اوچون PAC اسکریپتیندن ایستیفاده ائت</value>
+  </data>
+  <data name="GbTunElevationAsk" xml:space="preserve">
+    <value>TUN رژیمی شبکه آداپتورینی یاراتماق اوچون مودیر حوقوقو طلب ائدیر. gorbeNG ایندی مودیر کیمی یئنیدن باشلادیلسین؟</value>
+  </data>
+  <data name="GbElevationDeclined" xml:space="preserve">
+    <value>مودیر حوقوقو وئریلمه‌دی. هئچ nə دییشدیریلمه‌دی.</value>
+  </data>
+  <data name="GbTunFallback" xml:space="preserve">
+    <value>مودیر حوقوقو اولمادیغی اوچون TUN رژیمی باغلیدیر. عوضینه سیستم پروکسیسی ایستیفاده اولونور.</value>
+  </data>
+  <data name="GbTunRetry" xml:space="preserve">
+    <value>TUN باشلامادی. کؤهنه آداپتور سیلینیر و بیر دفعه ده جهد ائدیلیر.</value>
+  </data>
+  <data name="GbTunFailed" xml:space="preserve">
+    <value>TUN رژیمی باشلایا بیلمه‌دی. اطرافلی معلومات ژورنالدادیر.</value>
+  </data>
+  <data name="GbConnectionLost" xml:space="preserve">
+    <value>نووه گؤزله‌نیلمه‌دن دایاندی. سیستم پروکسیسی و TUN سؤندورولدو.</value>
+  </data>
+  <data name="GbSysProxyFailed" xml:space="preserve">
+    <value>ویندوز سیستم پروکسیسی پارامترلرینی قبول ائتمه‌دی.</value>
+  </data>
+  <data name="GbChainTitle" xml:space="preserve">
+    <value>ایکی مرحله‌لی باغلانتی</value>
+  </data>
+  <data name="GbChainDesc" xml:space="preserve">
+    <value>چیخیش سرورینه کؤرپو سرور واسیطه‌سیله قوشولون</value>
+  </data>
+  <data name="GbChainStage1" xml:space="preserve">
+    <value>مرحله 1 · کؤرپو</value>
+  </data>
+  <data name="GbChainStage2" xml:space="preserve">
+    <value>مرحله 2 · چیخیش</value>
+  </data>
+  <data name="GbChainChoose" xml:space="preserve">
+    <value>سرور سئچین</value>
+  </data>
+  <data name="GbChainNoEntry" xml:space="preserve">
+    <value>ایکی مرحله‌لی باغلانتی اوچون کؤرپو سرور سئچین و یا اونو سؤندورون.</value>
+  </data>
+  <data name="GbChainSameServer" xml:space="preserve">
+    <value>کؤرپو و چیخیش ایکی فرقلی سرور اولمالیدیر.</value>
+  </data>
+  <data name="GbChainUnsupported" xml:space="preserve">
+    <value>بو ایکی سرور ایکی مرحله‌لی باغلانتیدا بیرلیکده ایستیفاده اولونا بیلمز.</value>
+  </data>
+  <data name="GbMoreOptions" xml:space="preserve">
+    <value>علاوه سئچیملر</value>
+  </data>
+  <data name="GbTest" xml:space="preserve">
+    <value>تست</value>
+  </data>
+  <data name="GbCleanUp" xml:space="preserve">
+    <value>تمیزله</value>
+  </data>
+  <data name="GbNavAdd" xml:space="preserve">
+    <value>کونفیقوراسیا علاوه ائت</value>
+  </data>
+  <data name="GbSearchAll" xml:space="preserve">
+    <value>سرور، کونفیقوراسیا، قایدا آختار...</value>
+  </data>
+  <data name="GbSearchNone" xml:space="preserve">
+    <value>هئچ nə تاپیلمادی</value>
+  </data>
+  <data name="GbKeyPages" xml:space="preserve">
+    <value>صحیفه‌لر</value>
+  </data>
+  <data name="GbKeyImport" xml:space="preserve">
+    <value>ایدخال</value>
+  </data>
+  <data name="GbScanQr" xml:space="preserve">
+    <value>QR کودو اسکن ائت</value>
+  </data>
+  <data name="GbScanQrDesc" xml:space="preserve">
+    <value>ائکراندا گؤرونن QR کودو اوخویور</value>
+  </data>
+  <data name="GbFromClipboard" xml:space="preserve">
+    <value>موبادیله بوفئریندن ایدخال ائت</value>
+  </data>
+  <data name="GbFromClipboardDesc" xml:space="preserve">
+    <value>پایلاشیم کئچیدلری، ابونه‌لیک عونوانلاری و یا JSON</value>
+  </data>
+  <data name="GbFromImage" xml:space="preserve">
+    <value>شکیلدن QR کود</value>
+  </data>
+  <data name="GbFromImageDesc" xml:space="preserve">
+    <value>ایچینده QR کود اولان شکیل فایلینی آچیر</value>
+  </data>
+  <data name="GbAddOther" xml:space="preserve">
+    <value>قروپلار و فردی کونفیقوراسیالار</value>
+  </data>
+  <data name="GbAddGroupServer" xml:space="preserve">
+    <value>سرور قروپو</value>
+  </data>
+  <data name="GbAddChainServer" xml:space="preserve">
+    <value>پروکسی زنجیری</value>
+  </data>
+  <data name="GbAddCustom" xml:space="preserve">
+    <value>فردی کونفیقوراسیا فایلی</value>
+  </data>
+  <data name="GbAddOutbound" xml:space="preserve">
+    <value>فردی چیخیش</value>
+  </data>
+  <data name="GbActiveServer" xml:space="preserve">
+    <value>آکتیو سرور</value>
+  </data>
+  <data name="GbProtocol" xml:space="preserve">
+    <value>پروتوکول</value>
+  </data>
+  <data name="GbUptimeLabel" xml:space="preserve">
+    <value>مودت</value>
+  </data>
+  <data name="GbTraffic" xml:space="preserve">
+    <value>ترافیک و سرعت</value>
+  </data>
+  <data name="GbModeSystemProxyDesc" xml:space="preserve">
+    <value>ویندوز پروکسیسینه اویغون ایشله‌ین براوزئر و تطبیقلر VPN-دن ایستیفاده ائدیر.</value>
+  </data>
+  <data name="GbModeTunDesc" xml:space="preserve">
+    <value>بو کامپیوترین بوتون ترافیکی VPN-دن کئچیر. مودیر حوقوقو طلب اولونور.</value>
+  </data>
+  <data name="GbModeLocalOnlyDesc" xml:space="preserve">
+    <value>یالنیز لوکال پورتا یؤنلتدیگینیز تطبیقلر VPN-دن ایستیفاده ائدیر.</value>
+  </data>
+  <data name="GbIpScanner" xml:space="preserve">
+    <value>Cloudflare IP آختاریشی</value>
+  </data>
+  <data name="GbTestAllPings" xml:space="preserve">
+    <value>بوتون پینگلری یوخلا</value>
+  </data>
+  <data name="GbRemoveDuplicates" xml:space="preserve">
+    <value>تکرارلاری سیل</value>
+  </data>
+  <data name="GbAppearanceDesc" xml:space="preserve">
+    <value>تم، قلم اؤلچوسو و دیل</value>
+  </data>
+  <data name="GbSetCore" xml:space="preserve">
+    <value>نووه</value>
+  </data>
+  <data name="GbSetCoreDesc" xml:space="preserve">
+    <value>پورتلار، LAN گیریشی، Fragment, Mux و کونفیقوراسیا شابلونلاری</value>
+  </data>
+  <data name="GbSetDns" xml:space="preserve">
+    <value>DNS و مارشروتلاشدیرما</value>
+  </data>
+  <data name="GbSetDnsDesc" xml:space="preserve">
+    <value>DNS سرورلری، FakeIP, آکتیو قایدا دستی و رئگیونال حاضیر آیارلار</value>
+  </data>
+  <data name="GbSetProxy" xml:space="preserve">
+    <value>TUN و سیستم پروکسیسی</value>
+  </data>
+  <data name="GbSetProxyDesc" xml:space="preserve">
+    <value>باغلانتی رژیمی، Kill Switch, PAC, ایستیثنالار و آداپتور سئچیملری</value>
+  </data>
+  <data name="GbTunOptions" xml:space="preserve">
+    <value>TUN سئچیملری</value>
+  </data>
+  <data name="GbProxyOptions" xml:space="preserve">
+    <value>سیستم پروکسیسی سئچیملری</value>
+  </data>
+  <data name="GbAppOptions" xml:space="preserve">
+    <value>باشلانغیج و داورانیش</value>
+  </data>
+  <data name="GbSetApp" xml:space="preserve">
+    <value>تطبیق و باشلانغیج</value>
+  </data>
+  <data name="GbSetAppDesc" xml:space="preserve">
+    <value>ویندوز ایله باشلاتما، قیسایول دویمه‌لری و نووه یئنیله‌مه‌لری</value>
+  </data>
+  <data name="GbSetBackup" xml:space="preserve">
+    <value>احتیاط نوسخه</value>
+  </data>
+  <data name="GbSetBackupDesc" xml:space="preserve">
+    <value>بوتون پارامترلری لوکال و یا WebDAV ایله ساخلایین و برپا ائدین</value>
+  </data>
+  <data name="GbSetAbout" xml:space="preserve">
+    <value>حاققیندا</value>
+  </data>
+  <data name="GbSetAboutDesc" xml:space="preserve">
+    <value>وضعیت و gorbeNG-نین ایستیفاده ائتدیگی آچیق منبعلی لاییحه‌لر</value>
+  </data>
+  <data name="GbChecking" xml:space="preserve">
+    <value>یوخلانیلیر…</value>
+  </data>
+  <data name="GbCoreExited" xml:space="preserve">
+    <value>نووه دایاندی (چیخیش کودو {0}): {1}</value>
+  </data>
+  <data name="GbPortBusy" xml:space="preserve">
+    <value>لوکال پورت {0} آرتیق باشقا پروقرام طرفیندن ایستیفاده اولونور. همین پروقرامی (چوخ واخت باشقا VPN) باغلایین و یا پورتو پارامترلر، نووه بؤلمه‌سینده دییشین.</value>
+  </data>
+  <data name="GbPortNotReady" xml:space="preserve">
+    <value>نووه لوکال پورت {0}-نی {1} ثانیه عرضینده آچمادی.</value>
+  </data>
+  <data name="GbTunNoAdapter" xml:space="preserve">
+    <value>TUN آداپتوری {0} ثانیه عرضینده ایشه دوشمه‌دی.</value>
+  </data>
+  <data name="GbOtherVpn" xml:space="preserve">
+    <value>بو کامپیوترین ترافیکی باشقا VPN-دن ({0}) کئچیر. اونون یانیندا TUN رژیمی عادتاً ایشله‌میر، اولجه اونو آییرین.</value>
+  </data>
+  <data name="GbServerNoAnswer" xml:space="preserve">
+    <value>نووه ایشله‌ییر، آما «{0}» سروری جواب وئرمیر. باشقا سرور یوخلایین.</value>
+  </data>
+  <data name="GbEntryNoAnswer" xml:space="preserve">
+    <value>نووه ایشله‌ییر، آما کؤرپو سرور «{0}» جواب وئرمیر، اونا گؤره ایکی مرحله‌لی باغلانتی ایشله‌یه بیلمز. باشقا کؤرپو سرور سئچین.</value>
+  </data>
+  <data name="GbChainPairNoAnswer" xml:space="preserve">
+    <value>«{0}» و «{1}» آیریآیریلیقدا جواب وئریر، بیرلیکده ایسه یوخ. عینی عونوانلی ایکی سرور چوخ واخت زنجیرلنمیر؛ باشقا کؤرپو سرور سئچین.</value>
+  </data>
+  <data name="GbChainSameAddress" xml:space="preserve">
+    <value>هر ایکی مرحله عینی عونواندادیر. بئله جوت عادتاً قوشولمور؛ باشقا عونوانلی کؤرپو سئچین.</value>
+  </data>
+  <data name="GbChainPickExit" xml:space="preserve">
+    <value>ایکینجی سروری سئچین (چیخیش)</value>
+  </data>
+  <data name="GbChainPickEntry" xml:space="preserve">
+    <value>بیرینجی سروری سئچین (کؤرپو)</value>
+  </data>
+  <data name="GbUpdateAll" xml:space="preserve">
+    <value>هامیسینی یئنیله</value>
+  </data>
+  <data name="GbSubAddManual" xml:space="preserve">
+    <value>علاوه سئچیملرله علاوه ائت…</value>
+  </data>
+  <data name="GbSubLinkPlaceholder" xml:space="preserve">
+    <value>ابونه‌لیک کئچیدینیزی بورا یاپیشدیرین</value>
+  </data>
+  <data name="GbSubLinkHint" xml:space="preserve">
+    <value>کئچیدی آرتیق کوپیالامیسینیز؟ ساده‌جه دویمه‌نی باسین. سرورلر درحال یوکلنیر.</value>
+  </data>
+  <data name="GbSubLinkMissing" xml:space="preserve">
+    <value>ابونه‌لیک کئچیدی تاپیلمادی. https:// ایله باشلایان کئچیدی کوپیالاییب یئنیدن جهد ائدین.</value>
+  </data>
+  <data name="GbSubUpdating" xml:space="preserve">
+    <value>سرورلر یوکلنیر…</value>
+  </data>
+  <data name="GbSubReady" xml:space="preserve">
+    <value>حاضیردیر: {0} سرور ایستیفاده‌یه حاضیردیر.</value>
+  </data>
+  <data name="GbSubFailed" xml:space="preserve">
+    <value>یئنیلنمه‌دی: {0}. کئچیدی و اینترنتی یوخلایین؛ سبب ژورنالدادیر.</value>
+  </data>
+  <data name="GbSubNameHint" xml:space="preserve">
+    <value>ایسته‌یه باغلی؛ کئچیددن گؤتورولور</value>
+  </data>
+  <data name="GbSubIntervalHint" xml:space="preserve">
+    <value>0 اوتوماتیک یئنیله‌مه‌نی سؤندورور</value>
+  </data>
+  <data name="GbKillSwitch" xml:space="preserve">
+    <value>Kill Switch</value>
+  </data>
+  <data name="GbKillSwitchDesc" xml:space="preserve">
+    <value>VPN یئنیدن قوشولارکن و یا ایشله‌مه‌دیکده هئچ بیر ترافیک اوندان کنار چیخمیر. TUN رژیمینده لوکال شبکه‌دن باشقا هر شئی باغلانیر؛ سیستم پروکسیسی ایله ایسه پروکسیدن ایستیفاده ائدن پروقراملار. gorbeNG اؤزو باغلانسا، اینترنت یئنیدن آچیلیر.</value>
+  </data>
+  <data name="GbKillSwitchHolding" xml:space="preserve">
+    <value>باغلانتی کسیلدی. او قاییدانا قدر Kill Switch ترافیکی ساخلاییر.</value>
+  </data>
+  <data name="GbKillSwitchFailed" xml:space="preserve">
+    <value>Kill Switch ویندوزدا ایشه دوشمه‌دی، ترافیک قورونمور:</value>
+  </data>
+  <data name="GbBlocked" xml:space="preserve">
+    <value>اینترنت باغلیدیر</value>
+  </data>
+  <data name="GbAllowInternet" xml:space="preserve">
+    <value>اینترنتی VPN-سیز آچ</value>
+  </data>
+  <data name="GbPsiphon" xml:space="preserve">
+    <value>سایفون</value>
+  </data>
+  <data name="GbPsiphonDesc" xml:space="preserve">
+    <value>اؤز سرورینیز اولمادان قوشولون</value>
+  </data>
+  <data name="GbPsiphonConnecting" xml:space="preserve">
+    <value>سایفونا قوشولور… بو، بیر دقیقه چکه بیلر</value>
+  </data>
+  <data name="GbPsiphonConnected" xml:space="preserve">
+    <value>سایفون ایله قوشولوب</value>
+  </data>
+  <data name="GbPsiphonConnectedVia" xml:space="preserve">
+    <value>قوشولوب: سایفون ← {0}</value>
+  </data>
+  <data name="GbPsiphonRegion" xml:space="preserve">
+    <value>سایفون اؤلکه‌سی</value>
+  </data>
+  <data name="GbPsiphonAuto" xml:space="preserve">
+    <value>اوتوماتیک (ان سرعتلی)</value>
+  </data>
+  <data name="GbPsiphonWithServer" xml:space="preserve">
+    <value>سروریمی سایفون اوزریندن کئچیر</value>
+  </data>
+  <data name="GbPsiphonWithServerDesc" xml:space="preserve">
+    <value>سایفون بیرینجی، سئچیلمیش سرور ایکینجی مرحله‌دیر. سایتلار سرورینیزین عونوانینی گؤرور.</value>
+  </data>
+  <data name="GbPsiphonRelay" xml:space="preserve">
+    <value>{0} بو شبکه‌ده بلوکلانیب. ایندی اونا باشقا سایفون سروری اوزریندن قوشولور، بو داها یاواشدیر.</value>
+  </data>
+  <data name="GbPsiphonThrough" xml:space="preserve">
+    <value>{0} اوزریندن</value>
+  </data>
+  <data name="GbPsiphonVia" xml:space="preserve">
+    <value>سایفونا سروریم اوزریندن قوشول</value>
+  </data>
+  <data name="GbPsiphonViaDesc" xml:space="preserve">
+    <value>شبکه‌نیز سایفونو بلوکلایاندا کؤمک ائدیر. سایتلار سایفون عونوانینی گؤرور.</value>
+  </data>
+  <data name="GbPsiphonCarrier" xml:space="preserve">
+    <value>سایفونا «{0}» اوزریندن قوشولور.</value>
+  </data>
+  <data name="GbPsiphonBlocked" xml:space="preserve">
+    <value>سایفون {0} ثانیه عرضینده قوشولمادی. یقین کی، شبکه‌نیز اونو بلوکلاییر. اؤز سرورینیزی سئچسه‌نیز، سایفون اونون اوزریندن کئچه بیلر.</value>
+  </data>
+  <data name="GbPsiphonTimeout" xml:space="preserve">
+    <value>سایفون {0} ثانیه عرضینده قوشولمادی. یئنیدن جهد ائدین و یا باشقا اؤلکه سئچین.</value>
+  </data>
+  <data name="GbPsiphonNeedsTcp" xml:space="preserve">
+    <value>«{0}» UDP ایله ایشله‌ییر، سایفون ایسه اونو اؤتوره بیلمیر. VLESS, VMess, Trojan و یا Shadowsocks سروری سئچین.</value>
+  </data>
+</root>

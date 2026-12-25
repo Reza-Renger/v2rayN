@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace ServiceLib.Handler;
 
 /// <summary>
@@ -174,13 +176,23 @@ public static class PsiphonHandler
 
     public static string GetRegionName(string code)
     {
+        var culture = CultureInfo.CurrentUICulture;
         try
         {
-            return new System.Globalization.RegionInfo(code).DisplayName;
+            if (culture.Name == Global.SouthAzerbaijani)
+            {
+                // There are no country names in South Azerbaijani.
+                CultureInfo.CurrentUICulture = new("fa");
+            }
+            return new RegionInfo(code).DisplayName;
         }
         catch (ArgumentException)
         {
             return code;
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = culture;
         }
     }
 }

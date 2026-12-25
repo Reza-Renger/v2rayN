@@ -560,6 +560,9 @@ public class Global
         "1.1.1.1",
     ];
 
+    /// <summary>Azerbaijani in the Arabic script; its texts are in ResUISouthAzerbaijani.</summary>
+    public const string SouthAzerbaijani = "az-Arab";
+
     public static readonly List<LanguageOption> LanguageOptions =
     [
         new("zh-Hans", "简体中文"),
@@ -571,6 +574,7 @@ public class Global
         new("hu", "Magyar"),
         new("id", "Bahasa Indonesia"),
         new("az", "Azərbaycan dili"),
+        new(SouthAzerbaijani, "تورکجه (آذربایجان جنوبی)"),
         new("ar", "العربية"),
         new("pt-BR", "Português (Brasil)")
     ];
