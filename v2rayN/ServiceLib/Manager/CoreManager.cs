@@ -17,6 +17,8 @@ public class CoreManager
     private PsiphonService? _psiphon;
     /// <summary>The Psiphon run that carries <see cref="_psiphon"/> to a country that is blocked on this network.</summary>
     private PsiphonService? _psiphonEntry;
+    /// <summary>A core of its own that carries Psiphon through the server of the user.</summary>
+    private ProcessService? _psiphonCarrier;
     /// <summary>Countries that could not be reached directly since the app was started.</summary>
     private readonly HashSet<string> _blockedPsiphonRegions = [];
     private volatile bool _needsPsiphon;
@@ -76,7 +78,11 @@ public class CoreManager
     /// <summary>The country in between, when the chosen one is reached through another Psiphon server.</summary>
     public string? PsiphonEntryRegion => _psiphonEntry?.ServerRegion;
 
-    private bool IsPsiphonRunning => _psiphon is { IsRunning: true } && _psiphonEntry is null or { IsRunning: true };
+    private bool IsPsiphonRunning => _psiphon is { IsRunning: true } && _psiphonEntry is null or { IsRunning: true }
+        && (_psiphonCarrier is null || IsAlive(_psiphonCarrier));
+
+    /// <summary>The server of the user that carries Psiphon; null for a direct connection.</summary>
+    public string? PsiphonCarrierName { get; private set; }
 
     /// <summary>
     /// Tells a start that takes long that a newer one is waiting.
@@ -175,7 +181,10 @@ public class CoreManager
         await UpdateFunc(false, string.Format(ResUI.StartService, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")));
         var needsPsiphon = mainContext.AllProxiesMap.ContainsKey(PsiphonHandler.ServerId);
         // A tunnel that may have been opened through the old TUN adapter ends with it.
+        // With an own server in front everything starts again, because that server may have been changed.
+        var psiphonCarrier = needsPsiphon ? await PsiphonHandler.GetCarrierAsync(_config) : null;
         var keepPsiphon = needsPsiphon && !_tunStarted && IsPsiphonRunning
+            && psiphonCarrier is null && _psiphonCarrier is null
             && _psiphon?.Region == (_config.PsiphonItem?.Region ?? string.Empty);
         await StopProcesses(keepPsiphon);
         await Task.Delay(100);
@@ -192,7 +201,7 @@ public class CoreManager
             }
         }
 
-        if (needsPsiphon && !await StartPsiphonAsync())
+        if (needsPsiphon && !await StartPsiphonAsync(psiphonCarrier))
         {
             var reason = LastError;
             await StopProcesses();
@@ -233,7 +242,7 @@ public class CoreManager
     /// <summary>
     /// Psiphon needs its first tunnel before a core can use it.
     /// </summary>
-    private async Task<bool> StartPsiphonAsync()
+    private async Task<bool> StartPsiphonAsync(ProfileItem? carrier)
     {
         if (_psiphon is null)
         {
@@ -245,6 +254,10 @@ public class CoreManager
                 return false;
             }
             var region = _config.PsiphonItem?.Region ?? string.Empty;
+            if (carrier is not null)
+            {
+                return await StartPsiphonThroughServerAsync(carrier, region, port);
+            }
             if (region.IsNotEmpty())
             {
                 return await StartPsiphonRegionAsync(region, port);
@@ -261,6 +274,45 @@ public class CoreManager
             return true;
         }
         LastError = await DescribeExitAsync(_psiphon.Process)
+            ?? string.Format(ResUI.GbPsiphonBlocked, Global.PsiphonStartTimeout.TotalSeconds);
+        return false;
+    }
+
+    /// <summary>
+    /// Psiphon connects to its servers through the server of the user. That one runs in a core of its own,
+    /// because the main core needs Psiphon to be ready first.
+    /// </summary>
+    private async Task<bool> StartPsiphonThroughServerAsync(ProfileItem server, string region, int port)
+    {
+        await UpdateFunc(false, string.Format(ResUI.GbPsiphonCarrier, server.Remarks));
+        var item = new ServerTestItem
+        {
+            IndexId = server.IndexId,
+            Address = server.Address,
+            ConfigType = server.ConfigType,
+            Profile = server,
+            CoreType = AppManager.Instance.GetCoreType(server, server.ConfigType),
+        };
+        _psiphonCarrier = await LoadCoreConfigSpeedtest(item);
+        PsiphonCarrierName = server.Remarks;
+        if (!await WaitForPortAsync(_psiphonCarrier, item.Port))
+        {
+            LastError = await DescribeExitAsync(_psiphonCarrier) ?? ResUI.FailedToRunCore;
+            return false;
+        }
+
+        _psiphon = new PsiphonService(region, _updateFunc, upstreamPort: item.Port);
+        LastError = await _psiphon.StartAsync(port, AddProcessJob);
+        if (LastError is not null)
+        {
+            return false;
+        }
+        if (await _psiphon.WaitAsync(Global.PsiphonStartTimeout, () => ShouldGiveUp || !IsAlive(_psiphonCarrier)))
+        {
+            return true;
+        }
+        LastError = await DescribeExitAsync(_psiphon.Process)
+            ?? await DescribeExitAsync(_psiphonCarrier)
             ?? string.Format(ResUI.GbPsiphonTimeout, Global.PsiphonStartTimeout.TotalSeconds);
         return false;
     }
@@ -331,7 +383,7 @@ public class CoreManager
 
     private static string DescribePsiphonTimeout(DateTime started)
     {
-        return string.Format(ResUI.GbPsiphonTimeout, (int)(DateTime.UtcNow - started).TotalSeconds);
+        return string.Format(ResUI.GbPsiphonBlocked, (int)(DateTime.UtcNow - started).TotalSeconds);
     }
 
     private static async Task StopPsiphonAsync(PsiphonService psiphon)
@@ -534,6 +586,10 @@ public class CoreManager
         {
             await StopPsiphonAsync(entry);
         }
+        var carrier = _psiphonCarrier;
+        _psiphonCarrier = null;
+        PsiphonCarrierName = null;
+        await StopProcess(carrier);
     }
 
     private static async Task StopProcess(ProcessService? process)
@@ -679,7 +735,8 @@ public class CoreManager
         return await DescribeExitAsync(_processService)
             ?? await DescribeExitAsync(_processPreService)
             ?? await DescribeExitAsync(_psiphon?.Process)
-            ?? await DescribeExitAsync(_psiphonEntry?.Process);
+            ?? await DescribeExitAsync(_psiphonEntry?.Process)
+            ?? await DescribeExitAsync(_psiphonCarrier);
     }
 
     private static async Task<string?> DescribeExitAsync(ProcessService? process)

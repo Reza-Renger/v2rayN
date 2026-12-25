@@ -7741,6 +7741,42 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reach Psiphon through my server.
+        /// </summary>
+        public static string GbPsiphonVia {
+            get {
+                return ResourceManager.GetString("GbPsiphonVia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Helps when your network blocks Psiphon. Websites see an address of Psiphon..
+        /// </summary>
+        public static string GbPsiphonViaDesc {
+            get {
+                return ResourceManager.GetString("GbPsiphonViaDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Psiphon is reached through “{0}”..
+        /// </summary>
+        public static string GbPsiphonCarrier {
+            get {
+                return ResourceManager.GetString("GbPsiphonCarrier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Psiphon did not connect within {0} seconds. Your network is probably blocking it. With a server of your own selected, Psiphon can go through that server..
+        /// </summary>
+        public static string GbPsiphonBlocked {
+            get {
+                return ResourceManager.GetString("GbPsiphonBlocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Psiphon did not connect within {0} seconds. Try again or choose another country..
         /// </summary>
         public static string GbPsiphonTimeout {

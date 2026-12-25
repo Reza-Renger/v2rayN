@@ -50,6 +50,9 @@ public partial class HomeViewModel : MyReactiveObject
     [Reactive] public partial string PsiphonText { get; set; }
     [Reactive] public partial string PsiphonActionText { get; set; }
     [Reactive] public partial bool PsiphonWithServer { get; set; }
+    [Reactive] public partial bool PsiphonViaServer { get; set; }
+    /// <summary>The selected server can carry Psiphon, and the opposite order is not chosen.</summary>
+    [Reactive] public partial bool CanCarryPsiphon { get; set; }
     [Reactive] public partial PsiphonRegion? SelectedPsiphonRegion { get; set; }
     /// <summary>There is a server that can be used behind Psiphon.</summary>
     [Reactive] public partial bool HasOwnServer { get; set; }
@@ -74,6 +77,7 @@ public partial class HomeViewModel : MyReactiveObject
         ChainExitText = ResUI.GbChainChoose;
         ChainEnabled = _config?.ChainItem?.Enabled == true;
         PsiphonWithServer = _config?.PsiphonItem?.WithServer == true;
+        PsiphonViaServer = _config?.PsiphonItem?.ViaServer != false;
         SelectedPsiphonRegion = PsiphonRegions.Find(t => t.Code == (_config?.PsiphonItem?.Region ?? string.Empty)) ?? PsiphonRegions[0];
         ApplyState(EConnectionState.Disconnected);
         Tick();
@@ -87,7 +91,7 @@ public partial class HomeViewModel : MyReactiveObject
         this.WhenAnyValue(x => x.ChainEnabled)
             .Skip(1)
             .SubscribeAsync(async enabled => await SetChainEnabledAsync(enabled));
-        this.WhenAnyValue(x => x.PsiphonWithServer, x => x.SelectedPsiphonRegion)
+        this.WhenAnyValue(x => x.PsiphonWithServer, x => x.PsiphonViaServer, x => x.SelectedPsiphonRegion)
             .Skip(1)
             .SubscribeAsync(async _ => await ApplyPsiphonOptionsAsync());
     }
@@ -133,17 +137,18 @@ public partial class HomeViewModel : MyReactiveObject
                 return;
             }
             var item = _config.PsiphonItem ??= new();
-            if (item.WithServer == PsiphonWithServer && (item.Region ?? string.Empty) == region)
+            if (item.WithServer == PsiphonWithServer && item.ViaServer == PsiphonViaServer && (item.Region ?? string.Empty) == region)
             {
                 return;
             }
             item.WithServer = PsiphonWithServer;
+            item.ViaServer = PsiphonViaServer;
             item.Region = region;
             await ConfigTextHandler.SaveConfig();
+            await RefreshChainAsync();
             if (item.Enabled)
             {
                 await StatusBar.RefreshServersBiz();
-                await RefreshChainAsync();
                 await _main.Reload();
             }
         }
@@ -298,6 +303,7 @@ public partial class HomeViewModel : MyReactiveObject
             var entry = await ConfigDbQuery.GetProfileItem(ProxyChainHandler.GetEntryId(_config));
             var exit = await ConfigDbQuery.GetProfileItem(_config?.IndexId ?? string.Empty);
             HasOwnServer = exit is not null && exit.Port > 1 && exit.ConfigType != EConfigType.Custom;
+            CanCarryPsiphon = PsiphonHandler.CanCarry(exit) && !PsiphonWithServer;
             ChainEntryText = entry?.Remarks ?? ResUI.GbChainChoose;
             ChainExitText = exit?.Remarks ?? ResUI.GbChainChoose;
             ChainEntryCountry = CountryDetector.Detect(entry?.Remarks);
@@ -547,6 +553,10 @@ public partial class HomeViewModel : MyReactiveObject
             PsiphonText = region.IsNullOrEmpty()
                 ? ResUI.GbPsiphonConnected
                 : $"{ResUI.GbPsiphonConnected} · {PsiphonHandler.GetRegionName(region)}";
+            if (CoreManager.Instance.PsiphonCarrierName is { Length: > 0 } carrier)
+            {
+                PsiphonText = $"{PsiphonText} ({string.Format(ResUI.GbPsiphonThrough, carrier)})";
+            }
             if (CoreManager.Instance.PsiphonEntryRegion is { Length: > 0 } entry)
             {
                 PsiphonText = $"{PsiphonText} ({string.Format(ResUI.GbPsiphonThrough, PsiphonHandler.GetRegionName(entry))})";

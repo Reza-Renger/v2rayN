@@ -2679,6 +2679,18 @@ Təyin edildikdə sertifikat sabitlənəcək və "Təhlükəsiz olmayan əlaqəy
   <data name="GbPsiphonThrough" xml:space="preserve">
     <value>{0} üzərindən</value>
   </data>
+  <data name="GbPsiphonVia" xml:space="preserve">
+    <value>Psiphon-a serverim üzərindən qoşul</value>
+  </data>
+  <data name="GbPsiphonViaDesc" xml:space="preserve">
+    <value>Şəbəkəniz Psiphon-u bloklayanda kömək edir. Saytlar Psiphon ünvanını görür.</value>
+  </data>
+  <data name="GbPsiphonCarrier" xml:space="preserve">
+    <value>Psiphon-a “{0}” üzərindən qoşulur.</value>
+  </data>
+  <data name="GbPsiphonBlocked" xml:space="preserve">
+    <value>Psiphon {0} saniyə ərzində qoşulmadı. Yəqin ki, şəbəkəniz onu bloklayır. Öz serverinizi seçsəniz, Psiphon onun üzərindən keçə bilər.</value>
+  </data>
   <data name="GbPsiphonTimeout" xml:space="preserve">
     <value>Psiphon {0} saniyə ərzində qoşulmadı. Yenidən cəhd edin və ya başqa ölkə seçin.</value>
   </data>

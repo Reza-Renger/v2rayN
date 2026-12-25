@@ -50,6 +50,19 @@
                             VerticalAlignment="Center"
                             Content="{Binding PsiphonActionText}" />
                     </Grid>
+                    <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding CanCarryPsiphon}">
+                        <TextBlock
+                            Margin="38,0,14,0"
+                            VerticalAlignment="Center"
+                            Text="{x:Static resx:ResUI.GbPsiphonVia}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip.Tip="{x:Static resx:ResUI.GbPsiphonViaDesc}" />
+                        <ToggleSwitch
+                            x:Name="togPsiphonVia"
+                            Grid.Column="1"
+                            AutomationProperties.Name="{x:Static resx:ResUI.GbPsiphonVia}"
+                            IsChecked="{Binding PsiphonViaServer}" />
+                    </Grid>
                     <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasOwnServer}">
                         <TextBlock
                             Margin="38,0,14,0"

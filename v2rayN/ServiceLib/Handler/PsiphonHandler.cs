@@ -65,13 +65,37 @@ public static class PsiphonHandler
         return config?.PsiphonItem is { Enabled: true, WithServer: true };
     }
 
+    /// <summary>Psiphon used alone goes through the selected server, if that one is suitable.</summary>
+    public static bool IsViaServer(Config? config)
+    {
+        return config?.PsiphonItem is { Enabled: true, WithServer: false, ViaServer: true };
+    }
+
+    /// <summary>A single server that can carry the connections of Psiphon.</summary>
+    public static bool CanCarry(ProfileItem? server)
+    {
+        return server is { Port: > 1 } && !server.ConfigType.IsComplexType();
+    }
+
+    /// <returns>The server through which Psiphon has to be reached, or null for a direct connection</returns>
+    public static async Task<ProfileItem?> GetCarrierAsync(Config? config)
+    {
+        if (!IsViaServer(config) || config!.IndexId.IsNullOrEmpty())
+        {
+            return null;
+        }
+        var server = await ConfigDbQuery.GetProfileItem(config.IndexId);
+        return CanCarry(server) ? server : null;
+    }
+
     /// <summary>
-    /// Choosing one of the own servers ends the connection that uses only Psiphon.
+    /// Choosing one of the own servers ends the connection that uses only Psiphon, unless Psiphon goes
+    /// through the chosen server.
     /// </summary>
     /// <returns>True when something changed; the caller saves the configuration</returns>
     public static bool LeaveAlone(Config? config)
     {
-        if (!IsAlone(config))
+        if (!IsAlone(config) || IsViaServer(config))
         {
             return false;
         }

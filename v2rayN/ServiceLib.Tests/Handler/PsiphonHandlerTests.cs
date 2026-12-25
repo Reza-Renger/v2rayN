@@ -15,14 +15,27 @@ public class PsiphonHandlerTests
 
         config.PsiphonItem = new() { Enabled = true };
         await PsiphonHandler.IsAlone(config).Should().BeTrue();
+        await PsiphonHandler.IsViaServer(config).Should().BeTrue();
+        await PsiphonHandler.LeaveAlone(config).Should().BeFalse();
         await ProxyChainHandler.IsEnabled(config).Should().BeFalse();
 
         config.PsiphonItem.WithServer = true;
+        await PsiphonHandler.IsViaServer(config).Should().BeFalse();
         await ProxyChainHandler.IsEnabled(config).Should().BeTrue();
         await ProxyChainHandler.GetEntryId(config).Should().BeEqualTo(PsiphonHandler.ServerId);
 
         config.PsiphonItem.Enabled = false;
         await ProxyChainHandler.GetEntryId(config).Should().BeEqualTo("own");
+    }
+
+    [Test]
+    public async Task CanCarry_NeedsOneRealServer()
+    {
+        await PsiphonHandler.CanCarry(null).Should().BeFalse();
+        await PsiphonHandler.CanCarry(CoreConfigTestFactory.CreateVmessNode(ECoreType.Xray)).Should().BeTrue();
+        await PsiphonHandler.CanCarry(new ProfileItem { ConfigType = EConfigType.PolicyGroup, Port = 443 }).Should().BeFalse();
+        // The setting is on for everyone whose saved settings do not have it yet.
+        await JsonUtils.Deserialize<PsiphonItem>("""{"Enabled":true}""")!.ViaServer.Should().BeTrue();
     }
 
     [Test]
