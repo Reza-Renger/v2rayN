@@ -754,7 +754,14 @@ public partial class ProfilesViewModel : MyReactiveObject
         }
     }
 
-    public async Task ServerSpeedtest(ESpeedActionType actionType)
+    /// <summary>Says how much data the speed test of this many servers can use.</summary>
+    public static string DescribeSpeedTestCost(int count)
+    {
+        return string.Format(ResUI.GbSpeedTestCost, count, Math.Max(1, (int)Math.Ceiling(count * (double)Global.SpeedTestBytes / 1_000_000)));
+    }
+
+    /// <param name="isConfirmed">The user already agreed to the data that a speed test of many servers uses.</param>
+    public async Task ServerSpeedtest(ESpeedActionType actionType, bool isConfirmed = false)
     {
         List<ProfileItem>? lstSelected;
         if (actionType is ESpeedActionType.Mixedtest or ESpeedActionType.FastRealping)
@@ -772,6 +779,13 @@ public partial class ProfilesViewModel : MyReactiveObject
         }
 
         if (lstSelected is null || lstSelected.Count <= 0)
+        {
+            return;
+        }
+
+        if (!isConfirmed && lstSelected.Count > 1
+            && actionType is (ESpeedActionType.Speedtest or ESpeedActionType.Mixedtest)
+            && await ShowYesNoInteraction.HandleSafe(DescribeSpeedTestCost(lstSelected.Count)) == false)
         {
             return;
         }

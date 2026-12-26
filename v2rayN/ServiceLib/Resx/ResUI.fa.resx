@@ -2691,6 +2691,9 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbPsiphonBlocked" xml:space="preserve">
     <value>سایفون در {0} ثانیه وصل نشد. احتمالاً اینترنت شما آن را بسته است. اگر سروری از خودتان انتخاب کنید، سایفون می‌تواند از داخل آن رد شود.</value>
   </data>
+  <data name="GbSpeedTestCost" xml:space="preserve">
+    <value>سرعت {0} سرور تست می‌شود و ممکن است تا {1} مگابایت از حجم شما مصرف شود. تست پینگ خیلی کمتر مصرف دارد. ادامه می‌دهید؟</value>
+  </data>
   <data name="GbPsiphonTimeout" xml:space="preserve">
     <value>سایفون در {0} ثانیه وصل نشد. دوباره امتحان کنید یا کشور دیگری انتخاب کنید.</value>
   </data>

@@ -365,7 +365,7 @@ public class CoreManager
         // Only now is it known that the network lets Psiphon through and the country is the problem.
         _blockedPsiphonRegions.Add(region);
         await UpdateFunc(false, string.Format(ResUI.GbPsiphonRelay, PsiphonHandler.GetRegionName(region)));
-        _psiphon = new PsiphonService(region, _updateFunc, upstreamPort: entryPort);
+        _psiphon = new PsiphonService(region, _updateFunc, upstreamPort: entryPort, keepAlive: true);
         LastError = await _psiphon.StartAsync(port, AddProcessJob);
         if (LastError is not null)
         {

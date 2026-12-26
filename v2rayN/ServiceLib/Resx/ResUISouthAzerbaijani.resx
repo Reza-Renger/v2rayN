@@ -2691,6 +2691,9 @@
   <data name="GbPsiphonBlocked" xml:space="preserve">
     <value>سایفون {0} ثانیه عرضینده قوشولمادی. یقین کی، شبکه‌نیز اونو بلوکلاییر. اؤز سرورینیزی سئچسه‌نیز، سایفون اونون اوزریندن کئچه بیلر.</value>
   </data>
+  <data name="GbSpeedTestCost" xml:space="preserve">
+    <value>{0} سرورین سرعتی یوخلانیلاجاق و {1} مگابایتا قدر ترافیک صرف اولونا بیلر. پینگ تستی چوخ آز صرف ائدیر. داوام ائدیلسین؟</value>
+  </data>
   <data name="GbPsiphonTimeout" xml:space="preserve">
     <value>سایفون {0} ثانیه عرضینده قوشولمادی. یئنیدن جهد ائدین و یا باشقا اؤلکه سئچین.</value>
   </data>

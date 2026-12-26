@@ -116,6 +116,8 @@ public class Global
 
     // More handshakes at once make working servers look dead.
     public const int PingConcurrency = 30;
+    /// <summary>What the speed test of one server may load; a list can have hundreds of servers.</summary>
+    public const int SpeedTestBytes = 1_000_000;
     public static readonly TimeSpan DirectFetch = TimeSpan.FromSeconds(10);
     public static readonly TimeSpan ProxyFetch = TimeSpan.FromSeconds(30);
     public static readonly TimeSpan DirectDownloadConnect = TimeSpan.FromSeconds(5);

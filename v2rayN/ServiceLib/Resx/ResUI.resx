@@ -2691,6 +2691,9 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbPsiphonBlocked" xml:space="preserve">
     <value>Psiphon did not connect within {0} seconds. Your network is probably blocking it. With a server of your own selected, Psiphon can go through that server.</value>
   </data>
+  <data name="GbSpeedTestCost" xml:space="preserve">
+    <value>The speed of {0} servers will be tested. This can use up to {1} MB of your data. The ping test uses far less. Continue?</value>
+  </data>
   <data name="GbPsiphonTimeout" xml:space="preserve">
     <value>Psiphon did not connect within {0} seconds. Try again or choose another country.</value>
   </data>

@@ -7777,6 +7777,15 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The speed of {0} servers will be tested. This can use up to {1} MB of your data. The ping test uses far less. Continue?.
+        /// </summary>
+        public static string GbSpeedTestCost {
+            get {
+                return ResourceManager.GetString("GbSpeedTestCost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Psiphon did not connect within {0} seconds. Try again or choose another country..
         /// </summary>
         public static string GbPsiphonTimeout {

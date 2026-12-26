@@ -10,4 +10,7 @@ public class ServerTestItem
     public int QueueNum { get; set; }
     public ProfileItem Profile { get; set; }
     public ECoreType CoreType { get; set; }
+
+    /// <summary>Also ask for the exit IP. Only for a single server, because it doubles the data of a ping.</summary>
+    public bool LookUpIp { get; set; }
 }

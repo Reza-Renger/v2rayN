@@ -186,9 +186,12 @@ public partial class ToolsViewModel : MyReactiveObject
         await _main.ProfilesViewModel.ServerSpeedtest(ESpeedActionType.FastRealping);
     }
 
+    public int ServerCount => _main.ProfilesViewModel.ProfileItems.Count;
+
+    /// <summary>The page asks first, because this can use a lot of data.</summary>
     public async Task TestAllSpeedAsync()
     {
-        await _main.ProfilesViewModel.ServerSpeedtest(ESpeedActionType.Mixedtest);
+        await _main.ProfilesViewModel.ServerSpeedtest(ESpeedActionType.Mixedtest, isConfirmed: true);
     }
 
     public void StopBulkTest()

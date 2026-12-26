@@ -164,6 +164,11 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
             });
         }
 
+        foreach (var item in lstSelected)
+        {
+            item.LookUpIp = lstSelected.Count == 1 && _config.UiItem?.HideColumnIpInfo != true;
+        }
+
         //clear test result
         await SetTestResultAsync(lstSelected, actionType, ResUI.Speedtesting).ConfigureAwait(false);
 
@@ -506,7 +511,7 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
             ProfileExManager.Instance.SetTestDelay(it.IndexId, responseTime);
             await UpdateFunc(it.IndexId, responseTime.ToString());
 
-            if (!_config.UiItem.HideColumnIpInfo && responseTime > 0)
+            if (it.LookUpIp && responseTime > 0)
             {
                 using var downloadHandle = new DownloadService
                 {
@@ -517,10 +522,6 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
                 var ipStr = ipInfo?.ToString() ?? Global.None;
                 ProfileExManager.Instance.SetTestIpInfo(it.IndexId, ipStr);
                 await UpdateIpInfoFunc(it.IndexId, ipStr);
-            }
-            else
-            {
-                await UpdateIpInfoFunc(it.IndexId, ResUI.SpeedtestingSkip);
             }
 
             completedIds.TryAdd(it.IndexId, 0);
@@ -541,27 +542,64 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
     {
         await UpdateFunc(it.IndexId, "", ResUI.Speedtesting);
 
-        var handler = HttpClientHelper.CreateProxySocketsHttpHandler(it.Port, new());
+        using var handler = HttpClientHelper.CreateProxySocketsHttpHandler(it.Port, new());
         var url = _config.SpeedTestItem.SpeedTestUrl;
         var timeout = _config.SpeedTestItem.SpeedTestTimeout;
         using var timeoutCts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout));
         using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(ct, timeoutCts.Token);
         var linkedCt = linkedCts.Token;
-        using var downloadHandle = new DownloadService
+        using var client = new HttpClient(handler, false);
+        var message = "0";
+        try
         {
-            Handler = handler,
-            DisposeHandler = true,
-        };
-        await downloadHandle.DownloadDataAsync(url, async (success, msg) =>
-        {
-            decimal.TryParse(msg, out var dec);
-            if (dec > 0)
+            var speed = Math.Round((decimal)await MeasureSpeedAsync(client, url, Global.SpeedTestBytes, linkedCt), 2);
+            if (speed > 0)
             {
-                ProfileExManager.Instance.SetTestSpeed(it.IndexId, dec);
+                ProfileExManager.Instance.SetTestSpeed(it.IndexId, speed);
             }
-            await UpdateFunc(it.IndexId, "", msg);
-        }, linkedCt);
+            message = speed.ToString("0.0#");
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            message = ex.Message;
+        }
+        await UpdateFunc(it.IndexId, "", message);
         completedIds.TryAdd(it.IndexId, 0);
+    }
+
+    /// <summary>
+    /// Loads at most <paramref name="maxBytes"/>, however large the file is, and stops when the time is over.
+    /// </summary>
+    /// <returns>MB per second</returns>
+    public static async Task<double> MeasureSpeedAsync(HttpClient client, string url, long maxBytes, CancellationToken ct)
+    {
+        using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        await using var stream = await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+        var buffer = new byte[32 * 1024];
+        var total = 0L;
+        var timer = Stopwatch.StartNew();
+        try
+        {
+            while (total < maxBytes)
+            {
+                var read = await stream.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, maxBytes - total)), ct).ConfigureAwait(false);
+                if (read == 0)
+                {
+                    break;
+                }
+                total += read;
+            }
+        }
+        catch (Exception) when (total > 0 && timer.Elapsed > TimeSpan.FromSeconds(1))
+        {
+            // A slow server runs into the time limit; what arrived until then is still a measurement.
+        }
+        return total / 1_000_000d / Math.Max(0.001, timer.Elapsed.TotalSeconds);
     }
 
     private async Task<int> DoUdpTest(ServerTestItem it,

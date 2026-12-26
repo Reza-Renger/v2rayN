@@ -7,7 +7,8 @@ namespace ServiceLib.Services;
 /// <param name="updateFunc">Receives the log lines</param>
 /// <param name="name">Name of the settings file and the data folder; two runs cannot share them</param>
 /// <param name="upstreamPort">Local SOCKS port of another run, through which this one reaches its servers</param>
-public sealed class PsiphonService(string? region, Func<bool, string, Task>? updateFunc, string name = "psiphon", int? upstreamPort = null) : IDisposable
+/// <param name="keepAlive">The other run is Psiphon too, which closes silent connections</param>
+public sealed class PsiphonService(string? region, Func<bool, string, Task>? updateFunc, string name = "psiphon", int? upstreamPort = null, bool keepAlive = false) : IDisposable
 {
     // The public values of the open source client; they are not secrets and need no contract.
     private const string PublicId = "FFFFFFFFFFFFFFFF";
@@ -66,7 +67,7 @@ public sealed class PsiphonService(string? region, Func<bool, string, Task>? upd
                 updateFunc: OnOutputAsync);
             await _process.StartAsync();
             onStarted(_process.Handle);
-            if (upstreamPort is not null)
+            if (keepAlive)
             {
                 _ = KeepAliveAsync(port, _keepAlive.Token);
             }

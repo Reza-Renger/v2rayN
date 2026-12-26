@@ -2691,6 +2691,9 @@ Təyin edildikdə sertifikat sabitlənəcək və "Təhlükəsiz olmayan əlaqəy
   <data name="GbPsiphonBlocked" xml:space="preserve">
     <value>Psiphon {0} saniyə ərzində qoşulmadı. Yəqin ki, şəbəkəniz onu bloklayır. Öz serverinizi seçsəniz, Psiphon onun üzərindən keçə bilər.</value>
   </data>
+  <data name="GbSpeedTestCost" xml:space="preserve">
+    <value>{0} serverin sürəti yoxlanılacaq və {1} MB-a qədər trafik sərf oluna bilər. Gecikmə testi xeyli az sərf edir. Davam edilsin?</value>
+  </data>
   <data name="GbPsiphonTimeout" xml:space="preserve">
     <value>Psiphon {0} saniyə ərzində qoşulmadı. Yenidən cəhd edin və ya başqa ölkə seçin.</value>
   </data>
