@@ -2538,6 +2538,9 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbTunNoAdapter" xml:space="preserve">
     <value>کارت شبکه TUN در {0} ثانیه بالا نیامد.</value>
   </data>
+  <data name="GbTunConflict" xml:space="preserve">
+    <value>«{0}» همین حالا ترافیک همه برنامه‌های کامپیوتر را با TUN خودش می‌برد. دو TUN هم‌زمان DNS همدیگر را می‌بندند و سایتی باز نمی‌شود. اول حالت TUN یا «همه برنامه‌ها» را در آن خاموش کنید، بعد TUN را اینجا روشن کنید.</value>
+  </data>
   <data name="GbOtherVpn" xml:space="preserve">
     <value>یک VPN دیگر ({0}) ترافیک این کامپیوتر را در دست دارد. حالت TUN معمولاً کنار آن کار نمی‌کند، پس اول آن را قطع کنید.</value>
   </data>

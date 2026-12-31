@@ -7435,6 +7435,15 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to “{0}” already carries all programs of this computer with a TUN of its own. Two TUNs block each other’s DNS and no page opens. Turn off the TUN or “all programs” mode there first, then turn TUN on here..
+        /// </summary>
+        public static string GbTunConflict {
+            get {
+                return ResourceManager.GetString("GbTunConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Another VPN ({0}) carries the traffic of this computer. TUN mode usually fails next to it, so disconnect it first..
         /// </summary>
         public static string GbOtherVpn {

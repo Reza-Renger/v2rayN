@@ -387,11 +387,18 @@ public partial class StatusBarViewModel : MyReactiveObject
     {
         if (!await _modeGate.WaitAsync(TimeSpan.FromSeconds(2)))
         {
+            Logging.SaveLog($"Mode {mode} ignored: the last change is not finished");
             RefreshMode();
             return;
         }
         try
         {
+            if (mode == EConnectionMode.Tun && FindConflictingTun() is { } other)
+            {
+                // Asked before the restart as administrator, which would be for nothing.
+                ReportConflictingTun(other);
+                return;
+            }
             if (mode == EConnectionMode.Tun && !AllowEnableTun() && !await RequestTunRightsAsync())
             {
                 return;
@@ -416,6 +423,7 @@ public partial class StatusBarViewModel : MyReactiveObject
             if (tunChanged || typeChanged)
             {
                 await ConfigTextHandler.SaveConfig();
+                Logging.SaveLog($"Mode changed to {mode}");
                 NoticeManager.Instance.SendMessageEx($"{ResUI.GbConnectionMode}: {mode}");
             }
             if (tunChanged)
@@ -446,6 +454,10 @@ public partial class StatusBarViewModel : MyReactiveObject
                 // The elevated copy turns TUN on; this one keeps its mode in case Windows says no.
                 await AppManager.Instance.RebootAsAdmin(true);
             }
+            else
+            {
+                Logging.SaveLog("TUN mode: the restart as administrator was declined");
+            }
             return false;
         }
         var password = await PasswordInputInteraction.HandleSafe(RxVoid.Default);
@@ -463,6 +475,12 @@ public partial class StatusBarViewModel : MyReactiveObject
         }
         _tunWaitsForAdmin = false;
         await Task.Delay(1000);
+        if (FindConflictingTun() is { } other)
+        {
+            await SetModeAsync(EConnectionMode.SystemProxy);
+            ReportConflictingTun(other);
+            return;
+        }
         if (await ConfirmElevationInteraction.HandleSafe(RxVoid.Default)
             && await AppManager.Instance.RebootAsAdmin(true))
         {
@@ -470,6 +488,35 @@ public partial class StatusBarViewModel : MyReactiveObject
         }
         await SetModeAsync(EConnectionMode.SystemProxy);
         NoticeManager.Instance.SendMessageAndEnqueue(ResUI.GbTunFallback);
+    }
+
+    /// <summary>
+    /// Before a start: when another TUN already has the computer, the connection continues as system proxy
+    /// instead of taking down the internet of both programs.
+    /// </summary>
+    public async Task LeaveConflictingTunAsync()
+    {
+        if (!_config.TunModeItem.EnableTun || FindConflictingTun() is not { } other)
+        {
+            return;
+        }
+        _config.TunModeItem.EnableTun = false;
+        _config.SystemProxyItem.SysProxyType = _config.SystemProxyItem.UsePac ? ESysProxyType.Pac : ESysProxyType.ForcedChange;
+        await ConfigTextHandler.SaveConfig();
+        ReportConflictingTun(other);
+        RxSchedulers.MainThreadScheduler.Schedule(() => RefreshMode());
+    }
+
+    private static string? FindConflictingTun()
+    {
+        return Utils.IsWindows() ? CoreManager.FindConflictingTun() : null;
+    }
+
+    private static void ReportConflictingTun(string adapter)
+    {
+        var message = string.Format(ResUI.GbTunConflict, adapter);
+        Logging.SaveLog(message);
+        NoticeManager.Instance.SendMessageAndEnqueue(message);
     }
 
     /// <summary>

@@ -1064,6 +1064,7 @@ public partial class MainWindowViewModel : MyReactiveObject
                 return;
             }
             HomeViewModel.SetState(EConnectionState.Connecting);
+            await StatusBarViewModel.LeaveConflictingTunAsync();
             await Task.Run(() => KillSwitchHandler.BeginAttempt(_config));
             var node = profileItem;
             var useChain = ProxyChainHandler.IsEnabled(_config);

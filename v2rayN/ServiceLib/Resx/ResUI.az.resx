@@ -2577,6 +2577,9 @@ Təyin edildikdə sertifikat sabitlənəcək və "Təhlükəsiz olmayan əlaqəy
   <data name="GbTunNoAdapter" xml:space="preserve">
     <value>TUN adapteri {0} saniyə ərzində işə düşmədi.</value>
   </data>
+  <data name="GbTunConflict" xml:space="preserve">
+    <value>“{0}” artıq bu kompüterin bütün proqramlarını öz TUN rejimi ilə aparır. İki TUN bir-birinin DNS-ni bloklayır və heç bir sayt açılmır. Əvvəlcə orada TUN və ya “bütün proqramlar” rejimini söndürün, sonra burada TUN-u yandırın.</value>
+  </data>
   <data name="GbOtherVpn" xml:space="preserve">
     <value>Bu kompüterin trafiki başqa VPN-dən ({0}) keçir. Onun yanında TUN rejimi adətən işləmir, əvvəlcə onu ayırın.</value>
   </data>

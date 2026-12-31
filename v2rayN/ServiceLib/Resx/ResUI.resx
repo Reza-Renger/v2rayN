@@ -2577,6 +2577,9 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="GbTunNoAdapter" xml:space="preserve">
     <value>The TUN adapter did not come up within {0} seconds.</value>
   </data>
+  <data name="GbTunConflict" xml:space="preserve">
+    <value>“{0}” already carries all programs of this computer with a TUN of its own. Two TUNs block each other’s DNS and no page opens. Turn off the TUN or “all programs” mode there first, then turn TUN on here.</value>
+  </data>
   <data name="GbOtherVpn" xml:space="preserve">
     <value>Another VPN ({0}) carries the traffic of this computer. TUN mode usually fails next to it, so disconnect it first.</value>
   </data>

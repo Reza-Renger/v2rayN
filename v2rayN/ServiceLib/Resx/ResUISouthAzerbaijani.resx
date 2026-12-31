@@ -2577,6 +2577,9 @@
   <data name="GbTunNoAdapter" xml:space="preserve">
     <value>TUN آداپتوری {0} ثانیه عرضینده ایشه دوشمه‌دی.</value>
   </data>
+  <data name="GbTunConflict" xml:space="preserve">
+    <value>«{0}» آرتیق بو کامپیوترین بوتون پروقراملارینی اؤز TUN رژیمی ایله آپاریر. ایکی TUN بیر-بیرینین DNS-ینی بلوکلاییر و هئچ بیر سایت آچیلمیر. اولجه اورادا TUN و یا «بوتون پروقراملار» رژیمینی سؤندورون، سونرا بورادا TUN-و یاندیرین.</value>
+  </data>
   <data name="GbOtherVpn" xml:space="preserve">
     <value>بو کامپیوترین ترافیکی باشقا VPN-دن ({0}) کئچیر. اونون یانیندا TUN رژیمی عادتاً ایشله‌میر، اولجه اونو آییرین.</value>
   </data>

@@ -28,6 +28,8 @@ public class CoreManager
     private volatile bool _tunStarted;
     private Func<bool, string, Task>? _updateFunc;
     private const string _tag = "CoreHandler";
+    /// <summary>IF_TYPE_PROP_VIRTUAL of Windows, the type of Wintun and WireGuard adapters.</summary>
+    private const int VirtualAdapterType = 53;
 
     /// <summary>
     /// Why the last start failed; null after a successful one.
@@ -780,13 +782,38 @@ public class CoreManager
                 .Where(t => t.NetworkInterfaceType != NetworkInterfaceType.Ppp && !IsOwnTun(t.Name))
                 .FirstOrDefault(t => t.GetIPProperties() is { } ip
                     && ip.UnicastAddresses.Any(a => a.Address.Equals(local))
-                    && ip.GatewayAddresses.Count == 0)?.Name;
+                    && (ip.GatewayAddresses.Count == 0 || (int)t.NetworkInterfaceType == VirtualAdapterType))?.Name;
         }
         catch (Exception ex)
         {
             Logging.SaveLog(_tag, ex);
             return null;
         }
+    }
+
+    /// <summary>
+    /// The adapter of another program that runs sing-box in TUN mode. Each of the two closes DNS for every
+    /// adapter except its own, so with both of them no name can be found and no page opens.
+    /// </summary>
+    public static string? FindConflictingTun()
+    {
+        try
+        {
+            return NetworkInterface.GetAllNetworkInterfaces()
+                .FirstOrDefault(t => t.OperationalStatus == OperationalStatus.Up
+                    && IsConflictingTun(t.Name, t.Description, t.GetIPProperties().GatewayAddresses.Count > 0))?.Name;
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog(_tag, ex);
+            return null;
+        }
+    }
+
+    /// <param name="hasGateway">Only an adapter with a gateway takes the traffic of the whole computer.</param>
+    public static bool IsConflictingTun(string name, string description, bool hasGateway)
+    {
+        return hasGateway && !IsOwnTun(name) && description.StartsWith("sing-tun", StringComparison.OrdinalIgnoreCase);
     }
 
     internal static bool IsOwnTun(string name)
